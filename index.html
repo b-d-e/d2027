@@ -468,7 +468,7 @@ const CIRCUIT_META = {
     paths: { keys: 'frozen', gate: 'frozen', stream: 'frozen', coda: 'mild' },
     explain: "Undoing Layer 18's negative Loop 3 'cleanup' by injecting +32.4 into v₃^[3] entering Block 4 (Coda) barely changes anything: ΔNLL = +0.0078, KL = 0.0036, Top-1 = 98.1%."
   },
-  B_beta_force_0.0_all: {
+  'B_beta_force_0.0_all': {
     label: "Direct Routing Upper Bound: Force β₃ = 0.0 (All 12 Loop Layers)",
     paths: { keys: 'active-red', gate: 'frozen', stream: 'frozen', coda: 'none' },
     explain: "Cross-loop routing β₃ DOES matter enormously overall: forcing all 12 loop layers to read Block 2 instead of Block 3 causes ΔNLL = +0.8037 (Top-1 = 68.3%) and destroys all 6 generation tasks. Routing matters — it just isn't controlled by d₂₀₂₇ alone!"
@@ -561,7 +561,7 @@ function selectCircuitPreset(key) {
     ["d₂₀₂₇ Flip (B2+B3) Gate", DATA.exp4_b2b3.b2b3_postrms_flip_gate.delta_nll, "#da3633", key==='b2b3_postrms_flip_gate'],
     ["Rand d₂₀₅ (+32.4) Gate", DATA.exp4_b2b3['rand205_add+32_gate'].delta_nll, "#39c5cf", key==='rand205_add+32_gate'],
     ["Rand d₂₀₅ (+32.4) Stream", DATA.exp4_b2b3['rand205_add+32_stream'].delta_nll, "#2ea043", key==='rand205_add+32_stream'],
-    ["Direct β₃ = 0 Override", DATA.conditions.B_beta_force_0.0_all.delta_nll, "#6e7681", key==='B_beta_force_0.0_all'],
+    ["Direct β₃ = 0 Override", DATA.conditions['B_beta_force_0.0_all'].delta_nll, "#6e7681", key==='B_beta_force_0.0_all'],
   ];
   document.getElementById('dissocBars').innerHTML = rows.map(([lbl, val, col, hi]) => `
     <div class="bar-row" style="${hi?'font-weight:800;':''}">
@@ -890,8 +890,8 @@ function renderCleanupAndMulti() {
     ["d₂₀₂₇ Flip (-1×) — Keys-Only", DATA.conditions.B_keys_only_postrms_flip, "#d29922"],
     ["Top-5 Gap Flip — Keys-Only", DATA.conditions.D_top5_gap_keys_flip, "#e3b341"],
     ["Top-10 v₃ Flip — Keys-Only", DATA.conditions.D_top10_v3_keys_flip, "#f0883e"],
-    ["Direct β₃ = 0.5 Override", DATA.conditions.B_beta_force_0.5_all, "#8b949e"],
-    ["Direct β₃ = 0.0 Override", DATA.conditions.B_beta_force_0.0_all, "#6e7681"],
+    ["Direct β₃ = 0.5 Override", DATA.conditions['B_beta_force_0.5_all'], "#8b949e"],
+    ["Direct β₃ = 0.0 Override", DATA.conditions['B_beta_force_0.0_all'], "#6e7681"],
     ["Top-5 Gap Flip — Values-Only", DATA.conditions.D_top5_gap_vals_flip, "#f85149"],
   ];
   document.getElementById('multiOutlierBars').innerHTML = mRows.map(([lbl, c, col]) => `
@@ -976,15 +976,15 @@ const COND_LABELS = {
   d2027_postrms_flip: "Flip d₂₀₂₇ — Full (Keys+Vals)",
   d2027_gate_only_flip: "Flip d₂₀₂₇ — Gate-Only (Controller)",
   d2027_values_only_flip: "Flip d₂₀₂₇ — Values-Only",
-  beta_force_0.0_all: "Direct Override: Force β₃ = 0.0",
+  'beta_force_0.0_all': "Direct Override: Force β₃ = 0.0",
 };
 const GEN_VERDICTS = {
-  gen_math_multistep: { baseline_clean:'pass', d2027_postrms_zero:'pass', d2027_keys_only_flip:'pass', L3_coda_copyL1_postrms:'pass', d2027_postrms_flip:'pass', d2027_gate_only_flip:'warn', d2027_values_only_flip:'pass', beta_force_0.0_all:'fail' },
-  gen_logic_order: { baseline_clean:'pass', d2027_postrms_zero:'pass', d2027_keys_only_flip:'pass', L3_coda_copyL1_postrms:'pass', d2027_postrms_flip:'warn', d2027_gate_only_flip:'fail', d2027_values_only_flip:'fail', beta_force_0.0_all:'fail' },
-  gen_code_trace: { baseline_clean:'pass', d2027_postrms_zero:'pass', d2027_keys_only_flip:'pass', L3_coda_copyL1_postrms:'pass', d2027_postrms_flip:'pass', d2027_gate_only_flip:'fail', d2027_values_only_flip:'fail', beta_force_0.0_all:'fail' },
-  gen_factual: { baseline_clean:'pass', d2027_postrms_zero:'pass', d2027_keys_only_flip:'pass', L3_coda_copyL1_postrms:'pass', d2027_postrms_flip:'pass', d2027_gate_only_flip:'pass', d2027_values_only_flip:'fail', beta_force_0.0_all:'fail' },
-  gen_arithmetic: { baseline_clean:'pass', d2027_postrms_zero:'pass', d2027_keys_only_flip:'pass', L3_coda_copyL1_postrms:'pass', d2027_postrms_flip:'pass', d2027_gate_only_flip:'pass', d2027_values_only_flip:'fail', beta_force_0.0_all:'fail' },
-  gen_state_track: { baseline_clean:'pass', d2027_postrms_zero:'pass', d2027_keys_only_flip:'pass', L3_coda_copyL1_postrms:'pass', d2027_postrms_flip:'pass', d2027_gate_only_flip:'fail', d2027_values_only_flip:'fail', beta_force_0.0_all:'fail' },
+  gen_math_multistep: { baseline_clean:'pass', d2027_postrms_zero:'pass', d2027_keys_only_flip:'pass', L3_coda_copyL1_postrms:'pass', d2027_postrms_flip:'pass', d2027_gate_only_flip:'warn', d2027_values_only_flip:'pass', 'beta_force_0.0_all':'fail' },
+  gen_logic_order: { baseline_clean:'pass', d2027_postrms_zero:'pass', d2027_keys_only_flip:'pass', L3_coda_copyL1_postrms:'pass', d2027_postrms_flip:'warn', d2027_gate_only_flip:'fail', d2027_values_only_flip:'fail', 'beta_force_0.0_all':'fail' },
+  gen_code_trace: { baseline_clean:'pass', d2027_postrms_zero:'pass', d2027_keys_only_flip:'pass', L3_coda_copyL1_postrms:'pass', d2027_postrms_flip:'pass', d2027_gate_only_flip:'fail', d2027_values_only_flip:'fail', 'beta_force_0.0_all':'fail' },
+  gen_factual: { baseline_clean:'pass', d2027_postrms_zero:'pass', d2027_keys_only_flip:'pass', L3_coda_copyL1_postrms:'pass', d2027_postrms_flip:'pass', d2027_gate_only_flip:'pass', d2027_values_only_flip:'fail', 'beta_force_0.0_all':'fail' },
+  gen_arithmetic: { baseline_clean:'pass', d2027_postrms_zero:'pass', d2027_keys_only_flip:'pass', L3_coda_copyL1_postrms:'pass', d2027_postrms_flip:'pass', d2027_gate_only_flip:'pass', d2027_values_only_flip:'fail', 'beta_force_0.0_all':'fail' },
+  gen_state_track: { baseline_clean:'pass', d2027_postrms_zero:'pass', d2027_keys_only_flip:'pass', L3_coda_copyL1_postrms:'pass', d2027_postrms_flip:'pass', d2027_gate_only_flip:'fail', d2027_values_only_flip:'fail', 'beta_force_0.0_all':'fail' },
 };
 const VERDICT_TEXT = { pass: 'COHERENT / CORRECT', warn: 'TERSE / TRUNCATED', fail: 'BROKEN / COLLAPSED' };
 
