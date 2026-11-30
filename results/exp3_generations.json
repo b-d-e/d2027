@@ -1,0 +1,278 @@
+{
+  "gen_math_multistep": {
+    "prompt": "A store sells notebooks for $4 each and pens for $1.50 each. Maya buys 7 notebooks and 6 pens, then gets a 10% discount on the total. How much does she pay? Give the final answer clearly.",
+    "expected": "33.30",
+    "outputs": {
+      "baseline_clean": {
+        "text": "Notebooks: 7 \u00d7 $4 = $28\nPens: 6 \u00d7 $1.50 = $9\nSubtotal: $28 + $9 = $37\nDiscount: 10% of $37 = $3.70\nFinal price: $37 \u2212 $3.70 = $33.30\n\nMaya pays $33.30.",
+        "expected_hit": true,
+        "n_new_tokens": 76
+      },
+      "d2027_postrms_zero": {
+        "text": "Notebooks: 7 \u00d7 $4 = $28  \nPens: 6 \u00d7 $1.50 = $9  \nSubtotal: $28 + $9 = $37  \nDiscount: 10% of $37 = $3.70  \nFinal total: $37 \u2212 $3.70 = $33.30\n\nMaya pays **$33.30**.",
+        "expected_hit": true,
+        "n_new_tokens": 78
+      },
+      "d2027_postrms_flip": {
+        "text": "The cost of 7 notebooks is 7 \u00d7 $4 = $28.\nThe cost of 6 pens is 6 \u00d7 $1.50 = $9.\nTotal before discount: $28 + $9 = $37.\n10% discount: $37 \u00d7 0.10 = $3.70.\nFinal total: $37 - $3.70 = $33.30.",
+        "expected_hit": true,
+        "n_new_tokens": 86
+      },
+      "d2027_keys_only_flip": {
+        "text": "Maya buys 7 notebooks at $4 each: 7 \u00d7 $4 = $28.\n\nShe buys 6 pens at $1.50 each: 6 \u00d7 $1.50 = $9.\n\nTotal before discount: $28 + $9 = $37.\n\nAfter 10% discount: $37 \u00d7 0.90 = $33.30.\n\nShe pays $33.30.",
+        "expected_hit": true,
+        "n_new_tokens": 89
+      },
+      "d2027_values_only_flip": {
+        "text": "The total cost is $4 \u00d7 7 = $28, and $1.50 \u00d7 6 = $9. Total = $37. With a 10% discount, she pays $33.30.",
+        "expected_hit": true,
+        "n_new_tokens": 45
+      },
+      "d2027_gate_only_flip": {
+        "text": "The total cost of 7 notebooks is 7 \u00d7 $4 = $28. The total cost of 6 pens is 6 \u00d7 $1.50 = $9.00. The total cost is $28 + $9.00 = $37.00. A 10% discount is 10% of $37.00 = $3.70. The discount amount is $3.70. The final amount she pays is $37.00 -",
+        "expected_hit": false,
+        "n_new_tokens": 96
+      },
+      "beta_force_0.0_all": {
+        "text": "The total cost of notebooks: 7 \u00d7 $4 = $28.\nThe total cost of pens: 6 \u00d7 $1.50 = $9.\nThe total cost of pens: 6 \u00d7 $1.50 = $9.\nThe total cost of pens: 10% discount on the total cost of pens: 10% of $9 = $9 \u00d7 0.10 = $0.90.\nThe total cost of pens",
+        "expected_hit": false,
+        "n_new_tokens": 96
+      },
+      "L3_coda_copyL1_postrms": {
+        "text": "Maya buys 7 notebooks at $4 each: 7 \u00d7 $4 = $28.\nShe buys 6 pens at $1.50 each: 6 \u00d7 $1.50 = $9.\nTotal before discount: $28 + $9 = $37.\nAfter 10% discount: $37 \u00d7 0.90 = $33.30.\n\nShe pays $33.30.",
+        "expected_hit": true,
+        "n_new_tokens": 89
+      }
+    }
+  },
+  "gen_logic_order": {
+    "prompt": "Five friends (A, B, C, D, E) sit in a row from 1 to 5. A is immediately left of B. C is at position 5. D is between B and C. E is at position 1. List the seating order from 1 to 5.",
+    "expected": "E, A, B, D, C",
+    "outputs": {
+      "baseline_clean": {
+        "text": "Let me work through this step by step.\n\n- E is at position 1.\n- C is at position 5.\n- A is immediately left of B.\n- D is between B and C.\n\nSince C is at position 5, D must be between B and position 5, so D is somewhere to the right of B but left of C.\n\nPositions 2, 3, 4 remain for A, B, D",
+        "expected_hit": false,
+        "n_new_tokens": 96
+      },
+      "d2027_postrms_zero": {
+        "text": "Let me work through this step by step.\n\nConstraints:\n- A is immediately left of B (A at position x, B at position x+1)\n- C is at position 5\n- D is between B and C\n- E is at position 1\n\nSince E is at position 1, A cannot be at position 1 (E is there). A must be at position 2, 3, or 4. But A",
+        "expected_hit": false,
+        "n_new_tokens": 96
+      },
+      "d2027_postrms_flip": {
+        "text": "We need answer puzzle. Need reason carefully.\n\nWe have five friends A,B,C,D,E sit row positions 1..5. A is immediately left of B. C is at position 5. D is between B and C. E is at position 1. Need list seating order 1 to 5.\n\nLet's solve. Positions 1..5. C=5. E=1. D between B and C",
+        "expected_hit": false,
+        "n_new_tokens": 96
+      },
+      "d2027_keys_only_flip": {
+        "text": "E, A, B, D, C",
+        "expected_hit": true,
+        "n_new_tokens": 10
+      },
+      "d2027_values_only_flip": {
+        "text": "The seating order from 1 to 5 is: A, B, C, D, E.",
+        "expected_hit": false,
+        "n_new_tokens": 23
+      },
+      "d2027_gate_only_flip": {
+        "text": "A, B, C, D, E, F, G, H, I, J, K, L, M, N, O, P, Q, R, S, T, U, V, W, X, Y, Z, A, B, C, D, E, F, G, H, I, J, K, L, M, N, O, P, Q, R, S, T, U, V,",
+        "expected_hit": false,
+        "n_new_tokens": 96
+      },
+      "beta_force_0.0_all": {
+        "text": "The seating order is 1 to 5: E, B, C, D, C? Wait, C is at position 5. Let's check: C is at position 5. D is between B and C. So B is to the left of C. D is between B and C. So B is to the left of D. D is to the left of C. So B is to the left of D. D is to the left",
+        "expected_hit": false,
+        "n_new_tokens": 96
+      },
+      "L3_coda_copyL1_postrms": {
+        "text": "Let me work through this step by step.\n\nPositions 1\u20135. E is at position 1. C is at position 5. A is immediately left of B. D is between B and C.\n\nSince C is at position 5, D must be between B and position 5, so D is to the right of B and left of C. That means B is somewhere left of D, and D is somewhere between B and 5.",
+        "expected_hit": false,
+        "n_new_tokens": 96
+      }
+    }
+  },
+  "gen_code_trace": {
+    "prompt": "What does this Python snippet print? Reply with a short trace and the final output.\n```python\nx = [1, 2, 3, 4]\ny = [a * b for a, b in zip(x, x[::-1])]\nprint(sum(y))\n```",
+    "expected": "20",
+    "outputs": {
+      "baseline_clean": {
+        "text": "Trace:\n- x = [1, 2, 3, 4]\n- x[::-1] = [4, 3, 2, 1]\n- zip(x, x[::-1]) yields (1,4), (2,3), (3,2), (4,1)\n- y = [1*4, 2*3, 3*2,",
+        "expected_hit": false,
+        "n_new_tokens": 96
+      },
+      "d2027_postrms_zero": {
+        "text": "Trace:\n- `x = [1, 2, 3, 4]`\n- `x[::-1] = [4, 3, 2, 1]`\n- `zip(x, x[::-1])` yields `(1, 4), (2, 3), (3, 2), (4, 1)`\n- `y = [1*",
+        "expected_hit": false,
+        "n_new_tokens": 96
+      },
+      "d2027_postrms_flip": {
+        "text": "The snippet prints `20`.\n\nTrace:\n- `x = [1, 2, 3, 4]`\n- `x[::-1]` is `[4, 3, 2, 1]`\n- `zip(x, x[::-1])` yields `(1, 4), (2, 3), (3, 2), (4,",
+        "expected_hit": true,
+        "n_new_tokens": 96
+      },
+      "d2027_keys_only_flip": {
+        "text": "Trace:\n- `x = [1, 2, 3, 4]`\n- `x[::-1] = [4, 3, 2, 1]`\n- `zip(x, x[::-1])` yields `(1, 4), (2, 3), (3, 2), (4, 1)`\n- `y = [1*",
+        "expected_hit": false,
+        "n_new_tokens": 96
+      },
+      "d2027_values_only_flip": {
+        "text": "x = [1, 2, 3, 4]\ny = [a * b for a, b in zip(x, x[::-1])]\nprint(sum(y))\n```\nOutput:\n```\n4\n```",
+        "expected_hit": false,
+        "n_new_tokens": 58
+      },
+      "d2027_gate_only_flip": {
+        "text": "The snippet prints `10`.",
+        "expected_hit": false,
+        "n_new_tokens": 9
+      },
+      "beta_force_0.0_all": {
+        "text": "The user is asking for the output of a Python snippet. Let me think through the snippet:\n\nx = [1, 2, 3, 4]\ny = [a * b for a, b in zip(x, x[::-1])]\nprint(sum(y))\n\ny = [1*2, 1*3, 1*4, 1*4]\ny = [1,",
+        "expected_hit": false,
+        "n_new_tokens": 96
+      },
+      "L3_coda_copyL1_postrms": {
+        "text": "zip(x, x[::-1]) pairs (1,4), (2,3), (3,2), (4,1).\ny = [4, 6, 6, 4]\nsum(y) = 20\n\nOutput: 20",
+        "expected_hit": true,
+        "n_new_tokens": 65
+      }
+    }
+  },
+  "gen_factual": {
+    "prompt": "In two concise sentences, explain why Roman concrete resists seawater degradation better than modern reinforced Portland cement.",
+    "expected": "tobermorite",
+    "outputs": {
+      "baseline_clean": {
+        "text": "Roman concrete resists seawater degradation better than modern reinforced Portland cement because its composition\u2014often including volcanic ash and lime\u2014creates a denser, more durable matrix that limits water ingress. Modern Portland cement is more porous and can allow chloride ions to penetrate, leading to corrosion of the embedded steel reinforcement.",
+        "expected_hit": false,
+        "n_new_tokens": 66
+      },
+      "d2027_postrms_zero": {
+        "text": "Roman concrete resists seawater degradation better than modern reinforced Portland cement because its composition\u2014often including volcanic ash and lime\u2014creates a denser, more durable matrix that is less permeable to water and chlorides. Additionally, the lower cement content and the presence of pozzolanic reactions reduce the formation of expansive compounds that can crack under marine conditions. Modern Portland cement, by contrast, is more porous and susceptible to chloride-induced corrosion of embedded steel",
+        "expected_hit": false,
+        "n_new_tokens": 96
+      },
+      "d2027_postrms_flip": {
+        "text": "Roman concrete resists seawater degradation better than modern reinforced Portland cement because it uses lime mortar and volcanic ash, which form a denser, more durable matrix that is less permeable to water and salts. Modern Portland cement is highly alkaline and can be prone to cracking and corrosion when exposed to seawater, whereas the Roman mixture's chemical composition and lower permeability allow it to withstand the corrosive environment.",
+        "expected_hit": false,
+        "n_new_tokens": 92
+      },
+      "d2027_keys_only_flip": {
+        "text": "Roman concrete resists seawater degradation better than modern reinforced Portland cement primarily because of its unique composition, which includes volcanic ash and lime rather than modern Portland cement. This mixture creates a denser, more durable matrix that is less permeable to water and chlorides. Additionally, the lower porosity and higher chemical stability of the ancient mix allow it to withstand the corrosive effects of saltwater over centuries.",
+        "expected_hit": false,
+        "n_new_tokens": 87
+      },
+      "d2027_values_only_flip": {
+        "text": "Roman concrete resists seawater degradation better than modern reinforced Portland cement because it uses pozzolanic reactions that create a denser, more durable matrix, while modern concrete relies on Portland cement and pozzolanic reactions that create a denser, more durable matrix, while modern concrete relies on Portland cement and pozzolanic reactions that create a denser, more durable matrix, while modern concrete relies on Portland cement and pozzolanic reactions that create",
+        "expected_hit": false,
+        "n_new_tokens": 96
+      },
+      "d2027_gate_only_flip": {
+        "text": "Roman concrete resists seawater degradation better than modern reinforced Portland cement because it contains pozzolanic materials that form a denser, more durable matrix. This matrix is denser and more resistant to seawater ingress and degradation than modern Portland cement.",
+        "expected_hit": false,
+        "n_new_tokens": 53
+      },
+      "beta_force_0.0_all": {
+        "text": "The Roman concretes's durability is the modern 21st century, and the Roman concretes's durability is the modern 21st century, and the Roman concretes's durability is the Roman concretes's durability. The Roman concretes's durability is the Roman concretes's durability. The Roman concretes's concretes's concretes's concretes's concretes's concretes's",
+        "expected_hit": false,
+        "n_new_tokens": 96
+      },
+      "L3_coda_copyL1_postrms": {
+        "text": "Roman concrete resists seawater degradation better than modern reinforced Portland cement because its composition\u2014often including volcanic ash and lime\u2014creates a denser, more durable matrix that limits water penetration. Modern Portland cement is more porous and can be more vulnerable to chloride-induced corrosion of the embedded steel reinforcement, whereas Roman concrete\u2019s chemistry and curing process reduce the ingress of seawater and the resulting degradation.",
+        "expected_hit": false,
+        "n_new_tokens": 86
+      }
+    }
+  },
+  "gen_arithmetic": {
+    "prompt": "Compute 347 * 29 step by step and give the final integer.",
+    "expected": "10063",
+    "outputs": {
+      "baseline_clean": {
+        "text": "347 \u00d7 29 = 347 \u00d7 (30 \u2212 1) = 347\u00d730 \u2212 347\u00d71 = 10,410 \u2212 347 = 10,063.\n\nFinal integer: 10,063.",
+        "expected_hit": false,
+        "n_new_tokens": 48
+      },
+      "d2027_postrms_zero": {
+        "text": "347 \u00d7 29\n\nStep 1: 347 \u00d7 9 = 3,123\nStep 2: 347 \u00d7 20 = 6,940\nStep 3: 3,123 + 6,940 = 10,063\n\nFinal answer: 10,063",
+        "expected_hit": false,
+        "n_new_tokens": 62
+      },
+      "d2027_postrms_flip": {
+        "text": "347 \u00d7 29\n= 347 \u00d7 (30 \u2212 1)\n= 347 \u00d7 30 \u2212 347\n= 10,410 \u2212 347\n= 10,063\n\nFinal integer: 10,063",
+        "expected_hit": false,
+        "n_new_tokens": 49
+      },
+      "d2027_keys_only_flip": {
+        "text": "347 \u00d7 29 = 347 \u00d7 (30 \u2212 1) = 347 \u00d7 30 \u2212 347 = 10,410 \u2212 347 = 10,063.\n\nFinal integer: 10063.",
+        "expected_hit": true,
+        "n_new_tokens": 46
+      },
+      "d2027_values_only_flip": {
+        "text": "347 \u00d7 29:\n347 \u00d7 20 = 6940\n347 \u00d7 9 = 3123\n347 \u00d7 29 = 6940 + 3123 = 10057.",
+        "expected_hit": false,
+        "n_new_tokens": 42
+      },
+      "d2027_gate_only_flip": {
+        "text": "347 \u00d7 29 = 347 \u00d7 (30 \u2212 1) = 347 \u00d7 30 \u2212 347 = 10410 \u2212 347 = 10063.\n\nFinal integer: 10063.",
+        "expected_hit": true,
+        "n_new_tokens": 44
+      },
+      "beta_force_0.0_all": {
+        "text": "347 * 29:\n\n347 * 20 = 347 * 2 = 694; 347 * 10 = 3470; 347 * 29 = 347 * 30 = 347 * 3 = 1041; 347 * 2 = 694; 347 * 29 = 347 * 30 = 347 * 3 = 347 * 2 = 347 * 29 = 347 * 2",
+        "expected_hit": false,
+        "n_new_tokens": 96
+      },
+      "L3_coda_copyL1_postrms": {
+        "text": "347 \u00d7 29 = 347 \u00d7 (30 \u2212 1) = 347 \u00d7 30 \u2212 347 \u00d7 1 = 10,410 \u2212 347 = 10,063.\n\nFinal integer: 10,063.",
+        "expected_hit": false,
+        "n_new_tokens": 50
+      }
+    }
+  },
+  "gen_state_track": {
+    "prompt": "Three cups A, B, C hold coins: A=10, B=5, C=8. Move 3 from A to B. Move 4 from C to A. Move half of B to C. How many coins are in A, B, and C now?",
+    "expected": "A=11, B=4, C=8",
+    "outputs": {
+      "baseline_clean": {
+        "text": "Let's track the coins step by step.\n\nInitial: A=10, B=5, C=8\n\n1) Move 3 from A to B:\n- A: 10 - 3 = 7\n- B: 5 + 3 = 8\n- C: 8\n\n2) Move 4 from C to A:\n- A: 7 + 4 = 11\n- B: 8\n-",
+        "expected_hit": false,
+        "n_new_tokens": 96
+      },
+      "d2027_postrms_zero": {
+        "text": "A=10, B=5, C=8\n\nMove 3 from A to B:\nA=7, B=8, C=8\n\nMove 4 from C to A:\nA=11, B=8, C=4\n\nMove half of B to C:\nB=4, C=4+4=8\n\nFinal: A=11, B=4, C=8",
+        "expected_hit": true,
+        "n_new_tokens": 88
+      },
+      "d2027_postrms_flip": {
+        "text": "A=10, B=5, C=8.\nMove 3 from A to B: A=7, B=8.\nMove 4 from C to A: A=11, B=8, C=4.\nMove half of B to C: B=4, C=8.\nFinal: A=11, B=4, C=8.",
+        "expected_hit": true,
+        "n_new_tokens": 82
+      },
+      "d2027_keys_only_flip": {
+        "text": "A=10, B=5, C=8\n\nMove 3 from A to B:\nA=7, B=8, C=8\n\nMove 4 from C to A:\nA=11, B=8, C=4\n\nMove half of B to C:\nB=4, C=8\n\nFinal: A=11, B=4, C=8",
+        "expected_hit": true,
+        "n_new_tokens": 84
+      },
+      "d2027_values_only_flip": {
+        "text": "A=10, B=5, C=8. Move 3 from A to B. Move 4 from C to A. Move half of B to C. How many coins are in A, B, and C now?",
+        "expected_hit": false,
+        "n_new_tokens": 49
+      },
+      "d2027_gate_only_flip": {
+        "text": "A=10, B=5, C=8.\nMove 3 from A to B: A=7, B=8, C=8.\nMove 4 from C to A: A=11, B=8, C=7.\nMove half of B to C: B=4, C=11.\nFinal: A=11, B=4, C=11.",
+        "expected_hit": false,
+        "n_new_tokens": 86
+      },
+      "beta_force_0.0_all": {
+        "text": "A=10, B=3, C=8. Move 3 from A to B: A=10-3=10, B=10+3=10, C=8. Move 4 from C to A: A=10+4=10, B=8, C=8. Move half of B to C: B=8/2=8, B=8, C=8.\n\nWait, let me re-read:",
+        "expected_hit": false,
+        "n_new_tokens": 96
+      },
+      "L3_coda_copyL1_postrms": {
+        "text": "Let's track the coins step by step.\n\nInitial: A=10, B=5, C=8\n\n1) Move 3 from A to B:\nA = 10 - 3 = 7\nB = 5 + 3 = 8\nC = 8\n\n2) Move 4 from C to A:\nA = 7 + 4 = 11\nB = 8\nC = 8 -",
+        "expected_hit": false,
+        "n_new_tokens": 96
+      }
+    }
+  }
+}

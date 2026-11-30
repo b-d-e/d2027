@@ -1,0 +1,6 @@
+.venv/
+__pycache__/
+*.pyc
+*.pyo
+.DS_Store
+results/exp3_gen_shard*.json
