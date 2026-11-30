@@ -11,6 +11,9 @@ exp2 = json.load(open(RES / "exp2_causal_suite.json"))
 exp3w = json.load(open(RES / "exp3_weights.json"))
 exp3g = json.load(open(RES / "exp3_generations.json"))
 exp4 = json.load(open(RES / "exp4_deep_mechanisms.json"))
+exp5 = json.load(open(RES / "exp5_implicit_bias_and_loop_gain.json"))
+exp6 = json.load(open(RES / "exp6_loop_clock_and_routing_curve.json"))
+exp7 = json.load(open(RES / "exp7_varloop_comparison.json"))
 
 # Pack only the data needed by the interactive UI to keep the HTML fast and compact (~120 KB)
 payload = {
@@ -106,6 +109,28 @@ payload = {
     },
     "extra_loops": exp4["part_4c_extra_loops"],
     "generations": exp3g,
+    "exp5_bias": {
+        "z_2027": exp5["part_5a_implicit_bias"]["z_energy_2027_vs_mean_L7_L18"],
+        "z_top10": exp5["part_5a_implicit_bias"]["z_energy_top10_vs_mean_L7_L18"],
+        "cfs": exp5["part_5a_implicit_bias"]["gate_counterfactuals"],
+    },
+    "exp5_strat": exp5["part_5b_loop_gain_strat"],
+    "exp6_clock": {
+        "rewind": exp6["part_6a_loop_clock"]["rewind_L3_by_diff"],
+        "ffwd": exp6["part_6a_loop_clock"]["ffwd_L2_by_diff"],
+    },
+    "exp6_routing": {
+        "total_mean_gap": exp6["part_6b_routing_curve"]["total_mean_gap"],
+        "zero": exp6["part_6b_routing_curve"]["zero"],
+        "flip": exp6["part_6b_routing_curve"]["flip"],
+    },
+    "exp7_varloop": {
+        "top_dim": exp7["top_outlier_dim"],
+        "top10": exp7["top10_v3_L0_dims"],
+        "d2027_traj": exp7["dim2027_v3_traj_L1_L5"],
+        "loops": exp7["variable_loops_T1_T5"],
+        "causal_T3": exp7["causal_T3"],
+    },
 }
 
 DATA_JSON = json.dumps(payload, separators=(",", ":"))
@@ -295,8 +320,8 @@ HTML = r"""<!DOCTYPE html>
   </div>
   <div class="badge-row">
     <span class="pill green">Parity: 0.000e+00</span>
-    <span class="pill accent">2,885 eval tokens · 5 domains</span>
-    <span class="pill red">92+ causal conditions</span>
+    <span class="pill accent">2,885 eval tokens · 2 models</span>
+    <span class="pill red">120+ causal conditions</span>
     <button class="theme-btn" id="themeBtn">☀ Light Mode</button>
   </div>
 </header>
@@ -307,13 +332,14 @@ HTML = r"""<!DOCTYPE html>
   <button data-tab="t3">3. MessageGate Mechanism</button>
   <button data-tab="t4">4. Loop 3 Cleanup &amp; T=1..5</button>
   <button data-tab="t5">5. Counterfactual Generations</button>
+  <button data-tab="t6">6. Phase 2: Bias Rescue, Clock &amp; Varloop</button>
 </nav>
 
 <main>
   <div class="banner">
-    <strong>Core Finding:</strong> Goodfire's <em>descriptive</em> observations replicate bit-for-bit (<code>d₂₀₂₇ = +32.40</code>, <code>45.6%</code> of sq-norm; L18 writes <code>+108.9 / +74.9 / -71.6</code>),
-    but <strong>counterfactual path-patching flips the causal story</strong>: zeroing <code>d₂₀₂₇</code> barely affects the model (<code>ΔNLL = +0.014</code>), preventing Loop 3's "cleanup" is inert (<code>ΔNLL = +0.001–0.008</code>),
-    and when flipping <code>d₂₀₂₇</code> <em>does</em> break the model, it acts <strong>10×–1,500× more strongly through the cross-loop <code>MessageGate</code> controller (κ, γ)</strong> than through cross-loop attention routing (β₃).
+    <strong>Core Finding (Phase 1 + 2):</strong> Goodfire's <em>descriptive</em> observations replicate bit-for-bit (<code>d₂₀₂₇ = +32.40</code>, <code>45.6%</code> of sq-norm; L18 writes <code>+108.9 / +74.9 / -71.6</code>),
+    but <strong>counterfactuals flip the causal story</strong>: <code>d₂₀₂₇</code> is a constant <code>bias=False</code> DC wire for <code>MessageGate</code> (96.4% static; 1 constant rescues <strong>99.7%–99.8%</strong> of flip KL!),
+    routing <code>β₃</code> &amp; the loop-phase clock are dense across 100–1,000 coords, and in variable-loop <code>TML-d24-varloop-research</code> <strong>both the <code>d₂₀₂₇</code> spike and Loop 3 flip vanish completely</strong>.
   </div>
 
   <!-- ===================== TAB 1: CIRCUIT & PATH-PATCHING ===================== -->
@@ -494,6 +520,103 @@ HTML = r"""<!DOCTYPE html>
 
       <div class="callout" id="genPromptBox" style="margin-bottom:14px;"></div>
       <div class="gen-grid" id="genGrid"></div>
+    </div>
+  </section>
+
+  <!-- ===================== TAB 6: PHASE 2 (BIAS RESCUE, CLOCK, ROUTING CURVE, VARLOOP) ===================== -->
+  <section class="tab-panel" id="t6">
+    <div class="grid-2-eq">
+      <div class="card">
+        <h2>Exp 5A: <code>bias=False</code> Implicit-Bias Wire (99.8% Rescued!)</h2>
+        <p class="sub"><code>Inkling2LoopMessageGate</code> has <code>bias=False</code> on every projection. Freezing ALL gates to a single static mean preserves <strong>96.4%</strong> of messaging performance, and adding back a single constant DC offset rescues <strong>99.7%–99.8%</strong> of flip KL!</p>
+        <div class="controls">
+          <span class="ctrl-label">Metric:</span>
+          <button class="btn active" id="biasMetNll" onclick="setBiasMetric('delta_nll')">ΔNLL (nats)</button>
+          <button class="btn" id="biasMetKl" onclick="setBiasMetric('kl')">KL Divergence</button>
+        </div>
+        <div id="biasRescueBars"></div>
+        <div class="callout green">
+          <strong>Mechanistic Proof:</strong> <code>d₂₀₂₇</code> alone supplies <code>38%–56%</code> of <code>‖z̄_m‖</code> in Layers 7–18 MLP gates (Top-10 = <code>71%–103%</code>). Flipping token fluctuations + restoring a constant DC bias gives <code>KL = 0.0017</code> (<code>d₂₀₂₇</code>) and <code>0.0030</code> (Top-10).
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Exp 5B: High-Loop-Gain Token Stratification (Top-10% Hardest)</h2>
+        <p class="sub">Ranked all 2,865 next-token predictions by true loop benefit (<code>NLL(T=1) - NLL(T=3)</code>; mean gain <code>+0.68</code>, Top-10% mean gain <code>+3.61</code> nats). Even on the hardest multi-loop tokens, Gate-Flip beats Keys-Flip by <strong>9.0×</strong>.</p>
+        <div class="controls">
+          <span class="ctrl-label">Token Slice:</span>
+          <button class="btn active danger" id="stratTop10" onclick="setStratSlice('top10_dnll')">Top-10% Hardest (+3.61 gain)</button>
+          <button class="btn" id="stratTop25" onclick="setStratSlice('top25_dnll')">Top-25%</button>
+          <button class="btn" id="stratAll" onclick="setStratSlice('all_dnll')">All Tokens (+0.68)</button>
+          <button class="btn" id="stratBot50" onclick="setStratSlice('bot50_dnll')">Bottom-50%</button>
+        </div>
+        <div id="stratBars"></div>
+        <div class="callout warn" id="stratNote"></div>
+      </div>
+    </div>
+
+    <div class="grid-2-eq">
+      <div class="card">
+        <h2>Exp 6A: Distributed Loop-Phase Clock (~100–250 Coords)</h2>
+        <p class="sub">How does Layer 18 know it is on Loop 3? Patching top-<em>k</em> loop-differentiating coordinates from Loop 1's message into Loop 3 (or Loop 2's into Loop 2) shows loop phase is distributed across ~100–250 coords — not a 1-dim counter.</p>
+        <div class="controls">
+          <span class="ctrl-label">Direction:</span>
+          <button class="btn active" id="clkRewind" onclick="setClockMode('rewind')">Rewind L3 ← L1 msg</button>
+          <button class="btn" id="clkFfwd" onclick="setClockMode('ffwd')">Fast-Fwd L2 ← L2 msg</button>
+        </div>
+        <div class="slider-wrap">
+          <span class="ctrl-label">Patched Coords k:</span>
+          <input type="range" id="clockSlider" min="0" max="7" step="1" value="6" />
+          <span class="slider-val" id="clockVal">k = 250</span>
+        </div>
+        <div class="kpi-grid" id="clockKpis"></div>
+        <div id="clockChartBox"></div>
+      </div>
+
+      <div class="card">
+        <h2>Exp 6B: Dense Cross-Loop Routing Redundancy Curve (k = 1 → 1000)</h2>
+        <p class="sub">Global mean logit gap across all 48 (layer, head) pairs is <code>+2.990</code> (<code>d₂₀₂₇</code> = <code>10.1%</code>). Drag <em>k</em> to see how densely cross-loop routing β₃ is spread across hundreds of coordinates.</p>
+        <div class="controls">
+          <span class="ctrl-label">Keys-Only Op:</span>
+          <button class="btn active" id="rcZero" onclick="setRoutingCurveMode('zero')">Keys-Only ZERO</button>
+          <button class="btn danger" id="rcFlip" onclick="setRoutingCurveMode('flip')">Keys-Only FLIP (-1×)</button>
+        </div>
+        <div class="slider-wrap">
+          <span class="ctrl-label">Top-k Routing Coords:</span>
+          <input type="range" id="rcSlider" min="0" max="8" step="1" value="8" />
+          <span class="slider-val" id="rcVal">k = 1000</span>
+        </div>
+        <div class="kpi-grid" id="rcKpis"></div>
+        <div id="rcChartBox"></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Exp 7: Fixed-Depth <code>Inkling-2-Mini</code> (T=3) vs. Variable-Loop <code>TML-d24-varloop-research</code> (T=1..5)</h2>
+      <p class="sub">Both checkpoints share the exact same base outlier indices (<code>924, 1896, 1943, 378, 1206, 2230, 2027, 758</code>), proving shared lineage — yet training for variable loop depth eliminates both the 45.6% <code>d₂₀₂₇</code> spike and the Loop 3 negative flip!</p>
+      <div class="controls" id="vlLoopBtns">
+        <span class="ctrl-label">Inspect Loop Depth:</span>
+        <button class="btn" onclick="setVarloopT(1)">T = 1</button>
+        <button class="btn" onclick="setVarloopT(2)">T = 2</button>
+        <button class="btn" onclick="setVarloopT(3)">T = 3</button>
+        <button class="btn active" onclick="setVarloopT(4)">T = 4 (Fixed Crashes!)</button>
+        <button class="btn" onclick="setVarloopT(5)">T = 5</button>
+      </div>
+      <div class="kpi-grid" id="vlKpis"></div>
+      <div class="grid-2-eq">
+        <div>
+          <div style="font-size:0.86rem;font-weight:700;margin-bottom:6px;">Block 3 Outlier Trajectory Across Loops 1 → 5</div>
+          <div id="vlOutlierChart"></div>
+        </div>
+        <div>
+          <div style="font-size:0.86rem;font-weight:700;margin-bottom:6px;">Depth Generalization: NLL &amp; Layer 13 Q β₃ (T = 1 → 5)</div>
+          <div id="vlNllChart"></div>
+        </div>
+      </div>
+      <div style="margin-top:14px;">
+        <div style="font-size:0.85rem;font-weight:700;margin-bottom:6px;">T = 3 Causal Sensitivity of #1 Outlier: Fixed-Depth Inkling (<code>d₂₀₂₇</code>) vs. Varloop (<code>d₉₂₄</code>)</div>
+        <div id="vlCausalBars"></div>
+      </div>
     </div>
   </section>
 </main>
@@ -1126,6 +1249,277 @@ function selectGenPrompt(pid) {
 }
 window.spotlightGen = pid => selectGenPrompt(pid);
 
+// ============================================================
+// TAB 6: PHASE 2 (Bias Rescue, Loop-Gain Strat, Clock, Routing Curve, Varloop)
+// ============================================================
+let biasMetric = 'delta_nll';
+function setBiasMetric(m) {
+  biasMetric = m;
+  document.getElementById('biasMetNll').classList.toggle('active', m==='delta_nll');
+  document.getElementById('biasMetKl').classList.toggle('active', m==='kl');
+  renderBiasRescue();
+}
+function renderBiasRescue() {
+  const cfs = DATA.exp5_bias.cfs;
+  const rows = [
+    ["Cut ALL cross-loop msgs", "cut_all_messages", "#6e7681", ""],
+    ["Freeze ALL gates (static mean)", "static_mean_gates_all", "#3fb950", "96.4% kept"],
+    ["Mean-ablate Top-10 in Gate", "mean_ablate_top10_in_gate", "#2ea043", ""],
+    ["Flip d₂₀₂₇ in Gate (no rescue)", "flip_d2027_in_gate", "#f85149", ""],
+    ["Flip d₂₀₂₇ + STATIC BIAS RESCUE", "flip_d2027_with_static_bias_rescue", "#3fb950", "99.7% rescued!"],
+    ["Zero Top-10 (frozen RMS)", "zero_top10_frozen_rms_in_gate", "#d29922", ""],
+    ["Flip Top-10 in Gate (no rescue)", "flip_top10_in_gate", "#da3633", ""],
+    ["Flip Top-10 + STATIC BIAS RESCUE", "flip_top10_with_static_bias_rescue", "#2ea043", "99.8% rescued!"],
+  ];
+  const maxV = 1.65;
+  document.getElementById('biasRescueBars').innerHTML = rows.map(([lbl, k, col, tag]) => {
+    const v = cfs[k][biasMetric];
+    return `<div class="bar-row" style="grid-template-columns:195px 1fr 145px;">
+      <div style="${tag?'font-weight:700;color:var(--green)':''}">${lbl}</div>
+      <div class="bar-track"><div class="bar-fill" style="width:${Math.min(100, Math.max(0, v)/maxV*100)}%;background:${col}"></div></div>
+      <div class="bar-num" style="${tag?'color:var(--green)':''}">${biasMetric==='delta_nll'?'+':''}${v.toFixed(4)}${tag?' · '+tag:''}</div>
+    </div>`;
+  }).join('');
+}
+
+let stratSlice = 'top10_dnll';
+function setStratSlice(s) {
+  stratSlice = s;
+  const ids = { top10_dnll: 'stratTop10', top25_dnll: 'stratTop25', all_dnll: 'stratAll', bot50_dnll: 'stratBot50' };
+  Object.entries(ids).forEach(([k, id]) => document.getElementById(id).classList.toggle('active', k===s));
+  renderStratBars();
+}
+function renderStratBars() {
+  const conds = DATA.exp5_strat.conditions;
+  const rows = [
+    ["d₂₀₂₇ Zero (Full)", "d2027_zero", "#3fb950"],
+    ["Undo L3 Cleanup (+32.4)", "L3_coda_copyL1", "#3fb950"],
+    ["d₂₀₂₇ Keys-Flip (Routing)", "d2027_keys_flip", "#58a6ff"],
+    ["d₂₀₂₇ Stream-Flip", "d2027_stream_flip", "#8b949e"],
+    ["Top-5 Keys-Flip", "top5_keys_flip", "#d29922"],
+    ["d₂₀₂₇ Gate-Flip (Controller)", "d2027_gate_flip", "#f85149"],
+    ["Direct β₃ = 0 Override", "beta_force_0.0", "#6e7681"],
+  ];
+  const vals = rows.map(r => conds[r[1]][stratSlice]);
+  const maxV = Math.max(0.25, ...vals.map(v => Math.abs(v)));
+  document.getElementById('stratBars').innerHTML = rows.map(([lbl, k, col]) => {
+    const v = conds[k][stratSlice];
+    return `<div class="bar-row" style="grid-template-columns:185px 1fr 82px;">
+      <div style="${k==='d2027_gate_flip'?'font-weight:800;color:var(--red)':''}">${lbl}</div>
+      <div class="bar-track"><div class="bar-fill" style="width:${Math.min(100, Math.max(0, v)/maxV*100)}%;background:${col}"></div></div>
+      <div class="bar-num">${v>=0?'+':''}${v.toFixed(4)}</div>
+    </div>`;
+  }).join('');
+  const ratio = (conds['d2027_gate_flip'][stratSlice] / Math.max(1e-4, Math.abs(conds['d2027_keys_flip'][stratSlice]))).toFixed(1);
+  document.getElementById('stratNote').innerHTML =
+    stratSlice === 'top10_dnll'
+      ? `<strong>Top-10% Hardest Multi-Loop Tokens:</strong> Mean T=1→T=3 loop gain is <code>+3.607 nats</code>. Even here, <code>d₂₀₂₇ Gate-Flip (+1.4309, KL=0.857)</code> beats <code>Keys-Flip (+0.1582, KL=0.068)</code> by <strong>${ratio}×</strong>, while undoing Loop 3 cleanup stays tiny (<code>KL = 0.0098</code>).`
+      : `<strong>Slice Comparison:</strong> In this slice, <code>d₂₀₂₇ Gate-Flip</code> = <code>${conds['d2027_gate_flip'][stratSlice]>=0?'+':''}${conds['d2027_gate_flip'][stratSlice].toFixed(4)}</code> vs. <code>Keys-Flip</code> = <code>${conds['d2027_keys_flip'][stratSlice]>=0?'+':''}${conds['d2027_keys_flip'][stratSlice].toFixed(4)}</code>.`;
+}
+
+let clockMode = 'rewind';
+function setClockMode(m) {
+  clockMode = m;
+  document.getElementById('clkRewind').classList.toggle('active', m==='rewind');
+  document.getElementById('clkFfwd').classList.toggle('active', m==='ffwd');
+  const arr = DATA.exp6_clock[m];
+  const sl = document.getElementById('clockSlider');
+  sl.max = arr.length - 1;
+  sl.value = Math.min(arr.length - 1, Math.max(0, arr.length - 2));
+  renderClock();
+}
+function renderClock() {
+  const arr = DATA.exp6_clock[clockMode];
+  const sl = document.getElementById('clockSlider');
+  const idx = Math.min(arr.length - 1, Math.max(0, parseInt(sl.value, 10)));
+  const pt = arr[idx];
+  document.getElementById('clockVal').textContent = `k = ${pt.k}`;
+
+  const tgtW = clockMode === 'rewind' ? pt.l18_write_L3 : pt.l18_write_L2;
+  const tgtV = clockMode === 'rewind' ? pt.v3_L3_d2027 : pt.v3_L2_d2027;
+  const tgtLbl = clockMode === 'rewind' ? 'Loop 3' : 'Loop 2';
+  document.getElementById('clockKpis').innerHTML = `
+    <div class="kpi"><div class="k-lbl">L18 Write (${tgtLbl})</div><div class="k-val" style="color:${tgtW<0?'var(--red)':'var(--green)'}">${tgtW>=0?'+':''}${tgtW.toFixed(1)}</div><div class="k-sub">${clockMode==='rewind'?'Clean L3: -71.6':'Clean L2: +73.6'}</div></div>
+    <div class="kpi"><div class="k-lbl">v₃ d₂₀₂₇ (${tgtLbl})</div><div class="k-val">${tgtV>=0?'+':''}${tgtV.toFixed(1)}</div><div class="k-sub">RMS-normalized</div></div>
+    <div class="kpi"><div class="k-lbl">Next-Token ΔNLL</div><div class="k-val">${pt.delta_nll>=0?'+':''}${pt.delta_nll.toFixed(4)}</div><div class="k-sub">KL: ${pt.kl.toFixed(4)}</div></div>
+    <div class="kpi"><div class="k-lbl">Top-1 Agree</div><div class="k-val">${pt.top1.toFixed(1)}%</div><div class="k-sub">k = ${pt.k} / 2304</div></div>
+  `;
+
+  const W = 520, H = 215, padL = 48, padR = 18, padT = 18, padB = 34;
+  const xLog = k => padL + (Math.log10(k) / Math.log10(2304)) * (W - padL - padR);
+  const yPos = v => H - padB - ((v + 85) / 170) * (H - padT - padB);
+  const rw = DATA.exp6_clock.rewind;
+  const ff = DATA.exp6_clock.ffwd;
+  const pRw = rw.map((r,i) => `${i?'L':'M'} ${xLog(r.k).toFixed(1)} ${yPos(r.l18_write_L3).toFixed(1)}`).join(' ');
+  const pFf = ff.map((r,i) => `${i?'L':'M'} ${xLog(r.k).toFixed(1)} ${yPos(r.l18_write_L2).toFixed(1)}`).join(' ');
+
+  document.getElementById('clockChartBox').innerHTML = `
+  <svg viewBox="0 0 ${W} ${H}" style="width:100%;">
+    ${[-75, -25, 0, 25, 75].map(yt => `
+      <line x1="${padL}" y1="${yPos(yt)}" x2="${W-padR}" y2="${yPos(yt)}" stroke="${yt===0?'var(--muted)':'var(--border)'}" stroke-dasharray="${yt===0?'4,3':'2,3'}"/>
+      <text x="${padL-6}" y="${yPos(yt)+4}" text-anchor="end" fill="var(--muted)" font-size="9.5">${yt>=0?'+':''}${yt}</text>
+    `).join('')}
+    <path d="${pRw}" fill="none" stroke="#f85149" stroke-width="${clockMode==='rewind'?2.8:1.6}" opacity="${clockMode==='rewind'?1:0.45}"/>
+    <path d="${pFf}" fill="none" stroke="#58a6ff" stroke-width="${clockMode==='ffwd'?2.8:1.6}" stroke-dasharray="5,3" opacity="${clockMode==='ffwd'?1:0.45}"/>
+    ${arr.map((r, i) => {
+      const yv = clockMode === 'rewind' ? r.l18_write_L3 : r.l18_write_L2;
+      const col = clockMode === 'rewind' ? '#f85149' : '#58a6ff';
+      return `<circle cx="${xLog(r.k)}" cy="${yPos(yv)}" r="${i===idx?7:4}" fill="${i===idx?'var(--accent)':col}" stroke="#fff" stroke-width="${i===idx?2:1}"/>`;
+    }).join('')}
+    ${[1, 10, 50, 250, 2304].map(kt => `<text x="${xLog(kt)}" y="${H-padB+15}" text-anchor="middle" fill="var(--muted)" font-size="9.5">${kt}</text>`).join('')}
+    <text x="${W/2}" y="${H-3}" text-anchor="middle" fill="var(--muted)" font-size="10">Patched Loop-Clock Coordinates k (log scale)</text>
+    <text x="${padL+6}" y="12" fill="#f85149" font-size="9.5" font-weight="700">● Rewind L3 write</text>
+    <text x="${padL+125}" y="12" fill="#58a6ff" font-size="9.5" font-weight="700">● Fast-Fwd L2 write</text>
+  </svg>`;
+}
+document.getElementById('clockSlider').oninput = renderClock;
+
+let rcMode = 'zero';
+function setRoutingCurveMode(m) {
+  rcMode = m;
+  document.getElementById('rcZero').classList.toggle('active', m==='zero');
+  document.getElementById('rcFlip').classList.toggle('active', m==='flip');
+  renderRoutingCurve();
+}
+function renderRoutingCurve() {
+  const arr = DATA.exp6_routing[rcMode];
+  const sl = document.getElementById('rcSlider');
+  const idx = Math.min(arr.length - 1, Math.max(0, parseInt(sl.value, 10)));
+  const pt = arr[idx];
+  document.getElementById('rcVal').textContent = `k = ${pt.k}`;
+
+  document.getElementById('rcKpis').innerHTML = `
+    <div class="kpi"><div class="k-lbl">Next-Token ΔNLL</div><div class="k-val" style="color:${pt.delta_nll>0.2?'var(--red)':pt.delta_nll>0.04?'var(--orange)':'var(--green)'}">+${pt.delta_nll.toFixed(4)}</div><div class="k-sub">β₃=0 bound: +0.804</div></div>
+    <div class="kpi"><div class="k-lbl">Mean β₃ (L2 / L3)</div><div class="k-val" style="font-size:1.1rem">${pt.b3_L2.toFixed(3)} / ${pt.b3_L3.toFixed(3)}</div><div class="k-sub">Clean: 0.850 / 0.804</div></div>
+    <div class="kpi"><div class="k-lbl">Global Gap Share</div><div class="k-val">${pt.gap_share_pct.toFixed(1)}%</div><div class="k-sub">of +2.990 total gap</div></div>
+    <div class="kpi"><div class="k-lbl">Top-1 Agree</div><div class="k-val">${pt.top1.toFixed(1)}%</div><div class="k-sub">k = ${pt.k} coords</div></div>
+  `;
+
+  const W = 520, H = 215, padL = 48, padR = 18, padT = 18, padB = 34;
+  const xLog = k => padL + (Math.log10(k) / Math.log10(1000)) * (W - padL - padR);
+  const yPos = v => H - padB - (v / 0.90) * (H - padT - padB);
+  const pZ = DATA.exp6_routing.zero.map((r,i) => `${i?'L':'M'} ${xLog(r.k).toFixed(1)} ${yPos(r.delta_nll).toFixed(1)}`).join(' ');
+  const pF = DATA.exp6_routing.flip.map((r,i) => `${i?'L':'M'} ${xLog(r.k).toFixed(1)} ${yPos(r.delta_nll).toFixed(1)}`).join(' ');
+
+  document.getElementById('rcChartBox').innerHTML = `
+  <svg viewBox="0 0 ${W} ${H}" style="width:100%;">
+    ${[0, 0.2, 0.4, 0.6, 0.8].map(yt => `
+      <line x1="${padL}" y1="${yPos(yt)}" x2="${W-padR}" y2="${yPos(yt)}" stroke="var(--border)" stroke-dasharray="2,3"/>
+      <text x="${padL-6}" y="${yPos(yt)+4}" text-anchor="end" fill="var(--muted)" font-size="9.5">${yt.toFixed(1)}</text>
+    `).join('')}
+    <line x1="${padL}" y1="${yPos(0.8037)}" x2="${W-padR}" y2="${yPos(0.8037)}" stroke="#f85149" stroke-dasharray="5,3" stroke-width="1.4"/>
+    <text x="${W-padR-4}" y="${yPos(0.8037)-4}" text-anchor="end" fill="#f85149" font-size="9" font-weight="700">β₃ = 0 override (+0.804)</text>
+    <path d="${pZ}" fill="none" stroke="#58a6ff" stroke-width="${rcMode==='zero'?2.8:1.6}" opacity="${rcMode==='zero'?1:0.45}"/>
+    <path d="${pF}" fill="none" stroke="#d29922" stroke-width="${rcMode==='flip'?2.8:1.6}" opacity="${rcMode==='flip'?1:0.45}"/>
+    ${arr.map((r, i) => {
+      const col = rcMode === 'zero' ? '#58a6ff' : '#d29922';
+      return `<circle cx="${xLog(r.k)}" cy="${yPos(r.delta_nll)}" r="${i===idx?7:4}" fill="${i===idx?'var(--accent)':col}" stroke="#fff" stroke-width="${i===idx?2:1}"/>`;
+    }).join('')}
+    ${[1, 5, 10, 50, 100, 500, 1000].map(kt => `<text x="${xLog(kt)}" y="${H-padB+15}" text-anchor="middle" fill="var(--muted)" font-size="9.5">${kt}</text>`).join('')}
+    <text x="${W/2}" y="${H-3}" text-anchor="middle" fill="var(--muted)" font-size="10">Top-k Global Routing Coords in Keys-Only (log scale)</text>
+    <text x="${padL+6}" y="12" fill="#58a6ff" font-size="9.5" font-weight="700">● Keys-Only ZERO</text>
+    <text x="${padL+120}" y="12" fill="#d29922" font-size="9.5" font-weight="700">● Keys-Only FLIP</text>
+  </svg>`;
+}
+document.getElementById('rcSlider').oninput = renderRoutingCurve;
+
+let curVlT = 4;
+function setVarloopT(T) {
+  curVlT = T;
+  document.querySelectorAll('#vlLoopBtns .btn').forEach((b, i) => b.classList.toggle('active', i+1===T));
+  const fT = DATA.extra_loops[`T=${T}`];
+  const vT = DATA.exp7_varloop.loops[`T=${T}`];
+  const fT5 = DATA.extra_loops['T=5'];
+  const vT5 = DATA.exp7_varloop.loops['T=5'];
+  const fB3 = T > 1 ? fT.beta3_L12_Q[T-2] : null;
+  const vB3 = T > 1 ? vT.beta3_L13_Q[T-2] : null;
+
+  document.getElementById('vlKpis').innerHTML = `
+    <div class="kpi"><div class="k-lbl">Fixed Inkling NLL (T=${T})</div><div class="k-val" style="color:${T===3?'var(--green)':'var(--red)'}">${fT.nll.toFixed(3)}</div><div class="k-sub">L13 Q β₃: ${fB3===null?'N/A':fB3.toFixed(3)}</div></div>
+    <div class="kpi"><div class="k-lbl">Varloop NLL (T=${T})</div><div class="k-val" style="color:var(--accent)">${vT.nll.toFixed(3)}</div><div class="k-sub">L13 Q β₃: ${vB3===null?'N/A':vB3.toFixed(3)}</div></div>
+    <div class="kpi"><div class="k-lbl">Fixed v₃ d₂₀₂₇ (L${T})</div><div class="k-val" style="color:${fT5.v3_d2027_rms[T-1]<0?'var(--red)':'var(--orange)'}">${fT5.v3_d2027_rms[T-1]>=0?'+':''}${fT5.v3_d2027_rms[T-1].toFixed(1)}</div><div class="k-sub">45.6% sq-norm at L1</div></div>
+    <div class="kpi"><div class="k-lbl">Varloop #1 d₉₂₄ / d₂₀₂₇</div><div class="k-val" style="font-size:1.1rem;color:var(--green)">+${vT5.v3_top_rms[T-1].toFixed(1)} / +${DATA.exp7_varloop.d2027_traj[T-1].toFixed(1)}</div><div class="k-sub">d₂₀₂₇ shrunk to 1.23%!</div></div>
+  `;
+
+  // Chart A: Block 3 Outlier trajectories
+  const W = 520, H = 220, padL = 44, padR = 16, padT = 22, padB = 30;
+  const xL = l => padL + ((l - 1) / 4) * (W - padL - padR);
+  const yO = v => H - padB - ((v + 12) / 50) * (H - padT - padB);
+  const fPts = [1,2,3,4,5].map(l => [xL(l), yO(fT5.v3_d2027_rms[l-1])]);
+  const vTop = [1,2,3,4,5].map(l => [xL(l), yO(vT5.v3_top_rms[l-1])]);
+  const v2027 = [1,2,3,4,5].map(l => [xL(l), yO(DATA.exp7_varloop.d2027_traj[l-1])]);
+
+  document.getElementById('vlOutlierChart').innerHTML = `
+  <svg viewBox="0 0 ${W} ${H}" style="width:100%;">
+    <rect x="${xL(3.5)}" y="${padT}" width="${W-padR-xL(3.5)}" height="${H-padT-padB}" fill="var(--bg3)" opacity="0.6"/>
+    ${[-10, 0, 10, 20, 30].map(yt => `
+      <line x1="${padL}" y1="${yO(yt)}" x2="${W-padR}" y2="${yO(yt)}" stroke="${yt===0?'var(--muted)':'var(--border)'}" stroke-dasharray="3,3"/>
+      <text x="${padL-6}" y="${yO(yt)+4}" text-anchor="end" fill="var(--muted)" font-size="9.5">${yt}</text>
+    `).join('')}
+    <path d="${fPts.map((p,i)=>(i?'L':'M')+p[0]+','+p[1]).join(' ')}" fill="none" stroke="#f85149" stroke-width="2.5"/>
+    <path d="${vTop.map((p,i)=>(i?'L':'M')+p[0]+','+p[1]).join(' ')}" fill="none" stroke="#58a6ff" stroke-width="2.4"/>
+    <path d="${v2027.map((p,i)=>(i?'L':'M')+p[0]+','+p[1]).join(' ')}" fill="none" stroke="#3fb950" stroke-width="2.1" stroke-dasharray="5,3"/>
+    ${[1,2,3,4,5].map(l => `
+      <circle cx="${fPts[l-1][0]}" cy="${fPts[l-1][1]}" r="${l===T?7:4}" fill="#f85149" stroke="#fff" stroke-width="${l===T?2:1}"/>
+      <circle cx="${vTop[l-1][0]}" cy="${vTop[l-1][1]}" r="${l===T?7:4}" fill="#58a6ff" stroke="#fff" stroke-width="${l===T?2:1}"/>
+      <circle cx="${v2027[l-1][0]}" cy="${v2027[l-1][1]}" r="${l===T?6:3.5}" fill="#3fb950" stroke="#fff" stroke-width="${l===T?2:1}"/>
+      <text x="${xL(l)}" y="${H-padB+15}" text-anchor="middle" fill="${l===T?'var(--accent)':'var(--muted)'}" font-size="10" font-weight="${l===T?800:500}">Loop ${l}</text>
+    `).join('')}
+    <text x="${padL+4}" y="13" fill="#f85149" font-size="9.2" font-weight="700">● Fixed d₂₀₂₇ (45.6%)</text>
+    <text x="${padL+132}" y="13" fill="#58a6ff" font-size="9.2" font-weight="700">● Varloop #1 d₉₂₄ (16%)</text>
+    <text x="${padL+275}" y="13" fill="#3fb950" font-size="9.2" font-weight="700">● Varloop d₂₀₂₇ (1.2%)</text>
+  </svg>`;
+
+  // Chart B: NLL & L13 Q beta3
+  const fNlls = [1,2,3,4,5].map(l => DATA.extra_loops[`T=${l}`].nll);
+  const vNlls = [1,2,3,4,5].map(l => DATA.exp7_varloop.loops[`T=${l}`].nll);
+  const yN = v => H - padB - ((v - 1.35) / 1.55) * (H - padT - padB);
+  const yB = b => H - padB - (b / 1.15) * (H - padT - padB);
+
+  document.getElementById('vlNllChart').innerHTML = `
+  <svg viewBox="0 0 ${W} ${H}" style="width:100%;">
+    ${[1.5, 2.0, 2.5].map(yt => `
+      <line x1="${padL}" y1="${yN(yt)}" x2="${W-padR}" y2="${yN(yt)}" stroke="var(--border)" stroke-dasharray="3,3"/>
+      <text x="${padL-6}" y="${yN(yt)+4}" text-anchor="end" fill="var(--muted)" font-size="9.5">${yt.toFixed(1)}</text>
+    `).join('')}
+    <path d="${[1,2,3,4,5].map((l,i)=>(i?'L':'M')+xL(l)+','+yN(fNlls[i])).join(' ')}" fill="none" stroke="#f85149" stroke-width="2.4"/>
+    <path d="${[1,2,3,4,5].map((l,i)=>(i?'L':'M')+xL(l)+','+yN(vNlls[i])).join(' ')}" fill="none" stroke="#58a6ff" stroke-width="2.4"/>
+    <path d="${[2,3,4,5].map((l,i)=>(i?'L':'M')+xL(l)+','+yB(fT5.beta3_L12_Q[i])).join(' ')}" fill="none" stroke="#d29922" stroke-width="2" stroke-dasharray="4,3"/>
+    <path d="${[2,3,4,5].map((l,i)=>(i?'L':'M')+xL(l)+','+yB(vT5.beta3_L13_Q[i])).join(' ')}" fill="none" stroke="#39c5cf" stroke-width="2" stroke-dasharray="4,3"/>
+    ${[1,2,3,4,5].map((l,i) => `
+      <circle cx="${xL(l)}" cy="${yN(fNlls[i])}" r="${l===T?6.5:4}" fill="#f85149" stroke="#fff" stroke-width="${l===T?2:1}"/>
+      <circle cx="${xL(l)}" cy="${yN(vNlls[i])}" r="${l===T?6.5:4}" fill="#58a6ff" stroke="#fff" stroke-width="${l===T?2:1}"/>
+      <text x="${xL(l)}" y="${H-padB+15}" text-anchor="middle" fill="${l===T?'var(--accent)':'var(--muted)'}" font-size="10" font-weight="${l===T?800:500}">T = ${l}</text>
+    `).join('')}
+    ${[2,3,4,5].map((l,i) => `
+      <circle cx="${xL(l)}" cy="${yB(fT5.beta3_L12_Q[i])}" r="${l===T?6:3.5}" fill="#d29922"/>
+      <circle cx="${xL(l)}" cy="${yB(vT5.beta3_L13_Q[i])}" r="${l===T?6:3.5}" fill="#39c5cf"/>
+    `).join('')}
+    <text x="${padL+4}" y="13" fill="#f85149" font-size="9" font-weight="700">● Fixed NLL</text>
+    <text x="${padL+78}" y="13" fill="#58a6ff" font-size="9" font-weight="700">● Varloop NLL</text>
+    <text x="${padL+166}" y="13" fill="#d29922" font-size="9" font-weight="700">● Fixed β₃</text>
+    <text x="${padL+238}" y="13" fill="#39c5cf" font-size="9" font-weight="700">● Varloop β₃ (0.997–0.999)</text>
+  </svg>`;
+
+  // Side-by-side causal bars at T=3
+  const vc = DATA.exp7_varloop.causal_T3;
+  const cRows = [
+    ["Fixed Inkling: Flip d₂₀₂₇ (Gate-Only)", DATA.conditions.B_gate_only_postrms_flip.delta_nll, "#f85149"],
+    ["Varloop: Flip #1 d₉₂₄ (Gate-Only)", vc.varloop_top_flip_gate.delta_nll, "#3fb950"],
+    ["Fixed Inkling: Flip d₂₀₂₇ (Full)", DATA.conditions['A_postrms_scale_-1.0'].delta_nll, "#d29922"],
+    ["Varloop: Flip #1 d₉₂₄ (Full)", vc.varloop_top_flip_full.delta_nll, "#58a6ff"],
+    ["Fixed Inkling: Force β₃ = 0", DATA.conditions['B_beta_force_0.0_all'].delta_nll, "#6e7681"],
+    ["Varloop: Force β₃ = 0", vc['varloop_beta_force_0.0'].delta_nll, "#39c5cf"],
+  ];
+  document.getElementById('vlCausalBars').innerHTML = cRows.map(([lbl, v, col]) => `
+    <div class="bar-row" style="grid-template-columns:235px 1fr 78px;">
+      <div>${lbl}</div>
+      <div class="bar-track"><div class="bar-fill" style="width:${Math.min(100, v/0.85*100)}%;background:${col}"></div></div>
+      <div class="bar-num">+${v.toFixed(4)}</div>
+    </div>
+  `).join('');
+}
+
 // Initial render
 selectCircuitPreset('B_gate_only_postrms_flip');
 renderSweep();
@@ -1135,6 +1529,11 @@ renderTanhViz();
 renderCleanupAndMulti();
 setLoopT(3);
 selectGenPrompt('gen_logic_order');
+renderBiasRescue();
+renderStratBars();
+renderClock();
+renderRoutingCurve();
+setVarloopT(4);
 </script>
 </body>
 </html>
