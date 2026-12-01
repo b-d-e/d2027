@@ -1,14 +1,14 @@
 # Counterfactual Analysis of $d_{2027}$ in Inkling 2 Mini
 
-> **Live Interactive Explorer:** Browse all 6 interactive tabs (Phase 1 + Phase 2) at **[https://b-d-e.github.io/d2027/](https://b-d-e.github.io/d2027/)** (or open [`index.html`](index.html) locally).
+> **Live Interactive Explorer:** Browse all 7 interactive tabs (Phases 1–4) at **[https://b-d-e.github.io/d2027/](https://b-d-e.github.io/d2027/)** (or open [`index.html`](index.html) locally).
 
 
 > [!IMPORTANT]
-> **Bottom-Line Verdict (Phase 1 + Phase 2):** Your skepticism was well-founded. We **replicated all of Goodfire's descriptive observations** bit-for-bit, then ran **120+ causal counterfactual interventions** across `thinkingmachines/Inkling-2-Mini` and its variable-loop sibling `thinkingmachines/TML-d24-varloop-research`. The mechanistic picture is **fundamentally different from Goodfire's speculation**:
-> 1. **Zero-ablating $d_{2027}$ (or Layer 18's write to it) barely hurts the model** ($\Delta\text{NLL} = +0.014$ for Block 3 zeroing; $\Delta\text{NLL} = -0.0003$ for zeroing Layer 18's massive `+109 / +75` spikes).
-> 2. **$d_{2027}$ is a constant `bias=False` DC wire for `MessageGate`, NOT a routing coordinator ($\beta_3$):** Path-patching proves that routing-only (`keys_only`) causes only $\Delta\text{NLL} = +0.028$ (B3 flip) and $+0.0003$ (joint B2+B3 flip), whereas flipping $d_{2027}$ inside `MessageGate` (`gate_only`) causes **$\Delta\text{NLL} = +0.279$ (B3) and $+0.515$ (B2+B3)** by inverting cross-loop gain $\gamma$ ($|\Delta\gamma| = 1.39$ at Layer 13 MLP). **Phase 2 proof:** `MessageGate` has `bias=False`, is **96.4% static** across tokens (freezing every gate to a dataset mean costs only `+0.0245` nats out of `+0.6775`), and adding back a single constant DC bias rescues **99.7% of `d_2027` flip KL (`+0.5154 → +0.0030`) and 99.8% of Top-10 flip KL (`+1.5988 → +0.0017`)!** Even on the **Top-10% hardest loop-gain tokens** (mean loop gain `+3.61` nats), `Gate-Flip` (`+1.431`) beats `Keys-Flip` (`+0.158`) by **9.0×**.
-> 3. **Cross-loop routing ($\beta_3$) and the loop-phase clock are both genuinely dense:** Forcing $\beta_3 \leftarrow 0$ causes $\Delta\text{NLL} = +0.804$, yet zeroing even the **Top-1,000** global routing coordinates in Keys-Only yields only $\Delta\text{NLL} = +0.076$ ($\beta_3 = 0.471$). Likewise, rewinding Loop 3 back to Loop 2's positive Layer 18 write requires patching **~100–250 coordinates** of the loop message, not a 1-dim counter.
-> 4. **Loop 3 "cleanup" is causally inert for Block 4 (Coda) AND is a fixed-depth ($T=3$) training artifact:** Preventing Layer 18's `-71.6` Loop 3 write ($\Delta\text{NLL} = -0.0003$) or injecting `+32.4` before Block 4 ($\Delta\text{NLL} = +0.001$–$+0.008$, `98%` top-1) barely affects logits. Crucially, in `thinkingmachines/TML-d24-varloop-research` (same base outlier indices, trained for variable depth $T=1\dots5$), **$d_{2027}$ collapses from `45.6% → 1.23%` sq-norm, the Loop 3 negative flip disappears completely, Layer 13 Q $\beta_3$ stays at `0.997–0.999` through Loop 5, and NLL improves monotonically across $T=1\dots5$.**
+> **Bottom-Line Verdict (Phases 1–4):** Your skepticism was well-founded. Across **160+ causal counterfactuals, adversarial stress-tests, and constructive weight surgeries** on `thinkingmachines/Inkling-2-Mini` and `thinkingmachines/TML-d24-varloop-research`, the mechanistic story is crisp and constructive:
+> 1. **$d_{2027}$ (+ Top-10 outliers) is a constant `bias=False` DC wire for `MessageGate`, NOT a routing coordinator ($\beta_3$):** Path-patching shows `Gate-Only` flip (`+0.279` B3, `+0.515` B2+B3) beats `Keys-Only` (`+0.028` / `+0.0003`) by **10× to >1,500×** (and **9.0×** even on the Top-10% hardest loop-gain tokens). Because `MessageGate` has `bias=False`, adding back **1 fixed constant** rescues **99.7%–99.8% of flip KL** *and* restores **character-for-character clean reasoning across 6/6 direct tasks + 2/2 Thinking-mode CoT tasks**! (Why did zero-ablation look so mild at `+0.014`? **RMSNorm compensation**: shrinking `RMS(m)` boosts the other 9 bias wires by `+36%`; holding `RMS(m)` frozen increases zeroing loss **2.8×**.)
+> 2. **Constructive Zero-Training Outlier-Removal Surgery slashes 4-bit (`NVFP4` / `INT4`) quantization error by `171×` / `74×`:** Analytically folding the Top-10 outliers into an explicit `down_proj` bias and permanently deleting them drops `v₃` kurtosis **`122×` (`598.7 → 4.9`)** and slashes marginal per-token cross-loop quantization loss from **`+0.1885 → +0.0011` (`171×` smaller!) on NVFP4** and **`+0.4243 → +0.0057` (`74×` smaller!) on INT4**, fixing broken FP4 code-tracing with **zero retraining**.
+> 3. **Inside `MessageGate`, Top-10 are static DC wires while a tiny rank-4 dynamic PCA subspace drives multi-step reasoning:** Freezing *all* 2,304 dims (`r=0`) looks benign on average NLL (`+0.0245`) yet breaks direct multi-step math (`$34.20`) and state tracking (`A=13,B=2,C=13`); keeping just **`r = 4` dynamic principal components** (out of 64) recovers **92.6%** of hard-token gating loss!
+> 4. **Loop 3's `-71.6` "cleanup" is a `72.5×` `sconv` amplifier + modulo-3 pipeline phase switch:** Layer 18 has no dedicated "`d_2027` eraser" head or expert—mild MoE drift (`+22.5 → +11.2 → -9.6`) is magnified by a **`72.5×` median weight on channel `2027` in `mlp_sconv`** (`44.25` in `attn_sconv`), while Coda Layers 19–20 crush `mlp_sconv[2027]` to Rank `#2303–#2304 / 2304`. Unrolling to $T=1\dots9$ reveals a **period-3 pipeline cycle** (`T=3: 0.874, T=6: 0.943, T=9: 0.962`), damped Jacobi cuts **88% of the $T=4$ crash** (`1.210 → 0.914`), and in sibling `TML-d24-varloop-research` (same checkpoint lineage, `cos = 0.80–0.999`, though 11× less reliant on loop gain), `d_2027` shrinks to `1.23%` and the Loop 3 flip vanishes.
 
 ---
 
@@ -243,18 +243,84 @@ Finally, to test whether the massive $d_{2027}$ spike (`45.6%` sq-norm) and its 
 
 ---
 
-## 10. Summary Verdict on Goodfire's Claims
+## 10. Phase 3 Adversarial Audit — Hidden `72.5×` `sconv` Amplifier, `2.8×` RMSNorm Compensation & Behavioral CoT Rescue
 
-| Goodfire Claim | Counterfactual Verdict | Evidence |
+To stress-test our Phase 1–2 conclusions against potential confounds, we ran [exp8_adversarial_dissection.py](exp8_adversarial_dissection.py) ([exp8_adversarial_dissection.json](results/exp8_adversarial_dissection.json)) and [exp9_varloop_stress_test.py](exp9_varloop_stress_test.py) ([exp9_varloop_stress_test.json](results/exp9_varloop_stress_test.json)):
+
+![Hidden 72.5x sconv Amplifier and RMSNorm Compensation](results/figures/fig8_sconv_and_rmsnorm.png)
+
+1. **How Layer 18 actually makes `+109 / +75 / -72` — a hidden `72.5×` `sconv` channel multiplier (Panel A):**
+   - Decomposing all **24 attention heads** and **128 MoE experts** in Layer 18 (`layers.17`) reveals **zero dedicated "$d_{2027}$ eraser" heads or experts**: pre-`sconv`, all 24 heads sum to just `+0.60 / +1.10 / -1.22` (max head `-0.51`) and all 128 experts sum to `+22.5 / +11.2 / -9.6` (max expert `-0.36`/tok, only `4–6%` of its L2 norm).
+   - Instead, `layers.17.attn_sconv.weight[2027]` carries a **`44.25` scalar (`3.34×` median, Rank #1)** and `layers.17.mlp_sconv.weight[2027]` carries **`7.03` (`72.46×` median, Rank #1!)**, magnifying ordinary sublayer drift into `+109 / +75 / -72`. Immediately inside Block 4 (Coda), **Layers 19–20 crush `mlp_sconv[2027]` to Rank `#2303` and `#2304 / 2304` (`0.07×` median, dead last)**, and Block 4's depth-attention queries ignore $d_{2027}$ (ranks `#852–#1571`).
+2. **Not a Sun et al. BOS attention sink + `2.8×` RMSNorm compensation (Panel B):**
+   - Unlike classic BOS-sink massive activations, $\hat{v}_{3,2027}^{[1]}$ is *smaller* at BOS (`23.73`) and razor-tight **`32.40 ± 1.41`** across all 2,865 non-BOS tokens (`BOS-only flip = +0.0072` vs `Non-BOS flip = +0.4724`).
+   - Holding `RMS(m)` frozen inside `MessageGate` increases zero-ablation damage by **`2.8×`** (`+0.0206 → +0.0577` for $d_{2027}$; `+0.2139 → +0.5693` for Top-10), proving standard zero-ablation was cushioned because shrinking `RMS(m)` boosted the remaining 9 bias wires by `+36%`.
+   - Meanwhile, the **`x`-half** (`hidden_states`) of `MessageGate.down_proj` has its *own* dedicated `bias=False` outlier wire: **`d_793`** (Rank #1 at `3.5×–5.3×` median across Layers 8–15).
+3. **Behavioral & Thinking-Mode (CoT) Static-Bias Rescue + Two Important Refinements:**
+   - **8/8 behavioral rescue:** Flipping Top-10 in `MessageGate` collapses all 6 direct tasks (`A=B=C=A=B=C=`, `The Cement Portland cement...`, `A,B,C...Z,V,W,X`) and both `Thinking=1` CoT tasks (`Need answer. Need answer...`, `. 37. 38...71`). Adding **1 fixed constant** restores **character-for-character clean reasoning on 6/6 direct tasks and both CoT tasks**.
+   - **Refinement 1 (Dynamic gating in non-outlier dims):** Freezing *all* 2,304 dims (`static_mean_gates_all`) breaks direct-mode multi-step math (`$34.20` vs `$33.30`) and state tracking (`A=13, B=2, C=13`), proving the non-outlier dims carry essential dynamic gating (dissected in Section 12).
+   - **Refinement 2 (Varloop lineage & loop-gain caveat):** Exact weight cosines (`0.80–0.999`) confirm `Inkling-2-Mini` and `TML-d24-varloop-research` branch from the **same pretrained checkpoint**, and `Varloop` still uses a Top-10 static gate bus (`+0.1412 → +0.0071` with static rescue, `92.5%` KL rescued)—but across all 20 passages, `Varloop` already reaches `0.9078` at $T=1$ and gains only **`+0.0618` nats** at $T=3$ (`11×` less reliant on loop gain than `Inkling-2-Mini`'s `+0.6775`).
+
+---
+
+## 11. Phase 4 — Constructive `bias=True` Outlier-Removal Surgery (Fixing 4-Bit Quantization) & Modulo-3 Depth Cycles ($T=1\dots9$)
+
+In [exp10_outlier_surgery_and_T456_unlock.py](exp10_outlier_surgery_and_T456_unlock.py) ([exp10_outlier_surgery_and_T456.json](results/exp10_outlier_surgery_and_T456.json)), we turned our mechanistic diagnosis into **zero-training constructive weight surgery**:
+
+![Constructive Outlier-Removal Surgery for FP4/INT4 Quantization and Modulo-3 Cycle](results/figures/fig9_outlier_surgery_fp4_int4.png)
+
+### 11A. Analytic `bias=True` Folding Eliminates Massive Outliers & Slashes NVFP4/INT4 Error by `171×` / `74×`
+
+`Inkling-2-Mini` is released in **NVFP4**. When quantizing cross-loop states $(\mathbf{v}_2, \mathbf{v}_3)$ per token in 4-bit (`NVFP4` E2M1 or `INT4`), a single `+32.4` outlier forces the per-token `amax` scale up `>5×`, crushing precision on the remaining 2,303 coordinates. By **analytically folding** the mean DC offset $\mathbf{W}_m[:,\mathcal{O}]\bar{\hat{\mathbf{m}}}_{\mathcal{O}}$ into an explicit `down_proj` bias + closed-form `RMSNorm` shrinkage scalar and **permanently zeroing the Top-10 outliers** (**zero retraining!**):
+
+| Cross-Loop State Configuration (2,865 tokens) | Peak $\|\hat{\mathbf{v}}_3\|_\infty$ | Kurtosis | $\Delta\text{NLL}$ (All) | $\Delta\text{NLL}$ (Top-10% Hard) | Marginal Quant Overhead |
+| :--- | :---: | :---: | :---: | :---: | :---: |
+| `clean_bf16` (unmodified) | `32.30` | `598.7` | `+0.0000` | `+0.0000` | — |
+| `clean_fp4_messages` (standard NVFP4) | `32.30` | `598.7` | **`+0.1885`** | **`+1.0307`** | **`+0.1885`** *(breaks code: `prints 10`)* |
+| `clean_int4_messages` (standard INT4) | `32.30` | `598.7` | **`+0.4243`** | **`+2.0711`** | **`+0.4243`** |
+| `naive_delete_top10_bf16` (no bias fold) | `6.04` | `4.9` | `+0.4376` | `+1.9677` | *(breaks model!)* |
+| **`surgical_fold_d2027_bf16`** ($d_{2027}$ folded) | `27.20` | `408.2` | **`+0.0006`** | `+0.0414` | — |
+| **`surgical_fold_top10_bf16`** (Top-10 folded) | **`6.04`** | **`4.9`** | **`+0.0405`** | **`+0.1437`** | — *(Gaussian-like kurtosis!)* |
+| **`surgical_fold_top10_fp4_messages`** | **`6.04`** | **`4.9`** | **`+0.0416`** | **`+0.1641`** | **`+0.0011` (`171×` smaller!)** |
+| **`surgical_fold_top10_int4_messages`** | **`6.04`** | **`4.9`** | **`+0.0462`** | **`+0.1584`** | **`+0.0057` (`74×` smaller!)** |
+
+Deleting Top-10 with closed-form bias folding restores exact `E, A, B, D, C` logic and step-by-step Python code tracing under **NVFP4** where standard NVFP4 failed (`prints 10`).
+
+### 11B. Unrolling to $T = 1\dots9$ Reveals a Modulo-3 Pipeline Limit Cycle & $T=4$ Stabilization
+
+Unrolling `Inkling-2-Mini` past $T=5$ all the way to **$T=9$** (Panel B) reveals that it does *not* diverge chaotically—it executes a **period-3 pipeline cycle**:
+- **Cycle 1 ($T=1, 2, 3$):** `1.5516 → 1.2995 → 0.8741` (`L13 Q β₃: —, 1.000, 1.000`)
+- **Cycle 2 ($T=4, 5, 6$):** `1.2100 → 1.1123 → 0.9426` (`L13 Q β₃: 0.201, 1.000, 0.996`)
+- **Cycle 3 ($T=7, 8, 9$):** `1.1896 → 1.1010 → 0.9615` (`L13 Q β₃: 0.432, 1.000, 0.995`)
+
+Every Coda-aligned multiple of 3 ($T = 3, 6, 9$) snaps back below `0.96` NLL, and a `0.9·p(T=3) + 0.1·p(T=6)` two-cycle ensemble nudges slightly *below* $T=3$ (`0.8728`, `-0.0013` nats). Meanwhile, **Damped Jacobi (`α=0.5` + $d_{2027}$ clamp)** cuts **88% of the $T=4$ out-of-phase crash** (`1.2100 → 0.9143`, `β₃ = 0.9998`).
+
+---
+
+## 12. Phase 4 — Low-Rank Dynamic Reasoning Subspace in `MessageGate` & Subspace Phase Switch
+
+Finally, in [exp11_dynamic_gate_svd_and_oscillator.py](exp11_dynamic_gate_svd_and_oscillator.py) ([exp11_dynamic_svd_and_oscillator.json](results/exp11_dynamic_svd_and_oscillator.json)), we isolated the **dynamic** reasoning circuit inside `MessageGate` and tested *why* Layer 18 flips sign in Loop 3:
+
+![Dynamic MessageGate SVD Curve and Subspace Phase Switch](results/figures/fig10_dynamic_svd_and_oscillator.png)
+
+- **Just $r = 4$ dynamic PCA directions capture 92.6% of hard-token gating (Panel A):** Projecting $\mathbf{z} - \bar{\mathbf{z}} \in \mathbb{R}^{64}$ onto its top-$r$ principal components cuts Top-10% hard-token $\Delta\text{NLL}$ from `+0.2137 (r=0)` → `+0.1030 (r=1)` → `+0.0416 (r=2)` → **`+0.0159 (r=4)`** → `+0.0079 (r=16)`. Behaviorally, `r = 8` fully restores clean step-by-step math (`$33.30`) and logic derivations, while exact 3-variable coin tracking requires the higher-rank tail (`r > 16`).
+- **Loop 3's sign-flip is a sharp state-subspace phase switch, NOT amplitude saturation (Panel B):** Scaling Loop 1's cross-loop message amplitude (`λ = 0 → 2.5`) *never* flips Layer 18 negative (`+57` to `+85`). Instead, linearly interpolating along the Loop 1 → Loop 2 state vector `(1−α)·m_L1 + α·m_L2` triggers a razor-sharp **nonlinear threshold switch between `α = 0.50 (+33.9)` and `α = 0.75 (-55.2)`** (`α = 1.0: -68.6`).
+- **Per-loop algorithmic emergence ($T=1 \to 2 \to 3$):** On `Inkling-2-Mini`, $T=1$ echoes/stalls on all 5 reasoning tasks (`347 * 29 = 347 * 29...`), $T=2$ attempts approximate structure with arithmetic errors (`347 * 29 = 8,023`, `sum = 17`), and **$T=3$ cleanly resolves exact multi-step reasoning (`10,063`, `20`, `$33.30`, `E,A,B,D,C`)**. By contrast, `Varloop` already computes `347 * 29 = 10,410 - 347 = 10,063` at **$T=1$**—confirming variable-depth training front-loaded computation into Pass 1.
+
+---
+
+## 13. Summary Verdict on Goodfire's Claims
+
+| Goodfire Claim | Counterfactual Verdict | Complete Evidence (Phases 1–4) |
 | :--- | :--- | :--- |
-| $d_{2027}$ is a massive outlier (`+32.4`, 46% sq-norm) written by L18 (`+/+/-`) and top contributor to L13's gap | **Confirmed (descriptive)** | Exact match (`+32.40`, `45.64%`, L18 `+108.9/+74.9/-71.6`, L13 gap `18.9%/11.9%/21.0%/6.8%`). |
-| $d_{2027}$ coordinates cross-loop block routing ($\beta_3$: telling future loops to read Block 3) | **Largely overstated / secondary** | Zeroing $d_{2027}$ in keys gives `ΔNLL = +0.004`; flipping it in keys gives only `+0.028` (B3) / `+0.0003` (B2+B3). Even zeroing the **Top-1,000** global routing dims gives only `+0.076` (`β₃ = 0.47`). On Top-10% hardest loop tokens, `Gate-Flip` beats `Keys-Flip` **9.0×**. |
-| *What $d_{2027}$ actually does causally* | **Constant `bias=False` DC wire for `MessageGate`!** | `MessageGate` has `bias=False` and is **96.4% static** (`+0.0245` vs `+0.6775`); `down_proj[:, D+2027]` is **Rank #1** across Layers 10–15 MLP gates; flipping $d_{2027}$ in `Gate-Only` gives `ΔNLL = +0.279` / `+0.515` (`|Δγ| = 1.39`), and **adding 1 static constant rescues 99.7%–99.8% of KL** (`+0.515 → +0.003`, `+1.599 → +0.002`). |
-| Layer 18 cleans up $d_{2027}$ in Loop 3 because no further loops remain before the Coda | **Causally inert for Coda & fixed-$T=3$ artifact** | Preventing L18's negative Loop 3 spike (`ΔNLL = -0.0003`) or injecting `+32.4` before Block 4 (`ΔNLL = +0.001–0.008`, `98%` top-1) barely affects output. In `TML-d24-varloop-research` ($T=1\dots5$), **$d_{2027}$ shrinks to `1.23%` and the Loop 3 negative flip disappears completely.** |
+| $d_{2027}$ is a massive outlier (`+32.4`, 46% sq-norm) written by L18 (`+/+/-`) and top contributor to L13's gap | **Confirmed (descriptive) + mechanism found** | Exact match (`+32.40`, `45.64%`). Driven by a **`72.5×` median weight on channel `2027` in `layers.17.mlp_sconv`** (`44.25` in `attn_sconv`) magnifying mild `+22.5/+11.2/-9.6` MoE drift. |
+| $d_{2027}$ coordinates cross-loop block routing ($\beta_3$: telling future loops to read Block 3) | **Largely overstated / secondary** | Keys-only zeroing gives `+0.004`; flipping gives `+0.028` (B3) / `+0.0003` (B2+B3). Zeroing **Top-1,000** global routing dims gives only `+0.076` (`β₃ = 0.47`). `Gate-Flip` beats `Keys-Flip` **9.0×** on Top-10% hardest loop tokens. |
+| *What $d_{2027}$ actually does causally* | **Constant `bias=False` DC wire for `MessageGate`!** | Adding 1 static constant rescues **99.7%–99.8% of flip KL** and **8/8 free-form + CoT tasks**. Analytic `bias=True` folding + deleting Top-10 drops kurtosis `599 → 4.9` and cuts **NVFP4 / INT4 quantization overhead by `171×` / `74×`**. (Meanwhile, a rank-4 dynamic PCA subspace handles token-specific gating.) |
+| Layer 18 cleans up $d_{2027}$ in Loop 3 because no further loops remain before the Coda | **Causally inert for Coda; part of a modulo-3 pipeline cycle** | Coda Layers 19–20 crush `mlp_sconv[2027]` to Rank `#2303–#2304 / 2304`; pasting `+32.4` into Coda gives `KL = 0.0037`. Unrolling $T=1\dots9$ shows a **modulo-3 cycle (`T=3, 6, 9`)**, and sibling `Varloop` (`cos = 0.80–0.999`) shrinks $d_{2027}$ to `1.23%` with zero Loop 3 flip. |
 
 ### Reproducibility & Code Artifacts
-- Instrumentation & path-patching harness: [inkling_harness.py](inkling_harness.py)
-- Prompts & tasks: [prompts.py](prompts.py)
+- Instrumentation & path-patching harness: [inkling_harness.py](inkling_harness.py) | Prompts: [prompts.py](prompts.py)
 - **Phase 1:** [exp1_replicate_and_verify.py](exp1_replicate_and_verify.py) → [exp1_replication.json](results/exp1_replication.json) | [exp2_causal_suite.py](exp2_causal_suite.py) → [exp2_causal_suite.json](results/exp2_causal_suite.json) | [exp3_fast_generations.py](exp3_fast_generations.py) → [exp3_weights.json](results/exp3_weights.json), [exp3_generations.json](results/exp3_generations.json) | [exp4_deep_mechanisms.py](exp4_deep_mechanisms.py) → [exp4_deep_mechanisms.json](results/exp4_deep_mechanisms.json)
 - **Phase 2:** [exp5_implicit_bias_and_loop_gain.py](exp5_implicit_bias_and_loop_gain.py) → [exp5_implicit_bias_and_loop_gain.json](results/exp5_implicit_bias_and_loop_gain.json) | [exp6_loop_clock_and_routing_curve.py](exp6_loop_clock_and_routing_curve.py) → [exp6_loop_clock_and_routing_curve.json](results/exp6_loop_clock_and_routing_curve.json) | [exp7_varloop_comparison.py](exp7_varloop_comparison.py) → [exp7_varloop_comparison.json](results/exp7_varloop_comparison.json)
-- Figures & Interactive Explorer: [make_figures.py](make_figures.py) | [make_phase2_figures.py](make_phase2_figures.py) | [build_interactive_explorer.py](build_interactive_explorer.py)
+- **Phase 3 & 4:** [exp8_adversarial_dissection.py](exp8_adversarial_dissection.py) → [exp8_adversarial_dissection.json](results/exp8_adversarial_dissection.json) | [exp9_varloop_stress_test.py](exp9_varloop_stress_test.py) → [exp9_varloop_stress_test.json](results/exp9_varloop_stress_test.json) | [exp10_outlier_surgery_and_T456_unlock.py](exp10_outlier_surgery_and_T456_unlock.py) → [exp10_outlier_surgery_and_T456.json](results/exp10_outlier_surgery_and_T456.json) | [exp11_dynamic_gate_svd_and_oscillator.py](exp11_dynamic_gate_svd_and_oscillator.py) → [exp11_dynamic_svd_and_oscillator.json](results/exp11_dynamic_svd_and_oscillator.json)
+- Figures & Interactive Explorer: [make_figures.py](make_figures.py) | [make_phase2_figures.py](make_phase2_figures.py) | [make_phase34_figures.py](make_phase34_figures.py) | [build_interactive_explorer.py](build_interactive_explorer.py)

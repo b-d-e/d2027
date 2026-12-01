@@ -1,0 +1,248 @@
+{
+  "part_10a_outlier_surgery": {
+    "outlier_geometry": {
+      "clean_v3": {
+        "mean_per_tok_max_abs_rms": 32.3,
+        "mean_kurtosis": 598.7
+      },
+      "after_d2027_deleted": {
+        "mean_per_tok_max_abs_rms": 27.2,
+        "mean_kurtosis": 408.2
+      },
+      "after_top10_deleted": {
+        "mean_per_tok_max_abs_rms": 6.04,
+        "mean_kurtosis": 4.9
+      }
+    },
+    "eval_20_passages": {
+      "clean_bf16": {
+        "nll": 0.875,
+        "delta_nll": 0.0009,
+        "top10_loop_gain_dnll": 0.0073,
+        "kl": 0.0006,
+        "top1_agree": 99.48
+      },
+      "clean_fp4_messages": {
+        "nll": 1.0626,
+        "delta_nll": 0.1885,
+        "top10_loop_gain_dnll": 1.0307,
+        "kl": 0.2032,
+        "top1_agree": 86.28
+      },
+      "clean_int4_messages": {
+        "nll": 1.2984,
+        "delta_nll": 0.4243,
+        "top10_loop_gain_dnll": 2.0711,
+        "kl": 0.4233,
+        "top1_agree": 79.69
+      },
+      "naive_delete_d2027_bf16": {
+        "nll": 0.8825,
+        "delta_nll": 0.0084,
+        "top10_loop_gain_dnll": 0.077,
+        "kl": 0.0202,
+        "top1_agree": 96.09
+      },
+      "surgical_fold_d2027_bf16": {
+        "nll": 0.8747,
+        "delta_nll": 0.0006,
+        "top10_loop_gain_dnll": 0.0414,
+        "kl": 0.0068,
+        "top1_agree": 97.31
+      },
+      "surgical_fold_d2027_fp4_messages": {
+        "nll": 0.938,
+        "delta_nll": 0.0639,
+        "top10_loop_gain_dnll": 0.3969,
+        "kl": 0.0814,
+        "top1_agree": 91.34
+      },
+      "surgical_fold_d2027_int4_messages": {
+        "nll": 1.1278,
+        "delta_nll": 0.2537,
+        "top10_loop_gain_dnll": 1.4143,
+        "kl": 0.2659,
+        "top1_agree": 84.47
+      },
+      "naive_delete_top10_bf16": {
+        "nll": 1.3117,
+        "delta_nll": 0.4376,
+        "top10_loop_gain_dnll": 1.9677,
+        "kl": 0.4275,
+        "top1_agree": 79.9
+      },
+      "surgical_fold_top10_bf16": {
+        "nll": 0.9146,
+        "delta_nll": 0.0405,
+        "top10_loop_gain_dnll": 0.1437,
+        "kl": 0.0307,
+        "top1_agree": 94.28
+      },
+      "surgical_fold_top10_fp4_messages": {
+        "nll": 0.9157,
+        "delta_nll": 0.0416,
+        "top10_loop_gain_dnll": 0.1641,
+        "kl": 0.0333,
+        "top1_agree": 94.45
+      },
+      "surgical_fold_top10_int4_messages": {
+        "nll": 0.9203,
+        "delta_nll": 0.0462,
+        "top10_loop_gain_dnll": 0.1584,
+        "kl": 0.0371,
+        "top1_agree": 94.69
+      }
+    },
+    "generations_4_tasks": {
+      "gen_math_multistep": {
+        "clean_fp4_messages": "7 notebooks \u00d7 $4 = $28\n6 pens \u00d7 $1.50 = $9\nTotal before discount: $28 + $9 = $37\n10% discount: $37 \u00d7 0.10 = $3.70\nFinal price: $37 \u2212 $3.70 = $33.",
+        "naive_delete_top10_bf16": "Maya buys 7 notebooks at $4 each and 6 pens at $1.50 each.\n\nTotal cost = 7 \u00d7 $4 + 6 \u00d7 $1.50 = $28 + $9 = $37.\n\nShe gets a 10% discount on the total, so she pays",
+        "surgical_fold_top10_bf16": "Notebooks: 7 \u00d7 $4 = $28\nPens: 6 \u00d7 $1.50 = $9\nSubtotal: $28 + $9 = $37\nDiscount: 10% of $37 = $3.70\nTotal: $37 \u2212 $3.70 = $33.",
+        "surgical_fold_top10_fp4_messages": "Notebooks: 7 \u00d7 $4 = $28\nPens: 6 \u00d7 $1.50 = $9\nTotal before discount: $28 + $9 = $37\nDiscount: 10% of $37 = $3.70\nAmount paid: $37 \u2212 $3.70 = $"
+      },
+      "gen_logic_order": {
+        "clean_fp4_messages": "We need answer puzzle. Need reason carefully. Let's restate: Five friends A,B,C,D,E sit in a row positions 1..5. A is immediately left of B. C is at position 5. D is between B and C. E is at position 1. List",
+        "naive_delete_top10_bf16": "The seating order is: 1. E, 2. A, 3. B, 4. C, 5. D.",
+        "surgical_fold_top10_bf16": "E, A, B, D, C",
+        "surgical_fold_top10_fp4_messages": "E, A, B, D, C"
+      },
+      "gen_code_trace": {
+        "clean_fp4_messages": "The snippet prints `10`.\n\nTrace:\n- `x = [1, 2, 3, 4]`\n- `x[::-1] = [4, 3, 2, 1]`\n- `zip(x, x[::-1]",
+        "naive_delete_top10_bf16": "The snippet prints `6`.\n\nTrace:\n- `x = [1, 2, 3, 4]`\n- `y = [a * b for a, b in zip(x, x[::-1])]`\n- `sum(y)` where",
+        "surgical_fold_top10_bf16": "Trace:\n- `x = [1, 2, 3, 4]`\n- `x[::-1] = [4, 3, 2, 1]`\n- `zip(x, x[::-1])` gives `(1,4)",
+        "surgical_fold_top10_fp4_messages": "Trace:\n- `x = [1, 2, 3, 4]`\n- `x[::-1] = [4, 3, 2, 1]`\n- `zip(x, x[::-1])` gives `(1, 4"
+      },
+      "gen_state_track": {
+        "clean_fp4_messages": "A=10, B=5, C=8.\n\nMove 3 from A to B: A=7, B=8, C=8.\nMove 4 from C to A: A=11, B=8, C=4.\nMove half of B to C: A=11",
+        "naive_delete_top10_bf16": "This is a classic riddle-style puzzle, but the text is ambiguous and lacks a clear, consistent rule set. I can't reliably determine the final state of the cups without more information.\n\nIf you'd like, I can help you re-read the puzzle and see if there's a",
+        "surgical_fold_top10_bf16": "A=9, B=8, C=6.\n\nStep by step:\n- Start: A=10, B=5, C=8\n- Move 3 from A to B: A=7, B=8, C=8\n- Move 4 from C to A: A=",
+        "surgical_fold_top10_fp4_messages": "A=9, B=8, C=6.\n\nStep by step:\n- Start: A=10, B=5, C=8\n- Move 3 from A to B: A=7, B=8, C=8\n- Move 4 from C to A: A="
+      }
+    }
+  },
+  "part_10b_T456_unlock": {
+    "T1_baseline": {
+      "nll_all": 1.5516,
+      "nll_top10_hard": 5.3013
+    },
+    "T2_baseline": {
+      "nll_all": 1.2995,
+      "nll_top10_hard": 3.6334,
+      "l13_q_beta3_last_loop": 1.0
+    },
+    "T3_baseline": {
+      "nll_all": 0.8741,
+      "nll_top10_hard": 1.6942,
+      "l13_q_beta3_last_loop": 1.0
+    },
+    "unmodified": {
+      "T=4": {
+        "nll_all": 1.21,
+        "nll_top10_hard": 3.2153,
+        "l13_q_beta3_last_loop": 0.2012
+      },
+      "T=5": {
+        "nll_all": 1.1123,
+        "nll_top10_hard": 2.9883,
+        "l13_q_beta3_last_loop": 1.0
+      },
+      "T=6": {
+        "nll_all": 0.9426,
+        "nll_top10_hard": 1.9685,
+        "l13_q_beta3_last_loop": 0.996
+      },
+      "T=7": {
+        "nll_all": 1.1896,
+        "nll_top10_hard": 3.1776,
+        "l13_q_beta3_last_loop": 0.4323
+      },
+      "T=8": {
+        "nll_all": 1.101,
+        "nll_top10_hard": 2.8808,
+        "l13_q_beta3_last_loop": 0.9995
+      },
+      "T=9": {
+        "nll_all": 0.9615,
+        "nll_top10_hard": 2.0631,
+        "l13_q_beta3_last_loop": 0.9953
+      }
+    },
+    "clamp_d2027_loop2": {
+      "T=4": {
+        "nll_all": 1.1582,
+        "nll_top10_hard": 3.0024,
+        "l13_q_beta3_last_loop": 0.9261
+      },
+      "T=5": {
+        "nll_all": 1.0734,
+        "nll_top10_hard": 2.7263,
+        "l13_q_beta3_last_loop": 1.0
+      },
+      "T=6": {
+        "nll_all": 0.9359,
+        "nll_top10_hard": 1.8962,
+        "l13_q_beta3_last_loop": 0.9999
+      }
+    },
+    "anchor_clock_k250": {
+      "T=4": {
+        "nll_all": 0.9543,
+        "nll_top10_hard": 2.0141,
+        "l13_q_beta3_last_loop": 0.9996
+      },
+      "T=5": {
+        "nll_all": 0.9727,
+        "nll_top10_hard": 2.098,
+        "l13_q_beta3_last_loop": 0.9999
+      },
+      "T=6": {
+        "nll_all": 0.9938,
+        "nll_top10_hard": 2.1558,
+        "l13_q_beta3_last_loop": 0.9999
+      }
+    },
+    "damped_jacobi_0.5": {
+      "T=4": {
+        "nll_all": 0.9143,
+        "nll_top10_hard": 1.7907,
+        "l13_q_beta3_last_loop": 0.9998
+      },
+      "T=5": {
+        "nll_all": 0.9668,
+        "nll_top10_hard": 2.0717,
+        "l13_q_beta3_last_loop": 0.999
+      },
+      "T=6": {
+        "nll_all": 0.9891,
+        "nll_top10_hard": 2.1873,
+        "l13_q_beta3_last_loop": 0.9995
+      }
+    },
+    "cycle_T3_T6_ensemble": {
+      "w_T6=0.1": {
+        "nll_all": 0.8728,
+        "delta_vs_T3_all": -0.0013,
+        "nll_top10_hard": 1.7014,
+        "delta_vs_T3_top10_hard": 0.0072
+      },
+      "w_T6=0.2": {
+        "nll_all": 0.8741,
+        "delta_vs_T3_all": 0.0,
+        "nll_top10_hard": 1.7152,
+        "delta_vs_T3_top10_hard": 0.0211
+      },
+      "w_T6=0.3": {
+        "nll_all": 0.8771,
+        "delta_vs_T3_all": 0.003,
+        "nll_top10_hard": 1.7325,
+        "delta_vs_T3_top10_hard": 0.0383
+      },
+      "w_T6=0.5": {
+        "nll_all": 0.8869,
+        "delta_vs_T3_all": 0.0128,
+        "nll_top10_hard": 1.776,
+        "delta_vs_T3_top10_hard": 0.0819
+      }
+    }
+  }
+}

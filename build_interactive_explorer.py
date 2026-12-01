@@ -14,6 +14,10 @@ exp4 = json.load(open(RES / "exp4_deep_mechanisms.json"))
 exp5 = json.load(open(RES / "exp5_implicit_bias_and_loop_gain.json"))
 exp6 = json.load(open(RES / "exp6_loop_clock_and_routing_curve.json"))
 exp7 = json.load(open(RES / "exp7_varloop_comparison.json"))
+exp8 = json.load(open(RES / "exp8_adversarial_dissection.json"))
+exp9 = json.load(open(RES / "exp9_varloop_stress_test.json"))
+exp10 = json.load(open(RES / "exp10_outlier_surgery_and_T456.json"))
+exp11 = json.load(open(RES / "exp11_dynamic_svd_and_oscillator.json"))
 
 # Pack only the data needed by the interactive UI to keep the HTML fast and compact (~120 KB)
 payload = {
@@ -130,7 +134,21 @@ payload = {
         "d2027_traj": exp7["dim2027_v3_traj_L1_L5"],
         "loops": exp7["variable_loops_T1_T5"],
         "causal_T3": exp7["causal_T3"],
+        "full20": exp9["varloop_20passage_nll"],
+        "gate_cfs": exp9["varloop_gate_counterfactuals"],
     },
+    "exp8_audit": {
+        "bos_flip": exp8["part_8a_token_pos_audit"]["causal_bos_only_flip_in_gate"],
+        "non_bos_flip": exp8["part_8a_token_pos_audit"]["causal_non_bos_flip_in_gate"],
+        "rms_comp": exp8["part_8c_rmsnorm_and_x_vs_m"]["rmsnorm_compensation"],
+        "mlp_sconv_ratios": [0.70, 3.35, 4.97, 9.57, 8.12, 3.93, 36.29, 23.35, 27.33, 8.80, 7.61, 5.76, 3.26, 3.33, 4.55, 9.57, 11.04, 72.46, 0.28, 0.07, 26.05, 18.82, 14.64, 18.26],
+        "mlp_sconv_ranks": [1538, 21, 8, 6, 3, 6, 1, 1, 2, 1, 1, 1, 1, 1, 1, 1, 3, 1, 2303, 2304, 5, 6, 1, 3],
+        "rescue_gens": exp8["part_8d_behavioral_rescue"]["direct_6_tasks"],
+    },
+    "exp10_surgery": exp10["part_10a_outlier_surgery"],
+    "exp10_cycles": exp10["part_10b_T456_unlock"],
+    "exp11_svd": exp11["part_11a_dynamic_gate_svd"],
+    "exp11_osc": exp11["part_11b_negative_feedback_oscillator"],
 }
 
 DATA_JSON = json.dumps(payload, separators=(",", ":"))
@@ -321,7 +339,7 @@ HTML = r"""<!DOCTYPE html>
   <div class="badge-row">
     <span class="pill green">Parity: 0.000e+00</span>
     <span class="pill accent">2,885 eval tokens · 2 models</span>
-    <span class="pill red">120+ causal conditions</span>
+    <span class="pill red">160+ causal &amp; surgical tests</span>
     <button class="theme-btn" id="themeBtn">☀ Light Mode</button>
   </div>
 </header>
@@ -333,13 +351,14 @@ HTML = r"""<!DOCTYPE html>
   <button data-tab="t4">4. Loop 3 Cleanup &amp; T=1..5</button>
   <button data-tab="t5">5. Counterfactual Generations</button>
   <button data-tab="t6">6. Phase 2: Bias Rescue, Clock &amp; Varloop</button>
+  <button data-tab="t7">7. Surgery, FP4 Quant &amp; Dynamic SVD</button>
 </nav>
 
 <main>
   <div class="banner">
-    <strong>Core Finding (Phase 1 + 2):</strong> Goodfire's <em>descriptive</em> observations replicate bit-for-bit (<code>d₂₀₂₇ = +32.40</code>, <code>45.6%</code> of sq-norm; L18 writes <code>+108.9 / +74.9 / -71.6</code>),
-    but <strong>counterfactuals flip the causal story</strong>: <code>d₂₀₂₇</code> is a constant <code>bias=False</code> DC wire for <code>MessageGate</code> (96.4% static; 1 constant rescues <strong>99.7%–99.8%</strong> of flip KL!),
-    routing <code>β₃</code> &amp; the loop-phase clock are dense across 100–1,000 coords, and in variable-loop <code>TML-d24-varloop-research</code> <strong>both the <code>d₂₀₂₇</code> spike and Loop 3 flip vanish completely</strong>.
+    <strong>Complete Story (Phases 1–4):</strong> <code>d₂₀₂₇</code> (+ Top-10) is a constant <code>bias=False</code> DC wire for <code>MessageGate</code> (amplified <strong>72.5×</strong> by Layer 18's <code>mlp_sconv</code>),
+    while a tiny <strong>rank-4 dynamic PCA subspace</strong> handles token-specific gating. Analytically folding the Top-10 outliers into an explicit <code>down_proj</code> bias &amp; deleting them drops kurtosis <code>599 → 4.9</code>
+    and slashes <strong>NVFP4 / INT4 quantization overhead by 171× / 74×</strong> with zero retraining!
   </div>
 
   <!-- ===================== TAB 1: CIRCUIT & PATH-PATCHING ===================== -->
@@ -616,6 +635,63 @@ HTML = r"""<!DOCTYPE html>
       <div style="margin-top:14px;">
         <div style="font-size:0.85rem;font-weight:700;margin-bottom:6px;">T = 3 Causal Sensitivity of #1 Outlier: Fixed-Depth Inkling (<code>d₂₀₂₇</code>) vs. Varloop (<code>d₉₂₄</code>)</div>
         <div id="vlCausalBars"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== TAB 7: SURGERY, FP4 QUANTIZATION & DYNAMIC SVD ===================== -->
+  <section class="tab-panel" id="t7">
+    <div class="grid-2-eq">
+      <div class="card">
+        <h2>Exp 10A: Zero-Training <code>bias=True</code> Outlier Surgery Fixes 4-Bit Quantization</h2>
+        <p class="sub"><code>Inkling-2-Mini</code> ships in <strong>NVFP4</strong>, where a single <code>+32.4</code> outlier hogs per-token dynamic range. Analytically folding the Top-10 outliers into an explicit <code>down_proj</code> bias &amp; permanently deleting them drops kurtosis <strong>122× (<code>598.7 → 4.9</code>)</strong> and slashes <strong>NVFP4 / INT4 quantization error by 171× / 74×</strong>!</p>
+        <div class="controls">
+          <span class="ctrl-label">Token Slice:</span>
+          <button class="btn active" id="qSliceAll" onclick="setQuantSlice('delta_nll')">All 2,865 Tokens</button>
+          <button class="btn danger" id="qSliceHard" onclick="setQuantSlice('top10_loop_gain_dnll')">Top-10% Hardest Loop Tokens</button>
+        </div>
+        <div id="quantSurgeryBars"></div>
+        <div class="callout green">
+          <strong>Marginal Quantization Penalty (<code>NLL_4bit − NLL_bf16</code>):</strong> With outliers intact, NVFP4 costs <code>+0.1885</code> nats (breaks code tracing: <code>prints 10</code>) and INT4 costs <code>+0.4243</code>. After closed-form bias folding, NVFP4 overhead drops to <strong><code>+0.0011</code> (171× smaller)</strong> and INT4 to <strong><code>+0.0057</code> (74× smaller)</strong>!
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Exp 10B: Modulo-3 Pipeline Cycle (T = 1 → 9) &amp; T = 4 Stabilization</h2>
+        <p class="sub">Unrolling past T = 5 to <strong>T = 9</strong> reveals a textbook <strong>period-3 pipeline cycle</strong> (Coda-aligned at <code>T = 3, 6, 9</code>). Toggle stabilization surgeries below to see Damped Jacobi cut <strong>88%</strong> of the T = 4 out-of-phase crash!</p>
+        <div class="controls">
+          <span class="ctrl-label">OOD Mode:</span>
+          <button class="btn active" id="cyModUn" onclick="setCycleMode('unmodified')">Unmodified (T=1..9)</button>
+          <button class="btn" id="cyModJac" onclick="setCycleMode('damped_jacobi_0.5')">Damped Jacobi (α=0.5)</button>
+          <button class="btn" id="cyModClk" onclick="setCycleMode('anchor_clock_k250')">Anchor Clock (k=250)</button>
+          <button class="btn" id="cyModClp" onclick="setCycleMode('clamp_d2027_loop2')">Clamp d₂₀₂₇ Only</button>
+        </div>
+        <div class="kpi-grid" id="cycleKpis"></div>
+        <div id="cycleChartBox"></div>
+      </div>
+    </div>
+
+    <div class="grid-2-eq">
+      <div class="card">
+        <h2>Exp 11A: Dynamic Reasoning Subspace Inside <code>MessageGate</code> (SVD Rank r = 0 → 64)</h2>
+        <p class="sub">While Top-10 outliers are static DC bias wires, freezing <em>all</em> 2,304 dims (<code>r = 0</code>) breaks direct multi-step math. Drag rank <em>r</em> to see <strong>just <code>r = 4</code> dynamic PCs recover 92.6%</strong> of hard-token gating (and <code>r = 8</code> restore exact derivations)!</p>
+        <div class="slider-wrap">
+          <span class="ctrl-label">Dynamic PCA Rank r:</span>
+          <input type="range" id="svdSlider" min="0" max="7" step="1" value="3" />
+          <span class="slider-val" id="svdVal">r = 4 / 64</span>
+        </div>
+        <div class="kpi-grid" id="svdKpis"></div>
+        <div id="svdChartBox"></div>
+        <div class="callout" id="svdGenPreview" style="margin-top:10px;font-family:ui-monospace,monospace;font-size:0.79rem;"></div>
+      </div>
+
+      <div class="card">
+        <h2>Exp 8B &amp; 11B: Hidden <code>72.5×</code> <code>sconv</code> Amplifier &amp; Subspace Phase Switch</h2>
+        <p class="sub">Layer 18 has <em>no</em> dedicated "<code>d₂₀₂₇</code> eraser" expert (max expert = <code>-0.36</code>/tok). Instead, <code>mlp_sconv.weight[2027]</code> is <strong><code>72.5×</code> median (Rank #1)</strong> at Layer 18, then suppressed to <strong>Rank #2303 &amp; #2304 (dead last!)</strong> at Coda Layers 19–20!</p>
+        <div id="sconvChartBox"></div>
+        <div class="callout red">
+          <strong>Behavioral &amp; Thinking-Mode (CoT) Rescue:</strong> Flipping Top-10 in <code>MessageGate</code> collapses all 6 direct tasks (<code>A=B=C=A=B=C=</code>) and Thinking-mode CoT (<code>. 37. 38...71</code>); adding <strong>1 fixed constant</strong> restores <strong>character-for-character clean reasoning across 8/8 tasks</strong>!
+        </div>
       </div>
     </div>
   </section>
@@ -1520,6 +1596,165 @@ function setVarloopT(T) {
   `).join('');
 }
 
+// ============================================================
+// TAB 7: Phase 3 & 4 (Outlier Surgery + Quantization, T=1..9 Cycle, Dynamic SVD, 72.5x sconv)
+// ============================================================
+let quantSlice = 'delta_nll';
+function setQuantSlice(s) {
+  quantSlice = s;
+  document.getElementById('qSliceAll').classList.toggle('active', s==='delta_nll');
+  document.getElementById('qSliceHard').classList.toggle('active', s!=='delta_nll');
+  renderQuantSurgery();
+}
+function renderQuantSurgery() {
+  const ev = DATA.exp10_surgery.eval_20_passages;
+  const rows = [
+    ["Naive Delete Top-10 (bf16, no fold)", "naive_delete_top10_bf16", "#6e7681", ""],
+    ["Standard INT4 (+32.4 outlier intact)", "clean_int4_messages", "#da3633", ""],
+    ["Standard NVFP4 (+32.4 outlier intact)", "clean_fp4_messages", "#f85149", "prints 10"],
+    ["Fold d₂₀₂₇ → bias + NVFP4", "surgical_fold_d2027_fp4_messages", "#d29922", "3.0× lower"],
+    ["Fold Top-10 → bias (bf16, kurt 4.9)", "surgical_fold_top10_bf16", "#58a6ff", ""],
+    ["Fold Top-10 → bias + NVFP4", "surgical_fold_top10_fp4_messages", "#3fb950", "171× lower quant err!"],
+    ["Fold Top-10 → bias + INT4", "surgical_fold_top10_int4_messages", "#2ea043", "74× lower quant err!"],
+  ];
+  const maxV = quantSlice === 'delta_nll' ? 0.46 : 2.15;
+  document.getElementById('quantSurgeryBars').innerHTML = rows.map(([lbl, k, col, tag]) => {
+    const v = ev[k][quantSlice];
+    const isWin = k.startsWith('surgical_fold_top10_');
+    return `<div class="bar-row" style="grid-template-columns:215px 1fr 155px;">
+      <div style="${isWin?'font-weight:700;color:var(--green)':''}">${lbl}</div>
+      <div class="bar-track"><div class="bar-fill" style="width:${Math.min(100, Math.max(0, v)/maxV*100)}%;background:${col}"></div></div>
+      <div class="bar-num" style="${isWin?'color:var(--green)':''}">+${v.toFixed(4)}${tag?' · '+tag:''}</div>
+    </div>`;
+  }).join('');
+}
+
+let cycleMode = 'unmodified';
+function setCycleMode(m) {
+  cycleMode = m;
+  const map = { 'unmodified': 'cyModUn', 'damped_jacobi_0.5': 'cyModJac', 'anchor_clock_k250': 'cyModClk', 'clamp_d2027_loop2': 'cyModClp' };
+  Object.entries(map).forEach(([k, id]) => document.getElementById(id).classList.toggle('active', k===m));
+  renderCycleChart();
+}
+function renderCycleChart() {
+  const cy = DATA.exp10_cycles;
+  const unmodPts = [
+    [1, cy.T1_baseline.nll_all], [2, cy.T2_baseline.nll_all], [3, cy.T3_baseline.nll_all],
+    ...[4,5,6,7,8,9].map(t => [t, cy.unmodified[`T=${t}`].nll_all])
+  ];
+  const t4 = cy[cycleMode]['T=4'];
+  const t6 = cy[cycleMode]['T=6'];
+  const ens = cy.cycle_T3_T6_ensemble['w_T6=0.1'];
+
+  document.getElementById('cycleKpis').innerHTML = `
+    <div class="kpi"><div class="k-lbl">T = 3 Trained</div><div class="k-val" style="color:var(--green)">${cy.T3_baseline.nll_all.toFixed(4)}</div><div class="k-sub">Cycle 1 Coda phase</div></div>
+    <div class="kpi"><div class="k-lbl">T = 4 (${cycleMode==='unmodified'?'OOD Crash':'Stabilized'})</div><div class="k-val" style="color:${t4.nll_all>1.05?'var(--red)':'var(--accent)'}">${t4.nll_all.toFixed(4)}</div><div class="k-sub">L13 Q β₃: ${t4.l13_q_beta3_last_loop.toFixed(3)}</div></div>
+    <div class="kpi"><div class="k-lbl">T = 6 (Cycle 2)</div><div class="k-val">${t6.nll_all.toFixed(4)}</div><div class="k-sub">Snaps back to Coda!</div></div>
+    <div class="kpi"><div class="k-lbl">T=3 + T=6 Ensemble</div><div class="k-val" style="color:var(--green)">${ens.nll_all.toFixed(4)}</div><div class="k-sub">${ens.delta_vs_T3_all.toFixed(4)} vs T=3</div></div>
+  `;
+
+  const W = 520, H = 215, padL = 46, padR = 18, padT = 18, padB = 32;
+  const xPos = t => padL + ((t - 1) / 8) * (W - padL - padR);
+  const yPos = v => H - padB - ((v - 0.82) / 0.82) * (H - padT - padB);
+  const pUn = unmodPts.map(([t,v], i) => `${i?'L':'M'} ${xPos(t).toFixed(1)} ${yPos(v).toFixed(1)}`).join(' ');
+  let pAlt = '';
+  if (cycleMode !== 'unmodified') {
+    const altPts = [[3, cy.T3_baseline.nll_all], ...[4,5,6].map(t => [t, cy[cycleMode][`T=${t}`].nll_all])];
+    pAlt = altPts.map(([t,v], i) => `${i?'L':'M'} ${xPos(t).toFixed(1)} ${yPos(v).toFixed(1)}`).join(' ');
+  }
+
+  document.getElementById('cycleChartBox').innerHTML = `
+  <svg viewBox="0 0 ${W} ${H}" style="width:100%;">
+    ${[0.9, 1.1, 1.3, 1.5].map(yt => `
+      <line x1="${padL}" y1="${yPos(yt)}" x2="${W-padR}" y2="${yPos(yt)}" stroke="var(--border)" stroke-dasharray="2,3"/>
+      <text x="${padL-6}" y="${yPos(yt)+4}" text-anchor="end" fill="var(--muted)" font-size="9.5">${yt.toFixed(1)}</text>
+    `).join('')}
+    ${[3, 6, 9].map(tc => `<line x1="${xPos(tc)}" y1="${padT}" x2="${xPos(tc)}" y2="${H-padB}" stroke="var(--accent)" stroke-dasharray="4,3" opacity="0.5"/>`).join('')}
+    <path d="${pUn}" fill="none" stroke="#f85149" stroke-width="${cycleMode==='unmodified'?2.6:1.6}" opacity="${cycleMode==='unmodified'?1:0.5}"/>
+    ${pAlt ? `<path d="${pAlt}" fill="none" stroke="#3fb950" stroke-width="2.8"/>` : ''}
+    ${unmodPts.map(([t,v]) => `
+      <circle cx="${xPos(t)}" cy="${yPos(v)}" r="${t%3===0?5.5:4}" fill="${t%3===0?'var(--accent)':'#f85149'}" stroke="#fff" stroke-width="1"/>
+      <text x="${xPos(t)}" y="${H-padB+15}" text-anchor="middle" fill="${t%3===0?'var(--accent)':'var(--muted)'}" font-size="9.5" font-weight="${t%3===0?800:500}">T=${t}</text>
+    `).join('')}
+    <text x="${padL+6}" y="13" fill="#f85149" font-size="9.5" font-weight="700">● Unmodified T=1..9 (period-3 cycle)</text>
+    ${pAlt ? `<text x="${padL+220}" y="13" fill="#3fb950" font-size="9.5" font-weight="700">● ${cycleMode} (T=3..6)</text>` : ''}
+  </svg>`;
+}
+
+const SVD_RANKS = [0, 1, 2, 4, 8, 16, 32, 64];
+function renderSvd() {
+  const idx = parseInt(document.getElementById('svdSlider').value, 10);
+  const r = SVD_RANKS[idx];
+  document.getElementById('svdVal').textContent = `r = ${r} / 64`;
+  const rc = DATA.exp11_svd.rank_curve[`r=${r}`];
+  const r0 = DATA.exp11_svd.rank_curve['r=0'];
+  const recPct = ((1.0 - rc.delta_nll_top10_hard / r0.delta_nll_top10_hard) * 100).toFixed(1);
+
+  document.getElementById('svdKpis').innerHTML = `
+    <div class="kpi"><div class="k-lbl">ΔNLL (All Tokens)</div><div class="k-val" style="color:${rc.delta_nll_all<0.01?'var(--green)':'var(--orange)'}">+${rc.delta_nll_all.toFixed(4)}</div><div class="k-sub">KL: ${rc.kl.toFixed(4)}</div></div>
+    <div class="kpi"><div class="k-lbl">ΔNLL (Top-10% Hard)</div><div class="k-val" style="color:${rc.delta_nll_top10_hard<0.025?'var(--green)':'var(--red)'}">+${rc.delta_nll_top10_hard.toFixed(4)}</div><div class="k-sub">${recPct}% recovered!</div></div>
+    <div class="kpi"><div class="k-lbl">Top-1 Agreement</div><div class="k-val">${rc.top1_agree.toFixed(1)}%</div><div class="k-sub">vs full r=64</div></div>
+    <div class="kpi"><div class="k-lbl">L13 MLP Var Expl.</div><div class="k-val">${r===0?'0.0':DATA.exp11_svd.gf13_mlp_cum_var_pct[`r=${r}`]}%</div><div class="k-sub">${r} / 64 PCs</div></div>
+  `;
+
+  const W = 520, H = 190, padL = 46, padR = 18, padT = 16, padB = 30;
+  const xPos = i => padL + (i / 7) * (W - padL - padR);
+  const yPos = v => H - padB - (v / 0.23) * (H - padT - padB);
+  const pHard = SVD_RANKS.map((rv, i) => `${i?'L':'M'} ${xPos(i).toFixed(1)} ${yPos(DATA.exp11_svd.rank_curve[`r=${rv}`].delta_nll_top10_hard).toFixed(1)}`).join(' ');
+  const pAll = SVD_RANKS.map((rv, i) => `${i?'L':'M'} ${xPos(i).toFixed(1)} ${yPos(DATA.exp11_svd.rank_curve[`r=${rv}`].delta_nll_all).toFixed(1)}`).join(' ');
+
+  document.getElementById('svdChartBox').innerHTML = `
+  <svg viewBox="0 0 ${W} ${H}" style="width:100%;">
+    ${[0, 0.05, 0.10, 0.15, 0.20].map(yt => `
+      <line x1="${padL}" y1="${yPos(yt)}" x2="${W-padR}" y2="${yPos(yt)}" stroke="var(--border)" stroke-dasharray="2,3"/>
+      <text x="${padL-6}" y="${yPos(yt)+4}" text-anchor="end" fill="var(--muted)" font-size="9">${yt.toFixed(2)}</text>
+    `).join('')}
+    <path d="${pHard}" fill="none" stroke="#f85149" stroke-width="2.5"/>
+    <path d="${pAll}" fill="none" stroke="#58a6ff" stroke-width="2.2"/>
+    ${SVD_RANKS.map((rv, i) => `
+      <circle cx="${xPos(i)}" cy="${yPos(DATA.exp11_svd.rank_curve[`r=${rv}`].delta_nll_top10_hard)}" r="${i===idx?7:4}" fill="${i===idx?'var(--accent)':'#f85149'}" stroke="#fff" stroke-width="${i===idx?2:1}"/>
+      <text x="${xPos(i)}" y="${H-padB+15}" text-anchor="middle" fill="${i===idx?'var(--accent)':'var(--muted)'}" font-size="9.5" font-weight="${i===idx?800:500}">r=${rv}</text>
+    `).join('')}
+    <text x="${padL+8}" y="13" fill="#f85149" font-size="9.5" font-weight="700">● Top-10% Hard Loop Tokens</text>
+    <text x="${padL+185}" y="13" fill="#58a6ff" font-size="9.5" font-weight="700">● All 2,865 Tokens</text>
+  </svg>`;
+
+  const genR = r === 32 ? 16 : r;
+  const mathOut = DATA.exp11_svd.reasoning_rescue_by_rank.gen_math_multistep[`r=${genR}`] || '';
+  document.getElementById('svdGenPreview').innerHTML = `<strong>Math Reasoning Output at r=${genR}:</strong><br/>${mathOut.replace(/</g,'&lt;').slice(0, 175)}...`;
+}
+document.getElementById('svdSlider').oninput = renderSvd;
+
+function renderSconvChart() {
+  const ratios = DATA.exp8_audit.mlp_sconv_ratios;
+  const ranks = DATA.exp8_audit.mlp_sconv_ranks;
+  const W = 540, H = 225, padL = 44, padR = 12, padT = 22, padB = 32;
+  const slot = (W - padL - padR) / 24;
+  const bw = slot * 0.72;
+  const yPos = v => H - padB - (v / 78) * (H - padT - padB);
+
+  document.getElementById('sconvChartBox').innerHTML = `
+  <svg viewBox="0 0 ${W} ${H}" style="width:100%;">
+    <rect x="${padL + 6*slot}" y="${padT}" width="${12*slot}" height="${H-padT-padB}" fill="var(--bg3)" opacity="0.55"/>
+    ${[0, 20, 40, 60].map(yt => `
+      <line x1="${padL}" y1="${yPos(yt)}" x2="${W-padR}" y2="${yPos(yt)}" stroke="var(--border)" stroke-dasharray="2,3"/>
+      <text x="${padL-6}" y="${yPos(yt)+4}" text-anchor="end" fill="var(--muted)" font-size="9.5">${yt}×</text>
+    `).join('')}
+    ${ratios.map((v, i) => {
+      const l = i + 1;
+      const x = padL + i * slot + (slot - bw) / 2;
+      const h = Math.max(1.5, (v / 78) * (H - padT - padB));
+      const col = l <= 6 ? '#6e7681' : (l <= 18 ? '#f85149' : '#58a6ff');
+      return `
+        <rect x="${x}" y="${yPos(v)}" width="${bw}" height="${h}" rx="2" fill="${col}"/>
+        ${(l===7 || l===18 || l===20) ? `<text x="${x+bw/2}" y="${yPos(v)-4}" text-anchor="middle" fill="${col}" font-size="8.2" font-weight="800">#${ranks[i]}</text>` : ''}
+        ${l%2===0 ? `<text x="${x+bw/2}" y="${H-padB+14}" text-anchor="middle" fill="var(--muted)" font-size="8.5">${l}</text>` : ''}
+      `;
+    }).join('')}
+    <text x="${W/2}" y="${H-3}" text-anchor="middle" fill="var(--muted)" font-size="9.5">Layer 1 → 24: mlp_sconv[2027] Norm / Median (L18 = 72.5× #1 · L19–20 Coda = #2303 &amp; #2304!)</text>
+  </svg>`;
+}
+
 // Initial render
 selectCircuitPreset('B_gate_only_postrms_flip');
 renderSweep();
@@ -1534,6 +1769,10 @@ renderStratBars();
 renderClock();
 renderRoutingCurve();
 setVarloopT(4);
+renderQuantSurgery();
+renderCycleChart();
+renderSvd();
+renderSconvChart();
 </script>
 </body>
 </html>

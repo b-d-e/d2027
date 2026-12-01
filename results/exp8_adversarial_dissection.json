@@ -1,0 +1,1694 @@
+{
+  "part_8a_token_pos_audit": {
+    "distributions": {
+      "v3_L0_d2027": {
+        "mean": 32.4,
+        "std": 1.41,
+        "min": 22.24,
+        "p5": 30.47,
+        "p50": 32.4,
+        "p95": 34.55,
+        "max": 36.35
+      },
+      "v3_L1_d2027": {
+        "mean": 29.79,
+        "std": 1.65,
+        "min": 24.3,
+        "p5": 27.35,
+        "p50": 29.66,
+        "p95": 32.7,
+        "max": 35.39
+      },
+      "v3_L2_d2027": {
+        "mean": -5.79,
+        "std": 5.01,
+        "min": -18.31,
+        "p5": -12.4,
+        "p50": -6.6,
+        "p95": 4.22,
+        "max": 19.67
+      },
+      "v2_L0_d2027": {
+        "mean": 21.41,
+        "std": 2.76,
+        "min": 7.86,
+        "p5": 16.74,
+        "p50": 21.75,
+        "p95": 25.34,
+        "max": 28.7
+      },
+      "l18_write_L0": {
+        "mean": 108.94,
+        "std": 40.32,
+        "min": 52.25,
+        "p5": 72.5,
+        "p50": 98.88,
+        "p95": 181.11,
+        "max": 460.81
+      },
+      "l18_write_L1": {
+        "mean": 74.85,
+        "std": 19.47,
+        "min": 31.44,
+        "p5": 49.5,
+        "p50": 72.88,
+        "p95": 107.75,
+        "max": 268.5
+      },
+      "l18_write_L2": {
+        "mean": -71.62,
+        "std": 24.39,
+        "min": -153.0,
+        "p5": -108.25,
+        "p50": -72.62,
+        "p95": -28.04,
+        "max": 38.91
+      }
+    },
+    "by_position": {
+      "pos_0_BOS": {
+        "count": 20,
+        "v3_L0_mean": 23.73,
+        "v3_L0_std": 0.89,
+        "v3_L2_mean": 5.08,
+        "w18_L2_mean": -34.34
+      },
+      "pos_1": {
+        "count": 20,
+        "v3_L0_mean": 31.37,
+        "v3_L0_std": 1.86,
+        "v3_L2_mean": 1.66,
+        "w18_L2_mean": -48.27
+      },
+      "pos_2_5": {
+        "count": 80,
+        "v3_L0_mean": 32.31,
+        "v3_L0_std": 0.98,
+        "v3_L2_mean": -0.16,
+        "w18_L2_mean": -50.05
+      },
+      "pos_6_20": {
+        "count": 300,
+        "v3_L0_mean": 32.5,
+        "v3_L0_std": 1.08,
+        "v3_L2_mean": -3.74,
+        "w18_L2_mean": -62.86
+      },
+      "pos_21_100": {
+        "count": 1578,
+        "v3_L0_mean": 32.37,
+        "v3_L0_std": 1.16,
+        "v3_L2_mean": -6.2,
+        "w18_L2_mean": -72.29
+      },
+      "pos_gt_100": {
+        "count": 887,
+        "v3_L0_mean": 32.64,
+        "v3_L0_std": 1.3,
+        "v3_L2_mean": -6.67,
+        "w18_L2_mean": -76.71
+      }
+    },
+    "by_domain": {
+      "prose": {
+        "v3_L0_mean": 32.04,
+        "v3_L0_std": 1.31,
+        "v3_L2_mean": -6.0,
+        "w18_L2_mean": -68.64
+      },
+      "code": {
+        "v3_L0_mean": 33.09,
+        "v3_L0_std": 1.31,
+        "v3_L2_mean": -3.74,
+        "w18_L2_mean": -67.42
+      },
+      "math": {
+        "v3_L0_mean": 32.19,
+        "v3_L0_std": 1.39,
+        "v3_L2_mean": -7.14,
+        "w18_L2_mean": -77.93
+      },
+      "logic": {
+        "v3_L0_mean": 31.94,
+        "v3_L0_std": 1.27,
+        "v3_L2_mean": -7.71,
+        "w18_L2_mean": -80.3
+      },
+      "factual": {
+        "v3_L0_mean": 32.35,
+        "v3_L0_std": 1.36,
+        "v3_L2_mean": -6.38,
+        "w18_L2_mean": -69.55
+      }
+    },
+    "corr_v3_L0_with_entropy": -0.3585,
+    "corr_w18_L2_with_entropy": 0.2474,
+    "lowest_10_v3_L0": [
+      {
+        "pos": 0,
+        "tok": "Theorem",
+        "val": 22.24
+      },
+      {
+        "pos": 0,
+        "tok": "class",
+        "val": 22.44
+      },
+      {
+        "pos": 0,
+        "tok": "class",
+        "val": 22.45
+      },
+      {
+        "pos": 0,
+        "tok": "import",
+        "val": 23.11
+      },
+      {
+        "pos": 0,
+        "tok": "import",
+        "val": 23.16
+      },
+      {
+        "pos": 0,
+        "tok": "Roman",
+        "val": 23.36
+      },
+      {
+        "pos": 0,
+        "tok": "Grid",
+        "val": 23.45
+      },
+      {
+        "pos": 0,
+        "tok": "Deep",
+        "val": 23.45
+      },
+      {
+        "pos": 0,
+        "tok": "Alice",
+        "val": 23.46
+      },
+      {
+        "pos": 0,
+        "tok": "Problem",
+        "val": 23.61
+      }
+    ],
+    "highest_10_v3_L0": [
+      {
+        "pos": 28,
+        "tok": ":",
+        "val": 36.35
+      },
+      {
+        "pos": 321,
+        "tok": "\n",
+        "val": 36.16
+      },
+      {
+        "pos": 322,
+        "tok": "        ",
+        "val": 36.14
+      },
+      {
+        "pos": 310,
+        "tok": "\n",
+        "val": 36.01
+      },
+      {
+        "pos": 122,
+        "tok": "-",
+        "val": 35.77
+      },
+      {
+        "pos": 15,
+        "tok": "[",
+        "val": 35.76
+      },
+      {
+        "pos": 79,
+        "tok": " of",
+        "val": 35.74
+      },
+      {
+        "pos": 166,
+        "tok": "he",
+        "val": 35.69
+      },
+      {
+        "pos": 337,
+        "tok": "\n",
+        "val": 35.66
+      },
+      {
+        "pos": 134,
+        "tok": " ",
+        "val": 35.65
+      }
+    ],
+    "most_pos_10_w18_L2": [
+      {
+        "pos": 1,
+        "tok": ":",
+        "val": 38.91
+      },
+      {
+        "pos": 0,
+        "tok": "Question",
+        "val": 28.88
+      },
+      {
+        "pos": 19,
+        "tok": "\n",
+        "val": 28.25
+      },
+      {
+        "pos": 276,
+        "tok": "\n",
+        "val": 24.25
+      },
+      {
+        "pos": 0,
+        "tok": "Key",
+        "val": 21.75
+      },
+      {
+        "pos": 85,
+        "tok": "\n",
+        "val": 21.12
+      },
+      {
+        "pos": 12,
+        "tok": "self",
+        "val": 21.0
+      },
+      {
+        "pos": 5,
+        "tok": "\n",
+        "val": 20.25
+      },
+      {
+        "pos": 186,
+        "tok": "\n",
+        "val": 19.38
+      },
+      {
+        "pos": 146,
+        "tok": "\n",
+        "val": 19.38
+      }
+    ],
+    "causal_bos_only_flip_in_gate": {
+      "delta_nll": 0.0072,
+      "kl": 0.0095,
+      "top1_agree": 97.52
+    },
+    "causal_non_bos_flip_in_gate": {
+      "delta_nll": 0.4724,
+      "kl": 0.4615,
+      "top1_agree": 77.63
+    }
+  },
+  "part_8b_layer18_dissection": {
+    "layer_by_layer_d2027": {
+      "GF1": {
+        "raw": -0.12,
+        "rms": -0.26
+      },
+      "GF2": {
+        "raw": 0.4,
+        "rms": 0.33
+      },
+      "GF3": {
+        "raw": 0.77,
+        "rms": 0.33
+      },
+      "GF4": {
+        "raw": -5.12,
+        "rms": -1.39
+      },
+      "GF5": {
+        "raw": -22.86,
+        "rms": -4.21
+      },
+      "GF6": {
+        "raw": -54.41,
+        "rms": -6.09
+      },
+      "L0_GF7": {
+        "raw": 7.32,
+        "rms": 16.91
+      },
+      "L0_GF8": {
+        "raw": 17.37,
+        "rms": 20.89
+      },
+      "L0_GF9": {
+        "raw": 25.74,
+        "rms": 19.88
+      },
+      "L0_GF10": {
+        "raw": 36.72,
+        "rms": 19.52
+      },
+      "L0_GF11": {
+        "raw": 69.28,
+        "rms": 21.62
+      },
+      "L0_GF12": {
+        "raw": 106.05,
+        "rms": 21.41
+      },
+      "L0_GF13": {
+        "raw": 4.65,
+        "rms": 18.19
+      },
+      "L0_GF14": {
+        "raw": 9.19,
+        "rms": 19.4
+      },
+      "L0_GF15": {
+        "raw": 14.76,
+        "rms": 19.14
+      },
+      "L0_GF16": {
+        "raw": 25.75,
+        "rms": 20.59
+      },
+      "L0_GF17": {
+        "raw": 47.6,
+        "rms": 23.29
+      },
+      "L0_GF18": {
+        "raw": 156.54,
+        "rms": 32.4
+      },
+      "L1_GF7": {
+        "raw": 21.5,
+        "rms": 28.2
+      },
+      "L1_GF8": {
+        "raw": 38.78,
+        "rms": 29.74
+      },
+      "L1_GF9": {
+        "raw": 50.82,
+        "rms": 28.39
+      },
+      "L1_GF10": {
+        "raw": 65.47,
+        "rms": 27.57
+      },
+      "L1_GF11": {
+        "raw": 94.05,
+        "rms": 27.48
+      },
+      "L1_GF12": {
+        "raw": 117.38,
+        "rms": 25.16
+      },
+      "L1_GF13": {
+        "raw": 5.83,
+        "rms": 20.81
+      },
+      "L1_GF14": {
+        "raw": 12.51,
+        "rms": 23.5
+      },
+      "L1_GF15": {
+        "raw": 21.55,
+        "rms": 24.21
+      },
+      "L1_GF16": {
+        "raw": 38.65,
+        "rms": 25.89
+      },
+      "L1_GF17": {
+        "raw": 59.86,
+        "rms": 25.44
+      },
+      "L1_GF18": {
+        "raw": 134.7,
+        "rms": 29.79
+      },
+      "L2_GF7": {
+        "raw": 27.15,
+        "rms": 29.3
+      },
+      "L2_GF8": {
+        "raw": 46.78,
+        "rms": 30.62
+      },
+      "L2_GF9": {
+        "raw": 61.38,
+        "rms": 29.72
+      },
+      "L2_GF10": {
+        "raw": 78.05,
+        "rms": 29.0
+      },
+      "L2_GF11": {
+        "raw": 106.6,
+        "rms": 28.6
+      },
+      "L2_GF12": {
+        "raw": 112.36,
+        "rms": 23.8
+      },
+      "L2_GF13": {
+        "raw": 6.44,
+        "rms": 22.81
+      },
+      "L2_GF14": {
+        "raw": 14.34,
+        "rms": 25.91
+      },
+      "L2_GF15": {
+        "raw": 26.21,
+        "rms": 27.09
+      },
+      "L2_GF16": {
+        "raw": 42.55,
+        "rms": 25.36
+      },
+      "L2_GF17": {
+        "raw": 44.27,
+        "rms": 16.1
+      },
+      "L2_GF18": {
+        "raw": -27.36,
+        "rms": -5.79
+      },
+      "GF19": {
+        "raw": 4.43,
+        "rms": 9.7
+      },
+      "GF20": {
+        "raw": 8.36,
+        "rms": 10.99
+      },
+      "GF21": {
+        "raw": 13.39,
+        "rms": 11.3
+      },
+      "GF22": {
+        "raw": 11.49,
+        "rms": 7.92
+      },
+      "GF23": {
+        "raw": 1.74,
+        "rms": 0.77
+      },
+      "GF24": {
+        "raw": 26.06,
+        "rms": 7.07
+      }
+    },
+    "l18_moe_experts": {
+      "Loop1": {
+        "sum_all_experts_d2027": 22.47,
+        "top12_experts": [
+          {
+            "expert": 111,
+            "mean_contrib_per_tok": 4.82,
+            "hit_rate_pct": 99.8,
+            "d2027_when_hit": 4.83,
+            "total_l2_when_hit": 26.37,
+            "d2027_frac_of_expert_l2": 0.183
+          },
+          {
+            "expert": 124,
+            "mean_contrib_per_tok": 3.38,
+            "hit_rate_pct": 100.0,
+            "d2027_when_hit": 3.38,
+            "total_l2_when_hit": 25.45,
+            "d2027_frac_of_expert_l2": 0.133
+          },
+          {
+            "expert": 104,
+            "mean_contrib_per_tok": 3.25,
+            "hit_rate_pct": 97.9,
+            "d2027_when_hit": 3.32,
+            "total_l2_when_hit": 22.15,
+            "d2027_frac_of_expert_l2": 0.15
+          },
+          {
+            "expert": 7,
+            "mean_contrib_per_tok": 1.77,
+            "hit_rate_pct": 76.4,
+            "d2027_when_hit": 2.32,
+            "total_l2_when_hit": 18.16,
+            "d2027_frac_of_expert_l2": 0.128
+          },
+          {
+            "expert": 72,
+            "mean_contrib_per_tok": 1.27,
+            "hit_rate_pct": 44.2,
+            "d2027_when_hit": 2.88,
+            "total_l2_when_hit": 20.03,
+            "d2027_frac_of_expert_l2": 0.144
+          },
+          {
+            "expert": 43,
+            "mean_contrib_per_tok": 1.25,
+            "hit_rate_pct": 59.9,
+            "d2027_when_hit": 2.08,
+            "total_l2_when_hit": 14.45,
+            "d2027_frac_of_expert_l2": 0.144
+          },
+          {
+            "expert": 85,
+            "mean_contrib_per_tok": 0.86,
+            "hit_rate_pct": 22.4,
+            "d2027_when_hit": 3.86,
+            "total_l2_when_hit": 32.2,
+            "d2027_frac_of_expert_l2": 0.12
+          },
+          {
+            "expert": 41,
+            "mean_contrib_per_tok": 0.79,
+            "hit_rate_pct": 44.7,
+            "d2027_when_hit": 1.76,
+            "total_l2_when_hit": 23.39,
+            "d2027_frac_of_expert_l2": 0.075
+          },
+          {
+            "expert": 105,
+            "mean_contrib_per_tok": 0.65,
+            "hit_rate_pct": 34.0,
+            "d2027_when_hit": 1.91,
+            "total_l2_when_hit": 17.81,
+            "d2027_frac_of_expert_l2": 0.107
+          },
+          {
+            "expert": 110,
+            "mean_contrib_per_tok": 0.64,
+            "hit_rate_pct": 39.4,
+            "d2027_when_hit": 1.63,
+            "total_l2_when_hit": 18.28,
+            "d2027_frac_of_expert_l2": 0.089
+          },
+          {
+            "expert": 116,
+            "mean_contrib_per_tok": 0.29,
+            "hit_rate_pct": 8.1,
+            "d2027_when_hit": 3.53,
+            "total_l2_when_hit": 39.11,
+            "d2027_frac_of_expert_l2": 0.09
+          },
+          {
+            "expert": 31,
+            "mean_contrib_per_tok": 0.26,
+            "hit_rate_pct": 2.1,
+            "d2027_when_hit": 12.43,
+            "total_l2_when_hit": 126.0,
+            "d2027_frac_of_expert_l2": 0.099
+          }
+        ]
+      },
+      "Loop2": {
+        "sum_all_experts_d2027": 11.2,
+        "top12_experts": [
+          {
+            "expert": 63,
+            "mean_contrib_per_tok": 2.77,
+            "hit_rate_pct": 90.7,
+            "d2027_when_hit": 3.05,
+            "total_l2_when_hit": 31.17,
+            "d2027_frac_of_expert_l2": 0.098
+          },
+          {
+            "expert": 124,
+            "mean_contrib_per_tok": 1.72,
+            "hit_rate_pct": 100.0,
+            "d2027_when_hit": 1.72,
+            "total_l2_when_hit": 20.22,
+            "d2027_frac_of_expert_l2": 0.085
+          },
+          {
+            "expert": 3,
+            "mean_contrib_per_tok": 0.9,
+            "hit_rate_pct": 100.0,
+            "d2027_when_hit": 0.9,
+            "total_l2_when_hit": 34.25,
+            "d2027_frac_of_expert_l2": 0.026
+          },
+          {
+            "expert": 41,
+            "mean_contrib_per_tok": 0.56,
+            "hit_rate_pct": 48.6,
+            "d2027_when_hit": 1.15,
+            "total_l2_when_hit": 22.65,
+            "d2027_frac_of_expert_l2": 0.051
+          },
+          {
+            "expert": 28,
+            "mean_contrib_per_tok": 0.54,
+            "hit_rate_pct": 48.3,
+            "d2027_when_hit": 1.11,
+            "total_l2_when_hit": 24.32,
+            "d2027_frac_of_expert_l2": 0.046
+          },
+          {
+            "expert": 85,
+            "mean_contrib_per_tok": 0.5,
+            "hit_rate_pct": 22.8,
+            "d2027_when_hit": 2.18,
+            "total_l2_when_hit": 27.44,
+            "d2027_frac_of_expert_l2": 0.08
+          },
+          {
+            "expert": 105,
+            "mean_contrib_per_tok": 0.37,
+            "hit_rate_pct": 38.3,
+            "d2027_when_hit": 0.97,
+            "total_l2_when_hit": 15.89,
+            "d2027_frac_of_expert_l2": 0.061
+          },
+          {
+            "expert": 9,
+            "mean_contrib_per_tok": 0.21,
+            "hit_rate_pct": 12.0,
+            "d2027_when_hit": 1.76,
+            "total_l2_when_hit": 27.38,
+            "d2027_frac_of_expert_l2": 0.064
+          },
+          {
+            "expert": 116,
+            "mean_contrib_per_tok": 0.21,
+            "hit_rate_pct": 8.9,
+            "d2027_when_hit": 2.32,
+            "total_l2_when_hit": 37.52,
+            "d2027_frac_of_expert_l2": 0.062
+          },
+          {
+            "expert": 83,
+            "mean_contrib_per_tok": 0.2,
+            "hit_rate_pct": 11.0,
+            "d2027_when_hit": 1.78,
+            "total_l2_when_hit": 21.85,
+            "d2027_frac_of_expert_l2": 0.081
+          },
+          {
+            "expert": 92,
+            "mean_contrib_per_tok": 0.19,
+            "hit_rate_pct": 8.1,
+            "d2027_when_hit": 2.39,
+            "total_l2_when_hit": 36.01,
+            "d2027_frac_of_expert_l2": 0.066
+          },
+          {
+            "expert": 96,
+            "mean_contrib_per_tok": 0.19,
+            "hit_rate_pct": 58.9,
+            "d2027_when_hit": 0.32,
+            "total_l2_when_hit": 17.96,
+            "d2027_frac_of_expert_l2": 0.018
+          }
+        ]
+      },
+      "Loop3": {
+        "sum_all_experts_d2027": -9.63,
+        "top12_experts": [
+          {
+            "expert": 27,
+            "mean_contrib_per_tok": -0.36,
+            "hit_rate_pct": 12.2,
+            "d2027_when_hit": -2.93,
+            "total_l2_when_hit": 48.86,
+            "d2027_frac_of_expert_l2": 0.06
+          },
+          {
+            "expert": 48,
+            "mean_contrib_per_tok": -0.34,
+            "hit_rate_pct": 12.3,
+            "d2027_when_hit": -2.76,
+            "total_l2_when_hit": 67.56,
+            "d2027_frac_of_expert_l2": 0.041
+          },
+          {
+            "expert": 56,
+            "mean_contrib_per_tok": -0.31,
+            "hit_rate_pct": 11.0,
+            "d2027_when_hit": -2.84,
+            "total_l2_when_hit": 76.97,
+            "d2027_frac_of_expert_l2": 0.037
+          },
+          {
+            "expert": 40,
+            "mean_contrib_per_tok": -0.25,
+            "hit_rate_pct": 12.6,
+            "d2027_when_hit": -2.01,
+            "total_l2_when_hit": 72.0,
+            "d2027_frac_of_expert_l2": 0.028
+          },
+          {
+            "expert": 32,
+            "mean_contrib_per_tok": -0.25,
+            "hit_rate_pct": 18.3,
+            "d2027_when_hit": -1.36,
+            "total_l2_when_hit": 28.36,
+            "d2027_frac_of_expert_l2": 0.048
+          },
+          {
+            "expert": 71,
+            "mean_contrib_per_tok": -0.23,
+            "hit_rate_pct": 10.0,
+            "d2027_when_hit": -2.35,
+            "total_l2_when_hit": 65.23,
+            "d2027_frac_of_expert_l2": 0.036
+          },
+          {
+            "expert": 113,
+            "mean_contrib_per_tok": -0.23,
+            "hit_rate_pct": 10.6,
+            "d2027_when_hit": -2.2,
+            "total_l2_when_hit": 45.84,
+            "d2027_frac_of_expert_l2": 0.048
+          },
+          {
+            "expert": 87,
+            "mean_contrib_per_tok": -0.23,
+            "hit_rate_pct": 15.5,
+            "d2027_when_hit": -1.48,
+            "total_l2_when_hit": 56.25,
+            "d2027_frac_of_expert_l2": 0.026
+          },
+          {
+            "expert": 116,
+            "mean_contrib_per_tok": -0.23,
+            "hit_rate_pct": 16.2,
+            "d2027_when_hit": -1.4,
+            "total_l2_when_hit": 59.52,
+            "d2027_frac_of_expert_l2": 0.024
+          },
+          {
+            "expert": 67,
+            "mean_contrib_per_tok": -0.22,
+            "hit_rate_pct": 13.2,
+            "d2027_when_hit": -1.67,
+            "total_l2_when_hit": 52.06,
+            "d2027_frac_of_expert_l2": 0.032
+          },
+          {
+            "expert": 11,
+            "mean_contrib_per_tok": -0.21,
+            "hit_rate_pct": 8.4,
+            "d2027_when_hit": -2.55,
+            "total_l2_when_hit": 85.23,
+            "d2027_frac_of_expert_l2": 0.03
+          },
+          {
+            "expert": 16,
+            "mean_contrib_per_tok": -0.21,
+            "hit_rate_pct": 13.0,
+            "d2027_when_hit": -1.59,
+            "total_l2_when_hit": 47.77,
+            "d2027_frac_of_expert_l2": 0.033
+          }
+        ]
+      }
+    },
+    "l18_attn_heads": {
+      "Loop1": {
+        "sum_all_heads_d2027": 0.6,
+        "top8_heads": [
+          {
+            "head": 18,
+            "mean_contrib_d2027": 0.64,
+            "mean_head_l2": 1.66,
+            "d2027_frac_of_head_l2": 0.387
+          },
+          {
+            "head": 16,
+            "mean_contrib_d2027": 0.04,
+            "mean_head_l2": 0.97,
+            "d2027_frac_of_head_l2": 0.046
+          },
+          {
+            "head": 4,
+            "mean_contrib_d2027": -0.02,
+            "mean_head_l2": 0.79,
+            "d2027_frac_of_head_l2": 0.028
+          },
+          {
+            "head": 11,
+            "mean_contrib_d2027": -0.02,
+            "mean_head_l2": 1.14,
+            "d2027_frac_of_head_l2": 0.018
+          },
+          {
+            "head": 5,
+            "mean_contrib_d2027": -0.01,
+            "mean_head_l2": 0.34,
+            "d2027_frac_of_head_l2": 0.031
+          },
+          {
+            "head": 14,
+            "mean_contrib_d2027": -0.01,
+            "mean_head_l2": 0.62,
+            "d2027_frac_of_head_l2": 0.017
+          },
+          {
+            "head": 13,
+            "mean_contrib_d2027": -0.01,
+            "mean_head_l2": 0.44,
+            "d2027_frac_of_head_l2": 0.023
+          },
+          {
+            "head": 15,
+            "mean_contrib_d2027": -0.01,
+            "mean_head_l2": 0.47,
+            "d2027_frac_of_head_l2": 0.021
+          }
+        ]
+      },
+      "Loop2": {
+        "sum_all_heads_d2027": 1.1,
+        "top8_heads": [
+          {
+            "head": 18,
+            "mean_contrib_d2027": 1.13,
+            "mean_head_l2": 2.82,
+            "d2027_frac_of_head_l2": 0.4
+          },
+          {
+            "head": 16,
+            "mean_contrib_d2027": 0.05,
+            "mean_head_l2": 1.08,
+            "d2027_frac_of_head_l2": 0.046
+          },
+          {
+            "head": 4,
+            "mean_contrib_d2027": -0.02,
+            "mean_head_l2": 0.76,
+            "d2027_frac_of_head_l2": 0.028
+          },
+          {
+            "head": 11,
+            "mean_contrib_d2027": -0.02,
+            "mean_head_l2": 1.05,
+            "d2027_frac_of_head_l2": 0.016
+          },
+          {
+            "head": 14,
+            "mean_contrib_d2027": -0.01,
+            "mean_head_l2": 0.68,
+            "d2027_frac_of_head_l2": 0.018
+          },
+          {
+            "head": 15,
+            "mean_contrib_d2027": -0.01,
+            "mean_head_l2": 0.48,
+            "d2027_frac_of_head_l2": 0.024
+          },
+          {
+            "head": 13,
+            "mean_contrib_d2027": -0.01,
+            "mean_head_l2": 0.47,
+            "d2027_frac_of_head_l2": 0.02
+          },
+          {
+            "head": 5,
+            "mean_contrib_d2027": -0.01,
+            "mean_head_l2": 0.29,
+            "d2027_frac_of_head_l2": 0.031
+          }
+        ]
+      },
+      "Loop3": {
+        "sum_all_heads_d2027": -1.22,
+        "top8_heads": [
+          {
+            "head": 18,
+            "mean_contrib_d2027": -0.51,
+            "mean_head_l2": 2.16,
+            "d2027_frac_of_head_l2": 0.235
+          },
+          {
+            "head": 22,
+            "mean_contrib_d2027": -0.31,
+            "mean_head_l2": 3.08,
+            "d2027_frac_of_head_l2": 0.102
+          },
+          {
+            "head": 17,
+            "mean_contrib_d2027": -0.15,
+            "mean_head_l2": 1.34,
+            "d2027_frac_of_head_l2": 0.114
+          },
+          {
+            "head": 23,
+            "mean_contrib_d2027": -0.07,
+            "mean_head_l2": 0.79,
+            "d2027_frac_of_head_l2": 0.089
+          },
+          {
+            "head": 14,
+            "mean_contrib_d2027": -0.06,
+            "mean_head_l2": 1.43,
+            "d2027_frac_of_head_l2": 0.04
+          },
+          {
+            "head": 15,
+            "mean_contrib_d2027": -0.03,
+            "mean_head_l2": 0.9,
+            "d2027_frac_of_head_l2": 0.036
+          },
+          {
+            "head": 16,
+            "mean_contrib_d2027": -0.02,
+            "mean_head_l2": 1.76,
+            "d2027_frac_of_head_l2": 0.013
+          },
+          {
+            "head": 11,
+            "mean_contrib_d2027": -0.02,
+            "mean_head_l2": 1.73,
+            "d2027_frac_of_head_l2": 0.01
+          }
+        ]
+      }
+    },
+    "ablate_top_L3_neg_experts_entirely": {
+      "experts_zeroed": [],
+      "delta_nll": 0.0,
+      "kl": 0.0,
+      "top1_agree": 100.0
+    },
+    "coda_query_weights_d2027": {
+      "GF19": {
+        "attn_in": {
+          "q_2027": [
+            0.235
+          ],
+          "abs_rank_out_of_2304": 852,
+          "ratio_to_med": 1.36
+        },
+        "mlp_in": {
+          "q_2027": [
+            0.143
+          ],
+          "abs_rank_out_of_2304": 1402,
+          "ratio_to_med": 0.76
+        }
+      },
+      "GF20": {
+        "attn_in": {
+          "q_2027": [
+            0.111
+          ],
+          "abs_rank_out_of_2304": 1571,
+          "ratio_to_med": 0.61
+        },
+        "mlp_in": {
+          "q_2027": [
+            0.146
+          ],
+          "abs_rank_out_of_2304": 1313,
+          "ratio_to_med": 0.84
+        }
+      },
+      "GF21": {
+        "attn_in": {
+          "q_2027": [
+            0.187
+          ],
+          "abs_rank_out_of_2304": 1201,
+          "ratio_to_med": 0.95
+        },
+        "mlp_in": {
+          "q_2027": [
+            0.124
+          ],
+          "abs_rank_out_of_2304": 1470,
+          "ratio_to_med": 0.69
+        }
+      },
+      "GF22": {
+        "attn_in": {
+          "q_2027": [
+            -0.225
+          ],
+          "abs_rank_out_of_2304": 1004,
+          "ratio_to_med": 1.15
+        },
+        "mlp_in": {
+          "q_2027": [
+            0.18
+          ],
+          "abs_rank_out_of_2304": 1172,
+          "ratio_to_med": 0.98
+        }
+      },
+      "GF23": {
+        "attn_in": {
+          "q_2027": [
+            -0.127
+          ],
+          "abs_rank_out_of_2304": 1381,
+          "ratio_to_med": 0.77
+        },
+        "mlp_in": {
+          "q_2027": [
+            0.153
+          ],
+          "abs_rank_out_of_2304": 1332,
+          "ratio_to_med": 0.8
+        }
+      },
+      "GF24": {
+        "attn_in": {
+          "q_2027": [
+            0.217,
+            0.007,
+            -1.81
+          ],
+          "abs_rank_out_of_2304": 219,
+          "ratio_to_med": 2.4
+        },
+        "mlp_in": {
+          "q_2027": [
+            0.201
+          ],
+          "abs_rank_out_of_2304": 1184,
+          "ratio_to_med": 0.97
+        }
+      },
+      "final_input": {
+        "q_2027": 0.209,
+        "abs_rank_out_of_2304": 1214,
+        "ratio_to_med": 0.94
+      }
+    },
+    "coda_v3_alpha_shift_on_copyL1": {
+      "GF19_mlp_alpha_v3": {
+        "clean": 0.1802,
+        "copyL1": 0.1958
+      },
+      "GF20_mlp_alpha_v3": {
+        "clean": 0.1374,
+        "copyL1": 0.1436
+      },
+      "GF21_mlp_alpha_v3": {
+        "clean": 0.1186,
+        "copyL1": 0.12
+      },
+      "GF22_mlp_alpha_v3": {
+        "clean": 0.1421,
+        "copyL1": 0.155
+      },
+      "GF23_mlp_alpha_v3": {
+        "clean": 0.1992,
+        "copyL1": 0.2129
+      },
+      "GF24_mlp_alpha_v3": {
+        "clean": 0.1878,
+        "copyL1": 0.1949
+      },
+      "final_input_alpha_v3": {
+        "clean": 0.1069,
+        "copyL1": 0.1138
+      }
+    }
+  },
+  "part_8c_rmsnorm_and_x_vs_m": {
+    "x_vs_m_down_proj": {
+      "GF7": {
+        "x_half_d2027_rank": 2270,
+        "x_half_d2027_ratio": 0.58,
+        "x_half_top3": [
+          [
+            967,
+            1.83
+          ],
+          [
+            1169,
+            1.82
+          ],
+          [
+            2168,
+            1.81
+          ]
+        ],
+        "m_half_d2027_rank": 71,
+        "m_half_d2027_ratio": 1.65,
+        "m_half_top3": [
+          [
+            963,
+            3.32
+          ],
+          [
+            264,
+            3.1
+          ],
+          [
+            296,
+            2.77
+          ]
+        ],
+        "x_norm_total": 6.32,
+        "m_norm_total": 4.91
+      },
+      "GF8": {
+        "x_half_d2027_rank": 181,
+        "x_half_d2027_ratio": 1.24,
+        "x_half_top3": [
+          [
+            793,
+            2.1
+          ],
+          [
+            1869,
+            1.8
+          ],
+          [
+            1754,
+            1.8
+          ]
+        ],
+        "m_half_d2027_rank": 7,
+        "m_half_d2027_ratio": 2.04,
+        "m_half_top3": [
+          [
+            2038,
+            2.55
+          ],
+          [
+            968,
+            2.47
+          ],
+          [
+            1438,
+            2.25
+          ]
+        ],
+        "x_norm_total": 6.5,
+        "m_norm_total": 4.66
+      },
+      "GF9": {
+        "x_half_d2027_rank": 10,
+        "x_half_d2027_ratio": 2.01,
+        "x_half_top3": [
+          [
+            793,
+            3.51
+          ],
+          [
+            1448,
+            2.43
+          ],
+          [
+            2230,
+            2.42
+          ]
+        ],
+        "m_half_d2027_rank": 3,
+        "m_half_d2027_ratio": 2.9,
+        "m_half_top3": [
+          [
+            356,
+            3.41
+          ],
+          [
+            1646,
+            3.04
+          ],
+          [
+            2027,
+            2.9
+          ]
+        ],
+        "x_norm_total": 6.35,
+        "m_norm_total": 4.87
+      },
+      "GF10": {
+        "x_half_d2027_rank": 4,
+        "x_half_d2027_ratio": 3.17,
+        "x_half_top3": [
+          [
+            793,
+            4.1
+          ],
+          [
+            2230,
+            4.03
+          ],
+          [
+            1448,
+            3.4
+          ]
+        ],
+        "m_half_d2027_rank": 1,
+        "m_half_d2027_ratio": 4.37,
+        "m_half_top3": [
+          [
+            2027,
+            4.37
+          ],
+          [
+            356,
+            3.76
+          ],
+          [
+            569,
+            3.33
+          ]
+        ],
+        "x_norm_total": 6.13,
+        "m_norm_total": 5.14
+      },
+      "GF11": {
+        "x_half_d2027_rank": 11,
+        "x_half_d2027_ratio": 2.48,
+        "x_half_top3": [
+          [
+            793,
+            5.34
+          ],
+          [
+            1448,
+            3.96
+          ],
+          [
+            2230,
+            3.32
+          ]
+        ],
+        "m_half_d2027_rank": 1,
+        "m_half_d2027_ratio": 2.94,
+        "m_half_top3": [
+          [
+            2027,
+            2.94
+          ],
+          [
+            968,
+            2.74
+          ],
+          [
+            356,
+            2.58
+          ]
+        ],
+        "x_norm_total": 5.99,
+        "m_norm_total": 5.31
+      },
+      "GF12": {
+        "x_half_d2027_rank": 5,
+        "x_half_d2027_ratio": 3.76,
+        "x_half_top3": [
+          [
+            2296,
+            4.35
+          ],
+          [
+            793,
+            3.96
+          ],
+          [
+            2230,
+            3.86
+          ]
+        ],
+        "m_half_d2027_rank": 1,
+        "m_half_d2027_ratio": 3.59,
+        "m_half_top3": [
+          [
+            2027,
+            3.59
+          ],
+          [
+            1206,
+            2.77
+          ],
+          [
+            356,
+            2.74
+          ]
+        ],
+        "x_norm_total": 5.52,
+        "m_norm_total": 5.79
+      },
+      "GF13": {
+        "x_half_d2027_rank": 34,
+        "x_half_d2027_ratio": 2.25,
+        "x_half_top3": [
+          [
+            793,
+            4.45
+          ],
+          [
+            356,
+            3.99
+          ],
+          [
+            963,
+            3.55
+          ]
+        ],
+        "m_half_d2027_rank": 5,
+        "m_half_d2027_ratio": 2.63,
+        "m_half_top3": [
+          [
+            81,
+            3.11
+          ],
+          [
+            1502,
+            3.01
+          ],
+          [
+            1702,
+            2.78
+          ]
+        ],
+        "x_norm_total": 5.4,
+        "m_norm_total": 5.9
+      },
+      "GF14": {
+        "x_half_d2027_rank": 13,
+        "x_half_d2027_ratio": 2.93,
+        "x_half_top3": [
+          [
+            793,
+            5.12
+          ],
+          [
+            356,
+            4.97
+          ],
+          [
+            588,
+            4.1
+          ]
+        ],
+        "m_half_d2027_rank": 1,
+        "m_half_d2027_ratio": 2.86,
+        "m_half_top3": [
+          [
+            2027,
+            2.86
+          ],
+          [
+            356,
+            2.81
+          ],
+          [
+            968,
+            2.31
+          ]
+        ],
+        "x_norm_total": 5.45,
+        "m_norm_total": 5.86
+      },
+      "GF15": {
+        "x_half_d2027_rank": 13,
+        "x_half_d2027_ratio": 3.26,
+        "x_half_top3": [
+          [
+            793,
+            5.02
+          ],
+          [
+            356,
+            4.76
+          ],
+          [
+            588,
+            3.92
+          ]
+        ],
+        "m_half_d2027_rank": 1,
+        "m_half_d2027_ratio": 2.72,
+        "m_half_top3": [
+          [
+            2027,
+            2.72
+          ],
+          [
+            588,
+            2.32
+          ],
+          [
+            356,
+            2.23
+          ]
+        ],
+        "x_norm_total": 5.2,
+        "m_norm_total": 6.08
+      },
+      "GF16": {
+        "x_half_d2027_rank": 15,
+        "x_half_d2027_ratio": 3.28,
+        "x_half_top3": [
+          [
+            356,
+            4.67
+          ],
+          [
+            1573,
+            4.43
+          ],
+          [
+            1783,
+            4.18
+          ]
+        ],
+        "m_half_d2027_rank": 2,
+        "m_half_d2027_ratio": 2.62,
+        "m_half_top3": [
+          [
+            588,
+            2.71
+          ],
+          [
+            2027,
+            2.62
+          ],
+          [
+            356,
+            2.55
+          ]
+        ],
+        "x_norm_total": 5.17,
+        "m_norm_total": 6.1
+      },
+      "GF17": {
+        "x_half_d2027_rank": 33,
+        "x_half_d2027_ratio": 2.64,
+        "x_half_top3": [
+          [
+            569,
+            4.76
+          ],
+          [
+            356,
+            4.34
+          ],
+          [
+            1646,
+            4.26
+          ]
+        ],
+        "m_half_d2027_rank": 29,
+        "m_half_d2027_ratio": 2.2,
+        "m_half_top3": [
+          [
+            963,
+            3.34
+          ],
+          [
+            569,
+            3.26
+          ],
+          [
+            356,
+            3.25
+          ]
+        ],
+        "x_norm_total": 4.73,
+        "m_norm_total": 6.46
+      },
+      "GF18": {
+        "x_half_d2027_rank": 13,
+        "x_half_d2027_ratio": 2.59,
+        "x_half_top3": [
+          [
+            968,
+            3.51
+          ],
+          [
+            264,
+            3.25
+          ],
+          [
+            569,
+            3.23
+          ]
+        ],
+        "m_half_d2027_rank": 45,
+        "m_half_d2027_ratio": 1.68,
+        "m_half_top3": [
+          [
+            1896,
+            2.67
+          ],
+          [
+            885,
+            2.48
+          ],
+          [
+            636,
+            2.28
+          ]
+        ],
+        "x_norm_total": 4.48,
+        "m_norm_total": 6.63
+      }
+    },
+    "rmsnorm_compensation": {
+      "zero_d2027_free_rms_in_gate": {
+        "delta_nll": 0.0206,
+        "kl": 0.0265,
+        "top1_agree": 95.53
+      },
+      "zero_d2027_frozen_rms_in_gate": {
+        "delta_nll": 0.0577,
+        "kl": 0.0658,
+        "top1_agree": 91.52
+      },
+      "zero_top10_free_rms_in_gate": {
+        "delta_nll": 0.2139,
+        "kl": 0.2236,
+        "top1_agree": 84.89
+      },
+      "zero_top10_frozen_rms_in_gate": {
+        "delta_nll": 0.5693,
+        "kl": 0.57,
+        "top1_agree": 74.76
+      }
+    },
+    "loop_split": {
+      "gate_flip_L1_to_L2_only": {
+        "delta_nll": 0.1106,
+        "kl": 0.1212,
+        "top1_agree": 88.62
+      },
+      "gate_flip_L2_to_L3_only": {
+        "delta_nll": 0.1495,
+        "kl": 0.1505,
+        "top1_agree": 87.02
+      },
+      "keys_flip_L1_to_L2_only": {
+        "delta_nll": 0.0106,
+        "kl": 0.0122,
+        "top1_agree": 96.23
+      },
+      "keys_flip_L2_to_L3_only": {
+        "delta_nll": 0.0179,
+        "kl": 0.0127,
+        "top1_agree": 96.02
+      }
+    }
+  },
+  "part_8d_behavioral_rescue": {
+    "direct_6_tasks": {
+      "gen_math_multistep": {
+        "prompt": "A store sells notebooks for $4 each and pens for $1.50 each. Maya buys 7 notebooks and 6 pens, then gets a 10% discount on the total. How much does she pay? Give the final answer clearly.",
+        "expected": "33.30",
+        "outputs": {
+          "clean": "Notebooks: 7 \u00d7 $4 = $28\nPens: 6 \u00d7 $1.50 = $9\nSubtotal: $28 + $9 = $37\nDiscount: 10% of $37 = $3.70\nFinal price: $37 \u2212 $3.70 = $33.30\n\nMaya pays $33.30.",
+          "static_mean_gates_all": "Maya pays $34.20.\n\nHere's the calculation:\n- Notebooks: 7 \u00d7 $4 = $28\n- Pens: 6 \u00d7 $1.50 = $9\n- Subtotal: $28 + $9 = $37\n- Discount: 10% of $37 = $3.70\n- Total: $37 \u2212 $3.70 = $34.20",
+          "flip_d2027_in_gate": "The total cost of 7 notebooks is 7 \u00d7 $4 = $28.\nThe total cost of 6 pens is 6 \u00d7 $1.50 = $9.\nThe total cost of 7 notebooks and 6 pens is 7 \u00d7 $4 + 6 \u00d7 $1.50 = $9.\nThe total cost of 7 notebooks and 6 pens is 7 \u00d7 $4 +",
+          "flip_d2027_with_static_bias_rescue": "Maya buys 7 notebooks at $4 each: 7 \u00d7 $4 = $28.\nShe buys 6 pens at $1.50 each: 6 \u00d7 $1.50 = $9.\nTotal before discount: $28 + $9 = $37.\nAfter 10% discount: $37 \u00d7 0.90 = $33.30.\n\nShe pays $33.30.",
+          "flip_top10_in_gate": "The answer is 1.50. Maya buys 7 notebooks and 6 pens, then gets a 10% discount on the total. How much does she pay? Give the final answer clearly.",
+          "flip_top10_with_static_bias_rescue": "Maya buys 7 notebooks at $4 each: 7 \u00d7 $4 = $28.\nShe buys 6 pens at $1.50 each: 6 \u00d7 $1.50 = $9.\nTotal before discount: $28 + $9 = $37.\n10% discount: $37 \u00d7 0.10 = $3.70.\nFinal price: $37 \u2212 $3.70 ="
+        }
+      },
+      "gen_logic_order": {
+        "prompt": "Five friends (A, B, C, D, E) sit in a row from 1 to 5. A is immediately left of B. C is at position 5. D is between B and C. E is at position 1. List the seating order from 1 to 5.",
+        "expected": "E, A, B, D, C",
+        "outputs": {
+          "clean": "Let me work through this step by step.\n\n- E is at position 1.\n- C is at position 5.\n- A is immediately left of B.\n- D is between B and C.\n\nSince C is at position 5, D must be between B and position 5, so D is somewhere to the right of B but left of C.\n\nPositions 2, 3, 4 remain",
+          "static_mean_gates_all": "We need answer logic puzzle. Need reason carefully.\n\nWe have five friends A,B,C,D,E sit in row positions 1..5. Constraints:\n- A is immediately left of B: A at position x, B at x+1.\n- C is at position 5.\n- D is between B and C.\n- E is at position 1.\nNeed list seating order positions",
+          "flip_d2027_in_gate": "We need answer puzzle. Need parse. User: \"Five friends (A, B, C, D, E) sit in a row from 1 to 5. A is immediately left of B. C is at position 5. D is between B and C. E is at position 1. List the seating order from 1 to 5.\"\n\nNeed solve. Let's reason carefully.\n\nWe have five",
+          "flip_d2027_with_static_bias_rescue": "Let me work through this step by step.\n\n- E is at position 1.\n- C is at position 5.\n- A is immediately left of B.\n- D is between B and C.\n\nSince C is at position 5, D must be between B and position 5, so D is somewhere to the right of B but left of C.\n\nE is at position 1, so positions 2",
+          "flip_top10_in_gate": "A, B, C, D, E, F, G, H, I, J, K, L, M, N, O, P, Q, R, S, T, U, V, W, X, Y, Z, V, W, X, Y, Z, V, W, X, Y, Z, V, W, X, Y, Z, V, W, X, Y,",
+          "flip_top10_with_static_bias_rescue": "Let me work through this step by step.\n\n- E is at position 1.\n- C is at position 5.\n- A is immediately left of B, so A and B occupy adjacent seats.\n- D is between B and C (position 5), so D is somewhere between B and position 5.\n\nPositions 2, 3, 4 remain for A, B, D (since"
+        }
+      },
+      "gen_code_trace": {
+        "prompt": "What does this Python snippet print? Reply with a short trace and the final output.\n```python\nx = [1, 2, 3, 4]\ny = [a * b for a, b in zip(x, x[::-1])]\nprint(sum(y))\n```",
+        "expected": "20",
+        "outputs": {
+          "clean": "Trace:\n- x = [1, 2, 3, 4]\n- x[::-1] = [4, 3, 2, 1]\n- zip(x, x[::-1]) yields (1,4), (2,3), (3,2), (4,1)\n- y = [1*4, 2*3,",
+          "static_mean_gates_all": "Trace:\n- `x = [1, 2, 3, 4]`\n- `x[::-1] = [4, 3, 2, 1]`\n- `zip(x, x[::-1])` yields `(1, 4)`, `(2, 3)`, `(3, 2)`, `(4,",
+          "flip_d2027_in_gate": "The snippet prints `6`.\n\nTrace:\n- `x = [1, 2, 3, 4]`\n- `y = [a * b for a, b in zip(x, x[::-1])]`\n- `y = [a * b for a, b in zip(x, x[::-1])]`\n- `print(sum(",
+          "flip_d2027_with_static_bias_rescue": "Trace:\n- x = [1, 2, 3, 4]\n- x[::-1] = [4, 3, 2, 1]\n- zip(x, x[::-1]) yields (1,4), (2,3), (3,2), (4,1)\n- y = [1*4, 2*3,",
+          "flip_top10_in_gate": "```python\ndef sum(y):\n```\n```python\ndef sum(y):\n```\n```python\ndef sum(y):\n```\n```python\ndef sum(y):\n```\n```python\ndef sum(y):\n```\n```python\ndef sum(y):\n```\n```python\ndef sum(y):\n```\n```python\ndef sum(",
+          "flip_top10_with_static_bias_rescue": "Trace:\n- x = [1, 2, 3, 4]\n- x[::-1] = [4, 3, 2, 1]\n- zip(x, x[::-1]) yields (1,4), (2,3), (3,2), (4,1)\n- y = [1*4, 2*3,"
+        }
+      },
+      "gen_factual": {
+        "prompt": "In two concise sentences, explain why Roman concrete resists seawater degradation better than modern reinforced Portland cement.",
+        "expected": "tobermorite",
+        "outputs": {
+          "clean": "Roman concrete resists seawater degradation better than modern reinforced Portland cement because its composition\u2014often including volcanic ash and lime\u2014creates a denser, more durable matrix that limits water ingress. Modern Portland cement is more porous and can allow chloride ions to penetrate, leading to corrosion of the embedded steel reinforcement.",
+          "static_mean_gates_all": "Roman concrete resists seawater degradation better than modern reinforced Portland cement primarily because of its composition and curing process. Roman concrete used a mix of lime, volcanic ash, and aggregate that allowed for a denser, more durable matrix that could self-heal and resist the ingress of seawater. In contrast, modern Portland cement is more porous and relies on steel reinforcement, which can corrode when exposed to the chloride-rich environment",
+          "flip_d2027_in_gate": "Roman concrete is more durable than modern reinforced Portland cement because it is chemically resistant to seawater degradation. Roman concrete is made from a mix of lime, pozzolana, and volcanic ash, which is highly resistant to seawater degradation. Roman concrete is also highly resistant to seawater degradation.",
+          "flip_d2027_with_static_bias_rescue": "Roman concrete resists seawater degradation better than modern reinforced Portland cement because its composition\u2014often including volcanic ash and lime\u2014creates a denser, more durable matrix that limits water ingress. Modern Portland cement is more porous and can be more vulnerable to chloride-induced corrosion of embedded steel reinforcement, whereas Roman concrete\u2019s lower permeability and different chemistry reduce the rate of deterioration in marine environments.",
+          "flip_top10_in_gate": "The Cement Portland cement is a Cement Portland cement is a Cement Portland cement is a Cement Portland cement is a cement Portland cement is a cement Portland cement is a cement Portland cement is a cement Portland cement is a cement Portland cement is a cement Portland cement is a cement Portland cement is a cement Portland cement is a cement Portland cement is a cement Portland cement is a cement",
+          "flip_top10_with_static_bias_rescue": "Roman concrete resists seawater degradation better than modern reinforced Portland cement because its composition\u2014often including volcanic ash and lime\u2014creates a denser, more durable matrix that limits water ingress. Modern Portland cement is more porous and can be more vulnerable to chloride penetration, which accelerates corrosion of embedded steel reinforcement."
+        }
+      },
+      "gen_arithmetic": {
+        "prompt": "Compute 347 * 29 step by step and give the final integer.",
+        "expected": "10063",
+        "outputs": {
+          "clean": "347 \u00d7 29 = 347 \u00d7 (30 \u2212 1) = 347\u00d730 \u2212 347\u00d71 = 10,410 \u2212 347 = 10,063.\n\nFinal integer: 10,063.",
+          "static_mean_gates_all": "347 \u00d7 29\n= 347 \u00d7 (30 \u2212 1)\n= 347 \u00d7 30 \u2212 347 \u00d7 1\n= 10,410 \u2212 347\n= 10,063\n\nFinal integer: 10,063",
+          "flip_d2027_in_gate": "347 * 29 = 10043.",
+          "flip_d2027_with_static_bias_rescue": "347 \u00d7 29 = 347 \u00d7 (30 \u2212 1) = 347\u00d730 \u2212 347\u00d71 = 10,410 \u2212 347 = 10,063.\n\nFinal integer: 10,063.",
+          "flip_top10_in_gate": "The user wants me to compute 347 * 29 step by step.",
+          "flip_top10_with_static_bias_rescue": "347 \u00d7 29 = 347 \u00d7 (30 \u2212 1) = 347 \u00d7 30 \u2212 347 \u00d7 1 = 10,410 \u2212 347 = 10,063.\n\nFinal integer: 10,063."
+        }
+      },
+      "gen_state_track": {
+        "prompt": "Three cups A, B, C hold coins: A=10, B=5, C=8. Move 3 from A to B. Move 4 from C to A. Move half of B to C. How many coins are in A, B, and C now?",
+        "expected": "A=11, B=4, C=8",
+        "outputs": {
+          "clean": "Let's track the coins step by step.\n\nInitial: A=10, B=5, C=8\n\n1) Move 3 from A to B:\n- A: 10 - 3 = 7\n- B: 5 + 3 = 8\n- C: 8\n\n2) Move 4 from C to A:\n- A: 7 + 4 = 11\n-",
+          "static_mean_gates_all": "A=13, B=2, C=13\n\nSteps:\n- Start: A=10, B=5, C=8\n- Move 3 from A to B: A=7, B=8, C=8\n- Move 4 from C to A: A=11, B=8, C=4\n- Move half of B to C: B=4, C=8, A",
+          "flip_d2027_in_gate": "There are 3 coins in A, B, and C.",
+          "flip_d2027_with_static_bias_rescue": "Let's track the coins step by step.\n\nInitial: A=10, B=5, C=8\n\n1) Move 3 from A to B:\n- A: 10 - 3 = 7\n- B: 5 + 3 = 8\n- C: 8\n\n2) Move 4 from C to A:\n- A: 7 + 4 = 11\n-",
+          "flip_top10_in_gate": "A=B=C=A=B=C=A=B=C=A=B=C=A=B=C=A=B=C=A=B=C=A=B=C=A=B=C=A=B=C=A=B=C=A=B=C=A=B=C=A=B=C=A=B=C=",
+          "flip_top10_with_static_bias_rescue": "Let's track the coins step by step.\n\nInitial: A=10, B=5, C=8\n\n1) Move 3 from A to B:\n- A: 10 - 3 = 7\n- B: 5 + 3 = 8\n- C: 8\n\n2) Move 4 from C to A:\n- A: 7 + 4 = 11\n-"
+        }
+      }
+    },
+    "thinking_mode_2_tasks": {
+      "gen_logic_order": {
+        "prompt": "Five friends (A, B, C, D, E) sit in a row from 1 to 5. A is immediately left of B. C is at position 5. D is between B and C. E is at position 1. List the seating order from 1 to 5.",
+        "expected": "E, A, B, D, C",
+        "outputs": {
+          "clean": "<|content_thinking|>We need answer puzzle. Need reason carefully.\n\nWe have five friends A,B,C,D,E sit in row positions 1 to 5. Constraints:\n- A is immediately left of B. So A at position i, B at i+1 for some i.\n- C is at position 5.\n- D is between B and C. \"Between B and C\" likely in row between positions of B and C. Since C at 5, D must be between B and 5. If B is left of C (must be, since D between B and C and C at 5; B could be right of C? C at 5 is rightmost, so B cannot be right of C; B must be left of C). D position strictly between B and 5.\n- E is at position 1.\nNeed list seating order positions 1..5.\n\nE at 1. C at 5. A immediately left of B. A cannot be at 1 because E at",
+          "static_mean_gates_all": "<|content_thinking|>We need answer puzzle. Need reason carefully.\n\nWe have five friends A,B,C,D,E sit in row positions 1 to 5. Constraints:\n- A is immediately left of B: A at position x, B at x+1.\n- C is at position 5.\n- D is between B and C.\n- E is at position 1.\nNeed list seating order positions 1..5.\n\nLet's solve. E at 1. C at 5. A immediately left of B. D between B and C (position 5). Since C at 5, D between B and 5 means position(B) < position(A?) Wait D between B and C means D's position is strictly between positions of B and C. Since C=5, D must be between B and 5. If B is left of C (likely), then B < D < 5. If B is right of C impossible because C at 5 and row positions",
+          "flip_top10_in_gate": "<|content_thinking|>We need answer. Need answer. Need answer. Need answer. Need answer. Need answer. Need answer. Need answer. Need answer. Need answer. Need answer. Need answer. Need answer. Need answer. Need answer. Need answer. Need answer. Need answer. Need answer. Need answer. Need answer. Need answer. Need answer. Need answer. Need answer. Need answer. Need answer. Need answer. Need answer. Need answer. Need answer. Need answer. Need answer. Need answer. Need answer. Need answer. Need answer. Need answer. Need answer. Need answer. Need answer. Need answer. Need answer. Need answer. Need answer. Need answer. Need answer. Need answer. Need answer. Need answer. Need answer. Need answer. Need answer. Need answer. Need answer. Need answer. Need answer. Need answer. Need answer. Need answer. Need answer. Need answer. Need answer. Need answer. Need answer. Need answer. Need answer. Need answer. Need answer. Need answer. Need answer. Need answer. Need answer",
+          "flip_top10_with_static_bias_rescue": "<|content_thinking|>We need answer logic puzzle. Need reason carefully.\n\nWe have five friends A,B,C,D,E sit in row positions 1 to 5. Constraints:\n- A is immediately left of B. So A at position i, B at i+1 for some i.\n- C is at position 5.\n- D is between B and C. Means D's position is strictly between B's position and C's position (5). Since C at 5, D must be between B and 5. If B is left of C (likely), D position > B and <5. If B is right of C impossible because C at 5 max and B cannot be right of 5. So B < D < 5.\n- E is at position 1.\nNeed list seating order 1 to 5.\n\nLet's solve. E at 1. C at 5. A immediately left of B. B must be left of D left of C=5,"
+        }
+      },
+      "gen_state_track": {
+        "prompt": "Three cups A, B, C hold coins: A=10, B=5, C=8. Move 3 from A to B. Move 4 from C to A. Move half of B to C. How many coins are in A, B, and C now?",
+        "expected": "A=11, B=4, C=8",
+        "outputs": {
+          "clean": "<|content_thinking|>We need answer arithmetic. Need be careful with sequence. Initial A=10,B=5,C=8. Move 3 from A to B: A=7,B=8,C=8. Move 4 from C to A: A=11,B=8,C=4. Move half of B to C: half of B = 4 (since B=8). Move 4 from B to C: B=4,C=8. A remains 11. Final A=11,B=4,C=8. Need respond concise maybe show steps. Ensure no ambiguity: \"Move half of B to C\" means transfer half of B's coins to C. Yes. Final.<|end_message|>",
+          "static_mean_gates_all": "<|content_thinking|>The user wants me to solve a simple arithmetic/state-tracking problem. Let me work through it carefully.\n\nInitial: A=10, B=5, C=8. Total = 23.\n\nMove 1: Move 3 from A to B.\nA = 10 - 3 = 7\nB = 5 + 3 = 8\nC = 8\nTotal = 7+8+8 = 23. Good.\n\nMove 2: Move 4 from C to A.\nA = 7 + 4 = 11\nB = 8\nC = 8 - 4 = 4\nTotal = 11+8+4 = 23. Good.\n\nMove 3: Move half of B to C.\nB = 8, half = 4. Move 4 from B to C.\nB = 8 - 4 = 4\nC = 4 + 4 = 8\nA = 11\nTotal = 11+4+8",
+          "flip_top10_in_gate": "<|content_thinking|>We need answer: 1. 1. 2. 3. 4. 5. 6. 7. 8. 9. 10. 11. 12. 13. 14. 15. 16. 17. 18. 19. 20. 21. 22. 23. 24. 25. 26. 27. 28. 29. 30. 31. 32. 33. 34. 35. 36. 37. 38. 39. 40. 41. 42. 43. 44. 45. 46. 47. 48. 49. 50. 51. 52. 53. 54. 55. 56. 57. 58. 59. 60. 61. 62. 63. 64. 65. 66. 67. 68. 69. 70. 71",
+          "flip_top10_with_static_bias_rescue": "<|content_thinking|>We need answer arithmetic. Need be careful with sequence. Initial A=10,B=5,C=8 total=23.\nMove 3 from A to B: A=7,B=8,C=8.\nMove 4 from C to A: A=11,B=8,C=4.\nMove half of B to C: half of B = 4 (since B=8). Move 4 from B to C: B=4,C=8,A=11. Check total 11+4+8=23. Answer A=11,B=4,C=8.\nNeed provide concise maybe show steps. Ensure no ambiguity: \"Move half of B to C\" after previous moves, B=8, half=4. Yes.<|end_message|>"
+        }
+      }
+    }
+  }
+}

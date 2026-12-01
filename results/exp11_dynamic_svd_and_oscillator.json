@@ -1,0 +1,518 @@
+{
+  "part_11a_dynamic_gate_svd": {
+    "gf13_mlp_cum_var_pct": {
+      "r=1": 13.2,
+      "r=2": 22.3,
+      "r=4": 35.7,
+      "r=8": 48.2,
+      "r=16": 63.1,
+      "r=32": 81.1,
+      "r=64": 100.0
+    },
+    "gf13_mlp_pc_tokens": {
+      "PC1_top_pos": [
+        {
+          "loop": "Loop3",
+          "pos": 9,
+          "tok": "\n",
+          "dom": "factual",
+          "score": 4.28
+        },
+        {
+          "loop": "Loop3",
+          "pos": 44,
+          "tok": "Marquez",
+          "dom": "factual",
+          "score": 4.24
+        },
+        {
+          "loop": "Loop2",
+          "pos": 1,
+          "tok": " LR",
+          "dom": "code",
+          "score": 4.24
+        },
+        {
+          "loop": "Loop2",
+          "pos": 1,
+          "tok": " Segment",
+          "dom": "code",
+          "score": 4.03
+        },
+        {
+          "loop": "Loop2",
+          "pos": 4,
+          "tok": "berg",
+          "dom": "prose",
+          "score": 3.99
+        },
+        {
+          "loop": "Loop3",
+          "pos": 8,
+          "tok": ":",
+          "dom": "factual",
+          "score": 3.98
+        },
+        {
+          "loop": "Loop2",
+          "pos": 2,
+          "tok": " constants",
+          "dom": "factual",
+          "score": 3.82
+        },
+        {
+          "loop": "Loop3",
+          "pos": 2,
+          "tok": " ow",
+          "dom": "prose",
+          "score": 3.76
+        }
+      ],
+      "PC1_top_neg": [
+        {
+          "loop": "Loop3",
+          "pos": 128,
+          "tok": " d",
+          "dom": "code",
+          "score": -5.35
+        },
+        {
+          "loop": "Loop2",
+          "pos": 169,
+          "tok": "(",
+          "dom": "code",
+          "score": -4.86
+        },
+        {
+          "loop": "Loop2",
+          "pos": 167,
+          "tok": "app",
+          "dom": "code",
+          "score": -4.77
+        },
+        {
+          "loop": "Loop2",
+          "pos": 57,
+          "tok": "0",
+          "dom": "code",
+          "score": -4.71
+        },
+        {
+          "loop": "Loop2",
+          "pos": 150,
+          "tok": "/",
+          "dom": "math",
+          "score": -4.58
+        },
+        {
+          "loop": "Loop2",
+          "pos": 95,
+          "tok": "(",
+          "dom": "code",
+          "score": -4.51
+        },
+        {
+          "loop": "Loop2",
+          "pos": 146,
+          "tok": " and",
+          "dom": "math",
+          "score": -4.41
+        },
+        {
+          "loop": "Loop2",
+          "pos": 80,
+          "tok": " the",
+          "dom": "math",
+          "score": -4.41
+        }
+      ],
+      "PC2_top_pos": [
+        {
+          "loop": "Loop3",
+          "pos": 68,
+          "tok": "run",
+          "dom": "prose",
+          "score": 2.21
+        },
+        {
+          "loop": "Loop2",
+          "pos": 73,
+          "tok": " all",
+          "dom": "prose",
+          "score": 2.17
+        },
+        {
+          "loop": "Loop3",
+          "pos": 43,
+          "tok": " have",
+          "dom": "math",
+          "score": 2.12
+        },
+        {
+          "loop": "Loop3",
+          "pos": 107,
+          "tok": " d",
+          "dom": "math",
+          "score": 2.07
+        },
+        {
+          "loop": "Loop3",
+          "pos": 20,
+          "tok": " there",
+          "dom": "math",
+          "score": 2.07
+        },
+        {
+          "loop": "Loop2",
+          "pos": 104,
+          "tok": " of",
+          "dom": "math",
+          "score": 2.06
+        },
+        {
+          "loop": "Loop3",
+          "pos": 75,
+          "tok": "scopic",
+          "dom": "prose",
+          "score": 2.06
+        },
+        {
+          "loop": "Loop3",
+          "pos": 110,
+          "tok": " these",
+          "dom": "math",
+          "score": 2.01
+        }
+      ],
+      "PC2_top_neg": [
+        {
+          "loop": "Loop2",
+          "pos": 86,
+          "tok": "^",
+          "dom": "math",
+          "score": -4.88
+        },
+        {
+          "loop": "Loop2",
+          "pos": 127,
+          "tok": " to",
+          "dom": "logic",
+          "score": -4.74
+        },
+        {
+          "loop": "Loop2",
+          "pos": 15,
+          "tok": " ",
+          "dom": "prose",
+          "score": -4.7
+        },
+        {
+          "loop": "Loop2",
+          "pos": 82,
+          "tok": ":",
+          "dom": "factual",
+          "score": -4.54
+        },
+        {
+          "loop": "Loop2",
+          "pos": 26,
+          "tok": " remark",
+          "dom": "prose",
+          "score": -4.36
+        },
+        {
+          "loop": "Loop2",
+          "pos": 27,
+          "tok": "ing",
+          "dom": "factual",
+          "score": -4.3
+        },
+        {
+          "loop": "Loop2",
+          "pos": 121,
+          "tok": " apple",
+          "dom": "logic",
+          "score": -4.13
+        },
+        {
+          "loop": "Loop2",
+          "pos": 10,
+          "tok": " to",
+          "dom": "logic",
+          "score": -4.04
+        }
+      ]
+    },
+    "rank_curve": {
+      "r=0": {
+        "r": 0,
+        "delta_nll_all": 0.0491,
+        "delta_nll_top10_hard": 0.2137,
+        "kl": 0.0424,
+        "top1_agree": 93.58
+      },
+      "r=1": {
+        "r": 1,
+        "delta_nll_all": 0.0244,
+        "delta_nll_top10_hard": 0.103,
+        "kl": 0.0257,
+        "top1_agree": 94.45
+      },
+      "r=2": {
+        "r": 2,
+        "delta_nll_all": 0.0144,
+        "delta_nll_top10_hard": 0.0416,
+        "kl": 0.0133,
+        "top1_agree": 95.85
+      },
+      "r=4": {
+        "r": 4,
+        "delta_nll_all": 0.0066,
+        "delta_nll_top10_hard": 0.0159,
+        "kl": 0.0092,
+        "top1_agree": 96.4
+      },
+      "r=8": {
+        "r": 8,
+        "delta_nll_all": 0.0071,
+        "delta_nll_top10_hard": 0.0195,
+        "kl": 0.0065,
+        "top1_agree": 97.31
+      },
+      "r=16": {
+        "r": 16,
+        "delta_nll_all": 0.0015,
+        "delta_nll_top10_hard": 0.0079,
+        "kl": 0.004,
+        "top1_agree": 97.77
+      },
+      "r=32": {
+        "r": 32,
+        "delta_nll_all": 0.0005,
+        "delta_nll_top10_hard": 0.0052,
+        "kl": 0.0024,
+        "top1_agree": 98.39
+      },
+      "r=64": {
+        "r": 64,
+        "delta_nll_all": 0.0,
+        "delta_nll_top10_hard": 0.0,
+        "kl": 0.0,
+        "top1_agree": 100.0
+      }
+    },
+    "reasoning_rescue_by_rank": {
+      "gen_math_multistep": {
+        "r=0": "Maya buys 7 notebooks at $4 each: 7 \u00d7 $4 = $28.\n\nShe buys 6 pens at $1.50 each: 6 \u00d7 $1.50 = $9.\n\nTotal before discount: $28 + $9 = $37.\n\nAfter a 10% discount: $37 \u00d7 0.90 = $33.30.\n\nMaya pays $33.30.",
+        "r=1": "Notebooks: 7 \u00d7 $4 = $28  \nPens: 6 \u00d7 $1.50 = $9  \nSubtotal: $28 + $9 = $37  \nDiscount: 10% of $37 = $3.70  \nTotal: $37 \u2212 $3.70 = $33.30\n\nMaya pays $33.30.",
+        "r=2": "Maya buys 7 notebooks at $4 each: 7 \u00d7 $4 = $28.\nShe buys 6 pens at $1.50 each: 6 \u00d7 $1.50 = $9.\nTotal before discount: $28 + $9 = $37.\nDiscount: 10% of $37 = $3.70.\nFinal amount: $37 \u2212 $3.70 = $33.30.\n\nMaya",
+        "r=4": "Maya buys 7 notebooks at $4 each: 7 \u00d7 $4 = $28.\nShe buys 6 pens at $1.50 each: 6 \u00d7 $1.50 = $9.\nTotal before discount: $28 + $9 = $37.\n10% discount: $37 \u00d7 0.10 = $3.70.\nFinal price: $37 \u2212 $3.70 = $33.30.",
+        "r=8": "Notebooks: 7 \u00d7 $4 = $28\nPens: 6 \u00d7 $1.50 = $9\nSubtotal: $28 + $9 = $37\nDiscount: 10% of $37 = $3.70\nFinal price: $37 \u2212 $3.70 = $33.30\n\nMaya pays $33.30.",
+        "r=16": "Notebooks: 7 \u00d7 $4 = $28\nPens: 6 \u00d7 $1.50 = $9\nSubtotal: $28 + $9 = $37\nDiscount: 10% of $37 = $3.70\nFinal price: $37 \u2212 $3.70 = $33.30\n\nMaya pays $33.30.",
+        "r=64": "Notebooks: 7 \u00d7 $4 = $28\nPens: 6 \u00d7 $1.50 = $9\nSubtotal: $28 + $9 = $37\nDiscount: 10% of $37 = $3.70\nFinal price: $37 \u2212 $3.70 = $33.30\n\nMaya pays $33.30."
+      },
+      "gen_logic_order": {
+        "r=0": "E, A, B, D, C",
+        "r=1": "Position 1 is E. Position 5 is C. A is immediately left of B, and D is between B and C. Since C is at position 5, D must be at position 4 (between B and C), and B must be at position 3 (immediately left of D). A must be at position 2 (immediately left of B).\n\nThe seating order from 1 to 5 is: E, A,",
+        "r=2": "Position 1 is E. Position 5 is C. A is immediately left of B, and D is between B and C.\n\nSince C is at position 5, D must be at position 4 (between B and C), and B must be at position 3 (immediately left of D? No\u2014D is between B and C, so B is left of D). Let's place: E at 1, C at 5",
+        "r=4": "We need answer puzzle. Need reason carefully. Let's restate: Five friends A,B,C,D,E sit in row positions 1 to 5. A immediately left of B. C at position 5. D is between B and C. E at position 1. List seating order 1 to 5.\n\nConstraints:\n- E at pos1.\n- C at pos5.\n- A immediately left of B",
+        "r=8": "Let me work through this step by step.\n\n- E is at position 1.\n- C is at position 5.\n- A is immediately left of B.\n- D is between B and C.\n\nSince C is at position 5, D must be between B and position 5, so D is somewhere to the right of B but left of C.\n\nE is at position 1, so positions 2\u20134 hold A,",
+        "r=16": "Let me work through this step by step.\n\n- E is at position 1.\n- C is at position 5.\n- A is immediately left of B.\n- D is between B and C.\n\nSince C is at position 5, D must be between B and position 5, so D is somewhere to the left of C. A is immediately left of B, so A and B occupy adjacent seats.\n\nPositions 2",
+        "r=64": "Let me work through this step by step.\n\n- E is at position 1.\n- C is at position 5.\n- A is immediately left of B.\n- D is between B and C.\n\nSince C is at position 5, D must be between B and position 5, so D is somewhere to the right of B but left of C.\n\nPositions 2, 3, 4 remain for A, B,"
+      },
+      "gen_state_track": {
+        "r=0": "A=11, B=3, C=9\n\nSteps:\n- Start: A=10, B=5, C=8\n- Move 3 from A to B: A=7, B=8, C=8\n- Move 4 from C to A: A=11, B=8, C=4\n- Move half of B to C: B=4, C=8, A=11\n\nFinal:",
+        "r=1": "A=11, B=2, C=10\n\nSteps:\n- Start: A=10, B=5, C=8\n- Move 3 from A to B: A=7, B=8, C=8\n- Move 4 from C to A: A=11, B=8, C=4\n- Move half of B to C: B=4, C=8, A=11\n\nSo A",
+        "r=2": "A=9, B=8, C=6.\n\nStep by step:\n- Start: A=10, B=5, C=8\n- Move 3 from A to B: A=7, B=8, C=8\n- Move 4 from C to A: A=11, B=8, C=4\n- Move half of B to C: B=4, C=8, A=11",
+        "r=4": "A=9, B=8, C=6.\n\nStep-by-step:\n- Start: A=10, B=5, C=8\n- Move 3 from A to B: A=7, B=8, C=8\n- Move 4 from C to A: A=11, B=8, C=4\n- Move half of B to C: half of 8 is 4, so B",
+        "r=8": "A=9, B=6, C=8? Let's check carefully.\n\nStart: A=10, B=5, C=8.\nMove 3 from A to B: A=7, B=8, C=8.\nMove 4 from C to A: A=11, B=8, C=4.\nMove half of B to C: half of B is 4, so B=4,",
+        "r=16": "A=9, B=8, C=6.\n\nStep-by-step:\n- Start: A=10, B=5, C=8\n- Move 3 from A to B: A=7, B=8, C=8\n- Move 4 from C to A: A=11, B=8, C=4\n- Move half of B to C: half of 8 is 4, so B",
+        "r=64": "Let's track the coins step by step.\n\nInitial: A=10, B=5, C=8\n\n1) Move 3 from A to B:\n- A: 10 - 3 = 7\n- B: 5 + 3 = 8\n- C: 8\n\n2) Move 4 from C to A:\n- A: 7 + 4 = 11\n- B: 8"
+      }
+    }
+  },
+  "part_11b_negative_feedback_oscillator": {
+    "stream_amplitude_sweep": [
+      {
+        "lambda": 0.0,
+        "pre_sconv_attn_d2027": 1.323,
+        "pre_sconv_mlp_d2027": 10.71,
+        "post_sconv_attn_d2027": 34.09,
+        "post_sconv_mlp_d2027": 44.51,
+        "post_sconv_total_d2027": 78.61
+      },
+      {
+        "lambda": 0.25,
+        "pre_sconv_attn_d2027": 1.308,
+        "pre_sconv_mlp_d2027": 5.64,
+        "post_sconv_attn_d2027": 33.72,
+        "post_sconv_mlp_d2027": 23.46,
+        "post_sconv_total_d2027": 57.17
+      },
+      {
+        "lambda": 0.5,
+        "pre_sconv_attn_d2027": 1.25,
+        "pre_sconv_mlp_d2027": 6.64,
+        "post_sconv_attn_d2027": 32.25,
+        "post_sconv_mlp_d2027": 27.6,
+        "post_sconv_total_d2027": 59.85
+      },
+      {
+        "lambda": 0.75,
+        "pre_sconv_attn_d2027": 1.191,
+        "pre_sconv_mlp_d2027": 8.27,
+        "post_sconv_attn_d2027": 30.71,
+        "post_sconv_mlp_d2027": 34.38,
+        "post_sconv_total_d2027": 65.1
+      },
+      {
+        "lambda": 1.0,
+        "pre_sconv_attn_d2027": 1.118,
+        "pre_sconv_mlp_d2027": 10.18,
+        "post_sconv_attn_d2027": 28.83,
+        "post_sconv_mlp_d2027": 42.35,
+        "post_sconv_total_d2027": 71.18
+      },
+      {
+        "lambda": 1.25,
+        "pre_sconv_attn_d2027": 1.043,
+        "pre_sconv_mlp_d2027": 12.18,
+        "post_sconv_attn_d2027": 26.9,
+        "post_sconv_mlp_d2027": 50.67,
+        "post_sconv_total_d2027": 77.57
+      },
+      {
+        "lambda": 1.5,
+        "pre_sconv_attn_d2027": 0.973,
+        "pre_sconv_mlp_d2027": 13.79,
+        "post_sconv_attn_d2027": 25.09,
+        "post_sconv_mlp_d2027": 57.35,
+        "post_sconv_total_d2027": 82.44
+      },
+      {
+        "lambda": 2.0,
+        "pre_sconv_attn_d2027": 0.868,
+        "pre_sconv_mlp_d2027": 15.03,
+        "post_sconv_attn_d2027": 22.39,
+        "post_sconv_mlp_d2027": 62.51,
+        "post_sconv_total_d2027": 84.9
+      },
+      {
+        "lambda": 2.5,
+        "pre_sconv_attn_d2027": 0.802,
+        "pre_sconv_mlp_d2027": 14.84,
+        "post_sconv_attn_d2027": 20.69,
+        "post_sconv_mlp_d2027": 61.75,
+        "post_sconv_total_d2027": 82.44
+      }
+    ],
+    "state_extrapolation_sweep": [
+      {
+        "alpha_L1_to_L2": -0.5,
+        "pre_sconv_mlp_d2027": 8.94,
+        "post_sconv_total_d2027": 69.49
+      },
+      {
+        "alpha_L1_to_L2": 0.0,
+        "pre_sconv_mlp_d2027": 10.18,
+        "post_sconv_total_d2027": 71.18
+      },
+      {
+        "alpha_L1_to_L2": 0.25,
+        "pre_sconv_mlp_d2027": 10.64,
+        "post_sconv_total_d2027": 68.13
+      },
+      {
+        "alpha_L1_to_L2": 0.5,
+        "pre_sconv_mlp_d2027": 6.09,
+        "post_sconv_total_d2027": 33.85
+      },
+      {
+        "alpha_L1_to_L2": 0.75,
+        "pre_sconv_mlp_d2027": -8.38,
+        "post_sconv_total_d2027": -55.2
+      },
+      {
+        "alpha_L1_to_L2": 1.0,
+        "pre_sconv_mlp_d2027": -9.65,
+        "post_sconv_total_d2027": -68.64
+      },
+      {
+        "alpha_L1_to_L2": 1.25,
+        "pre_sconv_mlp_d2027": -9.97,
+        "post_sconv_total_d2027": -72.28
+      },
+      {
+        "alpha_L1_to_L2": 1.5,
+        "pre_sconv_mlp_d2027": -10.1,
+        "post_sconv_total_d2027": -74.39
+      }
+    ]
+  },
+  "part_11c_per_loop_generations": {
+    "inkling_2_mini": {
+      "gen_math_multistep": {
+        "T=1": "The total cost of Maya's notebooks and pens:\n$4.00 each for 7 notebooks: 7 \u00d7 4.00 = $4.50\n$1.50 each for 7 pens: 7 \u00d7 4.50 = $4.50\nTotal cost before discount: $4.50 + $4.50 = $4.50\n$4.50 \u00d7 10% discount = $4.50",
+        "T=2": "The total cost before discount is $21.00. Maya pays $18.75 after the 10% discount.",
+        "T=3": "Notebooks: 7 \u00d7 $4 = $28\nPens: 6 \u00d7 $1.50 = $9\nSubtotal: $28 + $9 = $37\nDiscount: 10% of $37 = $3.70\nFinal price: $37 \u2212 $3.70 = $33.30\n\nMaya pays $33.30."
+      },
+      "gen_logic_order": {
+        "T=1": "Five friends A, B, C, D, E sit in a row from 1 to 5. A is immediately left of B. C is at position 1. D is between B and C. E is at position 1.\n\nLet's denote positions 1, 1.5, 1.5, 1.5, 1.5, 1.5, 1.5, 1.5,",
+        "T=2": "The seating order is:\n\nA, B, D, E, C\n\nReasoning:\n- E is at position 1.\n- C is at position 1's right end, position 5.\n- A is immediately left of B.\n- D is between B and C.\n\nSo the row is:\n1. E\n2. A\n3. B\n4. D\n5. C\n\nTherefore: A,",
+        "T=3": "Let me work through this step by step.\n\n- E is at position 1.\n- C is at position 5.\n- A is immediately left of B.\n- D is between B and C.\n\nSince C is at position 5, D must be between B and position 5, so D is somewhere to the right of B but left of C.\n\nPositions 2, 3, 4 remain for A, B,"
+      },
+      "gen_code_trace": {
+        "T=1": "The output is `sum(y)`.\n```\nx = [1, 2, 3, 4]\ny = [a * b for a, b in zip(x, x[::-1])]\nprint(sum(y))\n```\nOutput:\n```\n4\n```\nThe final output is `4`.",
+        "T=2": "The snippet computes the sum of products of elements from x reversed: 1*4 + 2*3 + 3*2 + 4*4 = 4 + 6 + 4 + 16 = 17.\n\nFinal output: 17",
+        "T=3": "Trace:\n- x = [1, 2, 3, 4]\n- x[::-1] = [4, 3, 2, 1]\n- zip(x, x[::-1]) yields (1,4), (2,3), (3,2), (4,1)\n- y = [1*4, 2*3, 3*2,"
+      },
+      "gen_factual": {
+        "T=1": "Roman concrete seawater degradation resistance is often attributed to the seawater seawater-resistant concrete seawater seawater seawater seawater seawater seawater seawater seawater seawater seawater seawater seawater seawater seawater seawater seawater seawater seawater seawater seawater seawater seawater seawater seawater seawater seawater seawater seawater seawater seawater seawater seawater seawater seawater seawater seawater seawater seawater sea",
+        "T=2": "Roman concrete resists seawater seawater degradation better than modern reinforced Portland Portland cement because it contains pores that allow water to penetrate and capillary action to draw water into the structure. Modern Port concrete is more porous and porous, allowing water to penetrate and capillary action to draw water into the structure. Modern Port concrete is more resistant to seawater corrosion because it is denser and denser, allowing water to penetrate and",
+        "T=3": "Roman concrete resists seawater degradation better than modern reinforced Portland cement because its composition\u2014often including volcanic ash and lime\u2014creates a denser, more durable matrix that limits water ingress. Modern Portland cement is more porous and can allow chloride ions to penetrate, leading to corrosion of the embedded steel reinforcement."
+      },
+      "gen_arithmetic": {
+        "T=1": "Compute 347 * 29 step by 29:\n\n347 * 29 = 347 * 29\n= 347 * 29\n= 347 * 29\n= 347 * 29\n= 347 * 29\n= 347 * 29\n= 347 * 29\n= 347 * 29\n= 347 * 29\n= 347 * 29\n= 347 * 29\n=",
+        "T=2": "347 * 29 = 8,023.\n\nStep by 29:\n347 * 20 = 6,930\n347 * 10 = 3,347\n347 * 2,000? No, let's do it cleanly:\n347 * 29 = 347 * (30 - 347)? No.\n347 * 29 = 347 * 30 - 347 * 1 = 10,347 -",
+        "T=3": "347 \u00d7 29 = 347 \u00d7 (30 \u2212 1) = 347\u00d730 \u2212 347\u00d71 = 10,410 \u2212 347 = 10,063.\n\nFinal integer: 10,063."
+      },
+      "gen_state_track": {
+        "T=1": "Three cups A, B, C hold coins: A=10, B=4, C=8. Move 4 from C to A. Move 4 from C to A. Move half of B to C. Move half of B to C. Move half of B to C. Move half of B to C. Move half of B to C. Move half of B to C. Move half of A. Move half of A. Move half of A.",
+        "T=2": "Three cups A, B, C hold coins: A=10, B=3, C=8. Move 3 from A to B. Move 4 from B to A. Move half of B to C. How?\n\nWait, the user's prompt says \"Move 3 from A to B. Move 4 from C to C?\" No, let's re-read carefully.\n\nThree cups A, C, C hold coins:",
+        "T=3": "Let's track the coins step by step.\n\nInitial: A=10, B=5, C=8\n\n1) Move 3 from A to B:\n- A: 10 - 3 = 7\n- B: 5 + 3 = 8\n- C: 8\n\n2) Move 4 from C to A:\n- A: 7 + 4 = 11\n- B: 8"
+      }
+    },
+    "varloop": {
+      "gen_math_multistep": {
+        "T=1": "We need answer math. Need compute. Problem: notebooks $4 each, pens $1.50 each. Maya buys 7 notebooks and 6 pens, then gets 10% discount on total. How much pay? Need final answer clearly.\n\nCompute: 7*4=28. 6*1.5=9. Total before discount=37. 10% discount=3.70. Pay=33.30. Need",
+        "T=2": "We need answer math problem. Need compute. Let's solve: notebooks 7*$4=$28. Pens 6*$1.50=$9. Total before discount $37. 10% discount = $3.70. Pay $33.30. Need final answer clearly. Ensure maybe mention calculation. No need extra.",
+        "T=3": "We need answer math word problem. Need compute. Notebooks 7*4=28. Pens 6*1.50=9. Total before discount=37. 10% discount => pay 90% of 37 = 33.30. Need final answer clearly. Ensure maybe mention calculation. No need extra. Final concise."
+      },
+      "gen_logic_order": {
+        "T=1": "We need solve logic puzzle. Need be careful. Problem statement: Five friends A,B,C,D,E sit in row positions 1-5. A is immediately left of B. C at position 5. D is between B and C. E at position 1. List seating order 1 to 5.\n\nNeed infer. Let's parse. Positions 1..5 left to right. E at 1. C at",
+        "T=2": "We need solve logic puzzle. Need be careful. Problem: Five friends A,B,C,D,E sit in row positions 1-5. A immediately left of B. C at position 5. D is between B and C. E at position 1. List seating order 1 to 5.\n\nLet's parse. Positions 1..5 left to right. E at 1. C at 5. A immediately",
+        "T=3": "We need solve logic puzzle. Need be careful. Problem: Five friends A,B,C,D,E sit in row positions 1-5. A immediately left of B. C at position 5. D is between B and C. E at position 1. List seating order 1 to 5.\n\nLet's solve. Positions 1..5. E=1, C=5. A immediately left of B: adjacent"
+      },
+      "gen_code_trace": {
+        "T=1": "We need answer question. Need compute snippet. Need think carefully.\n\nSnippet:\nx = [1,2,3,4]\ny = [a * b for a, b in zip(x, x[::-1])]\nprint(sum(y))\n\nNeed trace and final output.\n\nCompute x[::-1] = [4,3,2,1]. zip(x, x[::-1",
+        "T=2": "We need answer question. Need compute snippet. Need think carefully.\n\nSnippet:\nx = [1,2,3,4]\ny = [a * b for a, b in zip(x, x[::-1])]\nprint(sum(y))\n\nCompute x[::-1] = [4,3,2,1]. zip(x, reversed) pairs: (1,4),(2",
+        "T=3": "We need answer question. Need compute snippet. Need think carefully.\n\nSnippet:\nx = [1,2,3,4]\ny = [a * b for a, b in zip(x, x[::-1])]\nprint(sum(y))\n\nCompute x[::-1] = [4,3,2,1]. zip(x, reversed) pairs: (1,4),(2"
+      },
+      "gen_factual": {
+        "T=1": "Roman concrete resists seawater degradation better than modern reinforced Portland cement primarily because it uses a denser, more impermeable matrix with lower porosity and fewer microcracks, which limits the ingress of chloride ions and water. Additionally, its composition\u2014often including pozzolanic materials like volcanic ash or lime\u2014creates a more chemically stable and less permeable structure that resists the expansion and corrosion of embedded steel reinforcement.",
+        "T=2": "Roman concrete resists seawater degradation better than modern reinforced Portland cement primarily because it uses volcanic ash (pozzolanic material) and lime, which react with seawater to form dense, self-healing calcium-silicate-hydrate (C-S-H) and aluminum-tobermorite phases that seal cracks and resist chloride penetration. Modern Portland cement, by contrast, relies on ordinary Portland cement chemistry that is more vulnerable to chloride",
+        "T=3": "Roman concrete resists seawater degradation better than modern reinforced Portland cement because its lime-rich, porous mix reacts with seawater to form stable, self-healing calcium-rich compounds that seal cracks and limit chloride ingress. Modern Portland cement is more brittle and chloride-permeable, so seawater and carbonation more readily attack the steel reinforcement and cause corrosion."
+      },
+      "gen_arithmetic": {
+        "T=1": "347 * 29\n= 347 * (30 - 1)\n= 347 * 30 - 347\n= 10,410 - 347\n= 10,063",
+        "T=2": "347 * 29\n= 347 * (30 - 1)\n= 347 * 30 - 347 * 1\n= 10,410 - 347\n= 10,063\n\nFinal integer: 10,063",
+        "T=3": "347 * 29\n= 347 * (30 - 1)\n= 347 * 30 - 347 * 1\n= 10,410 - 347\n= 10,063\n\nFinal integer: 10,063"
+      },
+      "gen_state_track": {
+        "T=1": "We need answer arithmetic. Need parse problem carefully.\n\nProblem: Three cups A, B, C hold coins: A=10, B=5, C=8. Move 3 from A to B. Move 4 from C to A. Move half of B to C. How many coins are in A, B, and C now?\n\nNeed compute step by step.\nInitial: A=10, B=5, C=8.\nMove",
+        "T=2": "We need answer arithmetic word problem. Need parse moves carefully. Need compute final counts.\n\nProblem: Three cups A, B, C hold coins: A=10, B=5, C=8. Move 3 from A to B. Move 4 from C to A. Move half of B to C. How many coins are in A, B, and C now?\n\nNeed determine interpretation of \"Move half of B to C\": after previous moves",
+        "T=3": "We need answer arithmetic. Need parse moves carefully. Initial A=10,B=5,C=8. Move 3 from A to B: A=7,B=8,C=8. Move 4 from C to A: A=11,B=8,C=4. Move half of B to C: B=8, half=4 moved to C: B=4,C=8? Wait C was 4,"
+      }
+    }
+  }
+}
