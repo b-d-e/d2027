@@ -1,6 +1,6 @@
 # Counterfactual Analysis of $d_{2027}$ in Inkling 2 Mini
 
-> **Live Interactive Explorer:** Browse all 7 interactive tabs (Phases 1–4) at **[https://b-d-e.github.io/d2027/](https://b-d-e.github.io/d2027/)** (or open [`index.html`](index.html) locally).
+> **Live Interactive Explorer:** Browse all 8 interactive tabs (Phases 1–5) at **[https://b-d-e.github.io/d2027/](https://b-d-e.github.io/d2027/)** (or open [`index.html`](index.html) locally).
 
 
 > [!IMPORTANT]
@@ -309,7 +309,26 @@ Finally, in [exp11_dynamic_gate_svd_and_oscillator.py](exp11_dynamic_gate_svd_an
 
 ---
 
-## 13. Summary Verdict on Goodfire's Claims
+## 13. Phase 5 — MoE Expert Loop Specialization: The 62-Expert Layer 18 "Loop-3 Exit Door"
+
+To understand *how* the looped MoE core itself operates across Loops 1–3—and why fixed-$T=3$ `Inkling-2-Mini` exhibits a modulo-3 pipeline cycle ($T=3,6,9$) while `TML-d24-varloop-research` smoothly generalizes to $T=1\dots6$—we analyzed all **1,536 core MoE experts** (`12` core layers × `128` experts, top-8 routed) across all 20 passages in [exp12_moe_loop_specialization.py](exp12_moe_loop_specialization.py) ([exp12_moe_loop_fixed.json](results/exp12_moe_loop_fixed.json), [exp12_moe_loop_varloop.json](results/exp12_moe_loop_varloop.json)):
+
+![MoE Loop Specialization: 62-Expert Layer 18 Exit Door and 6x6 Router Matrices](results/figures/fig11_moe_loop_specialization.png)
+
+1. **Shared iterative refinement through Layers 7–14, then a 62-expert "Loop-3 Exit Door" at Layer 18 (Panel A):**
+   - In `Inkling-2-Mini`, Layers 7–14 are genuinely **loop-agnostic / shared** (`60%–71%` per-token top-8 expert reuse across loops; `NMI = 0.008–0.031`).
+   - Starting at Layer 15 (`4` specialists) → Layer 16 (`8`) → Layer 17 (`15`), specialization explodes at **Layer 18 (`GF18` — the exact same layer that writes `-71.6` to $d_{2027}$!)**: **`62 / 128` experts (`48.4%`!) are Loop-3-only specialists** (purity `≥ 70%`; `NMI = 0.467`; per-token `L1↔L3` expert overlap crashes to **`20%`**!). Across all 1,536 core experts, `Inkling-2-Mini` allocates `109` Loop-3 specialists (`71` at `≥ 85%` purity) vs only `12` Loop-1 and `8` Loop-2 specialists.
+   - In **`TML-d24-varloop-research`**, that entire Loop-3 Exit Door disappears: **`1,493 / 1,536` core experts are shared**, Layer 18 has only **`2` Loop-3 specialists** (`NMI = 0.078`, `L1↔L3` overlap = **`77%`**!).
+2. **The $6 \times 6$ MoE router cosine matrix solves the Modulo-3 cycle vs. Fixed-Point contrast (Panels B & C):**
+   - **`Inkling-2-Mini` (Fixed $T=3$):** Unrolling to $T=6$ creates a crisp **period-3 diagonal stripe** inside the MoE router: Loop 4 snaps back to Loop 1 (`cos = 0.895`), Loop 5 snaps back to Loop 2 (`cos = 0.955`), and **Loop 6 snaps back to Loop 3's 62-expert Exit Door (`cos = 0.9833`!)**.
+   - **`Varloop` ($T=1\dots5$):** Loops 3, 4, 5, and 6 converge to a **fixed-point attractor (`cos = 0.9940–0.9992`)**.
+3. **Causal MoE routing-freeze verification:**
+   - Freezing Loops 2 & 3 to use **Loop 1's exact top-8 experts & router weights** (`freeze_all_to_L1_routing`) while keeping attention, cross-loop messages, and `MessageGate` intact costs **`ΔNLL = +0.1184` (`+0.7326` on Top-10% hardest loop-gain tokens, `17.5%` of total loop gain)**, concentrated in Block 3 (`+0.0821` vs `+0.0348` in Block 2), and breaks direct logic (`E B D C A?`).
+   - Crucially, **82.5% of `Inkling-2-Mini`'s `+0.6775` loop gain *still survives* with MoE routing frozen to Loop 1**: the model is *not* merely cheating by unrolling 3 disjoint MoEs—it performs genuine shared iterative refinement across Loops 1–3, then opens a **62-expert Loop-3 Exit Door at Layer 18** (`swap_L2_L3_routing` also cuts Layer 18's `-71.62` write in half to `-36.35`, and ablating Loop-3 specialists hurts **2.6×** more than ablating matched shared experts: `+0.0223` vs `+0.0086`).
+
+---
+
+## 14. Summary Verdict on Goodfire's Claims
 
 | Goodfire Claim | Counterfactual Verdict | Complete Evidence (Phases 1–4) |
 | :--- | :--- | :--- |
@@ -323,4 +342,5 @@ Finally, in [exp11_dynamic_gate_svd_and_oscillator.py](exp11_dynamic_gate_svd_an
 - **Phase 1:** [exp1_replicate_and_verify.py](exp1_replicate_and_verify.py) → [exp1_replication.json](results/exp1_replication.json) | [exp2_causal_suite.py](exp2_causal_suite.py) → [exp2_causal_suite.json](results/exp2_causal_suite.json) | [exp3_fast_generations.py](exp3_fast_generations.py) → [exp3_weights.json](results/exp3_weights.json), [exp3_generations.json](results/exp3_generations.json) | [exp4_deep_mechanisms.py](exp4_deep_mechanisms.py) → [exp4_deep_mechanisms.json](results/exp4_deep_mechanisms.json)
 - **Phase 2:** [exp5_implicit_bias_and_loop_gain.py](exp5_implicit_bias_and_loop_gain.py) → [exp5_implicit_bias_and_loop_gain.json](results/exp5_implicit_bias_and_loop_gain.json) | [exp6_loop_clock_and_routing_curve.py](exp6_loop_clock_and_routing_curve.py) → [exp6_loop_clock_and_routing_curve.json](results/exp6_loop_clock_and_routing_curve.json) | [exp7_varloop_comparison.py](exp7_varloop_comparison.py) → [exp7_varloop_comparison.json](results/exp7_varloop_comparison.json)
 - **Phase 3 & 4:** [exp8_adversarial_dissection.py](exp8_adversarial_dissection.py) → [exp8_adversarial_dissection.json](results/exp8_adversarial_dissection.json) | [exp9_varloop_stress_test.py](exp9_varloop_stress_test.py) → [exp9_varloop_stress_test.json](results/exp9_varloop_stress_test.json) | [exp10_outlier_surgery_and_T456_unlock.py](exp10_outlier_surgery_and_T456_unlock.py) → [exp10_outlier_surgery_and_T456.json](results/exp10_outlier_surgery_and_T456.json) | [exp11_dynamic_gate_svd_and_oscillator.py](exp11_dynamic_gate_svd_and_oscillator.py) → [exp11_dynamic_svd_and_oscillator.json](results/exp11_dynamic_svd_and_oscillator.json)
-- Figures & Interactive Explorer: [make_figures.py](make_figures.py) | [make_phase2_figures.py](make_phase2_figures.py) | [make_phase34_figures.py](make_phase34_figures.py) | [build_interactive_explorer.py](build_interactive_explorer.py)
+- **Phase 5 (MoE Loop Specialization):** [exp12_moe_loop_specialization.py](exp12_moe_loop_specialization.py) → [exp12_moe_loop_fixed.json](results/exp12_moe_loop_fixed.json), [exp12_moe_loop_varloop.json](results/exp12_moe_loop_varloop.json)
+- Figures & Interactive Explorer: [make_figures.py](make_figures.py) | [make_phase2_figures.py](make_phase2_figures.py) | [make_phase34_figures.py](make_phase34_figures.py) | [make_fig11_moe.py](make_fig11_moe.py) | [build_interactive_explorer.py](build_interactive_explorer.py)

@@ -18,6 +18,8 @@ exp8 = json.load(open(RES / "exp8_adversarial_dissection.json"))
 exp9 = json.load(open(RES / "exp9_varloop_stress_test.json"))
 exp10 = json.load(open(RES / "exp10_outlier_surgery_and_T456.json"))
 exp11 = json.load(open(RES / "exp11_dynamic_svd_and_oscillator.json"))
+exp12_fixed = json.load(open(RES / "exp12_moe_loop_fixed.json"))
+exp12_varloop = json.load(open(RES / "exp12_moe_loop_varloop.json"))
 
 # Pack only the data needed by the interactive UI to keep the HTML fast and compact (~120 KB)
 payload = {
@@ -149,6 +151,10 @@ payload = {
     "exp10_cycles": exp10["part_10b_T456_unlock"],
     "exp11_svd": exp11["part_11a_dynamic_gate_svd"],
     "exp11_osc": exp11["part_11b_negative_feedback_oscillator"],
+    "exp12_moe": {
+        "fixed": exp12_fixed,
+        "varloop": exp12_varloop,
+    },
 }
 
 DATA_JSON = json.dumps(payload, separators=(",", ":"))
@@ -352,6 +358,7 @@ HTML = r"""<!DOCTYPE html>
   <button data-tab="t5">5. Counterfactual Generations</button>
   <button data-tab="t6">6. Phase 2: Bias Rescue, Clock &amp; Varloop</button>
   <button data-tab="t7">7. Surgery, FP4 Quant &amp; Dynamic SVD</button>
+  <button data-tab="t8">8. MoE Loop-3 Exit Door</button>
 </nav>
 
 <main>
@@ -692,6 +699,47 @@ HTML = r"""<!DOCTYPE html>
         <div class="callout red">
           <strong>Behavioral &amp; Thinking-Mode (CoT) Rescue:</strong> Flipping Top-10 in <code>MessageGate</code> collapses all 6 direct tasks (<code>A=B=C=A=B=C=</code>) and Thinking-mode CoT (<code>. 37. 38...71</code>); adding <strong>1 fixed constant</strong> restores <strong>character-for-character clean reasoning across 8/8 tasks</strong>!
         </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== TAB 8: MOE LOOP-3 EXIT DOOR ===================== -->
+  <section class="tab-panel" id="t8">
+    <div class="card">
+      <h2>Exp 12: Do the 128 MoE Experts Specialize by Loop Pass? — The 62-Expert Layer 18 "Loop-3 Exit Door"</h2>
+      <p class="sub">Audited all <strong>1,536 core MoE experts</strong> (12 layers × 128 experts, top-8 routed) across all 20 passages. Layers 7–14 are genuinely shared (60%–71% expert reuse), then Layer 18 explodes into a <strong>62-expert Loop-3-only Exit Door</strong> in Fixed-T=3 Inkling-2-Mini — which vanishes completely in Varloop!</p>
+      <div class="controls">
+        <span class="ctrl-label">Metric View:</span>
+        <button class="btn active" id="moeViewSpec" onclick="setMoeView('spec')">Loop-3 Specialist Count (≥70% purity)</button>
+        <button class="btn" id="moeViewNmi" onclick="setMoeView('nmi')">Expert-Loop NMI</button>
+        <button class="btn" id="moeViewOv" onclick="setMoeView('ov')">L1↔L3 Token Top-8 Overlap</button>
+      </div>
+      <div class="kpi-grid" id="moeKpis"></div>
+      <div class="grid-2-eq">
+        <div>
+          <div style="font-size:0.86rem;font-weight:700;margin-bottom:6px;">Core Layers GF7 → GF18: Fixed T=3 vs. Varloop</div>
+          <div id="moeLayerChart"></div>
+        </div>
+        <div>
+          <div style="font-size:0.86rem;font-weight:700;margin-bottom:6px;">Causal MoE Routing Freeze &amp; Swap (ΔNLL on Fixed T=3)</div>
+          <div id="moeCausalBars"></div>
+          <div class="callout warn" style="margin-top:10px;">
+            <strong>Key Nuance:</strong> Freezing MoE routing to Loop 1 costs <code>+0.1184</code> nats (<code>+0.733</code> on hard loop tokens = <strong>17.5%</strong> of loop gain), meaning <strong>82.5%</strong> of loop gain comes from shared iterative refinement — while Layer 18's 62-expert Exit Door handles Coda prep &amp; drives half of Layer 18's <code>-71.6</code> write!
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid-2-eq">
+      <div class="card">
+        <h2>Fixed T=3 Router (Loops 1–6): Period-3 Limit Cycle</h2>
+        <p class="sub">Global 1,536-expert usage cosine similarity across T = 6 loops. Notice the diagonal period-3 stripe: <code>L4↔L1 = 0.89</code>, <code>L5↔L2 = 0.96</code>, <strong><code>L6↔L3 = 0.98</code></strong>!</p>
+        <table class="heatmap" id="moeMatFixed"></table>
+      </div>
+      <div class="card">
+        <h2>Varloop Router (Loops 1–6): True Fixed-Point Attractor</h2>
+        <p class="sub">Same pretrained checkpoint lineage trained for variable depth T=1..5: Loops 3, 4, 5, and 6 lock onto the <strong>same fixed-point expert distribution (<code>0.994–0.999</code>)</strong>!</p>
+        <table class="heatmap" id="moeMatVarloop"></table>
       </div>
     </div>
   </section>
@@ -1755,6 +1803,104 @@ function renderSconvChart() {
   </svg>`;
 }
 
+// ============================================================
+// TAB 8: MoE Loop-3 Exit Door & 6x6 Period-3 vs Fixed-Point Matrices
+// ============================================================
+let moeView = 'spec';
+function setMoeView(v) {
+  moeView = v;
+  const map = { spec: 'moeViewSpec', nmi: 'moeViewNmi', ov: 'moeViewOv' };
+  Object.entries(map).forEach(([k, id]) => document.getElementById(id).classList.toggle('active', k===v));
+  renderMoeTab();
+}
+function renderMoeTab() {
+  const f = DATA.exp12_moe.fixed;
+  const v = DATA.exp12_moe.varloop;
+  document.getElementById('moeKpis').innerHTML = `
+    <div class="kpi"><div class="k-lbl">GF18 Loop-3 Specialists</div><div class="k-val" style="color:var(--red)">62 / 128</div><div class="k-sub">48.4% (Varloop: 2 / 128!)</div></div>
+    <div class="kpi"><div class="k-lbl">GF18 NMI / L1↔L3 Ov.</div><div class="k-val" style="font-size:1.1rem">0.467 / 20%</div><div class="k-sub">Varloop: 0.078 / 77%</div></div>
+    <div class="kpi"><div class="k-lbl">Loop 6 ↔ Loop 3 Cos</div><div class="k-val" style="color:var(--accent)">0.9833</div><div class="k-sub">Period-3 MoE cycle!</div></div>
+    <div class="kpi"><div class="k-lbl">Freeze Routing → L1</div><div class="k-val" style="color:var(--orange)">+0.1184</div><div class="k-sub">17.5% of gain (82.5% shared!)</div></div>
+  `;
+
+  const layers = Array.from({length:12}, (_, i) => 7 + i);
+  const getVal = (obj, l) => {
+    const s = obj.per_layer_stats[`GF${l}`];
+    if (moeView === 'spec') return s.spec_ge70.L3;
+    if (moeView === 'nmi') return s.nmi;
+    return s.tok_top8_overlap_L1_L3 * 100;
+  };
+  const fVals = layers.map(l => getVal(f, l));
+  const vVals = layers.map(l => getVal(v, l));
+  const maxY = moeView === 'spec' ? 68 : moeView === 'nmi' ? 0.52 : 100;
+  const yTicks = moeView === 'spec' ? [0, 20, 40, 60] : moeView === 'nmi' ? [0, 0.15, 0.30, 0.45] : [0, 25, 50, 75, 100];
+
+  const W = 540, H = 235, padL = 44, padR = 14, padT = 22, padB = 30;
+  const slot = (W - padL - padR) / 12;
+  const bw = slot * 0.38;
+  const yPos = val => H - padB - (val / maxY) * (H - padT - padB);
+
+  document.getElementById('moeLayerChart').innerHTML = `
+  <svg viewBox="0 0 ${W} ${H}" style="width:100%;">
+    ${yTicks.map(yt => `
+      <line x1="${padL}" y1="${yPos(yt)}" x2="${W-padR}" y2="${yPos(yt)}" stroke="var(--border)" stroke-dasharray="2,3"/>
+      <text x="${padL-6}" y="${yPos(yt)+4}" text-anchor="end" fill="var(--muted)" font-size="9">${moeView==='nmi'?yt.toFixed(2):moeView==='ov'?yt+'%':yt}</text>
+    `).join('')}
+    ${layers.map((l, i) => {
+      const cx = padL + i * slot + slot / 2;
+      const hf = Math.max(1, (fVals[i] / maxY) * (H - padT - padB));
+      const hv = Math.max(1, (vVals[i] / maxY) * (H - padT - padB));
+      return `
+        <rect x="${cx - bw - 1}" y="${yPos(fVals[i])}" width="${bw}" height="${hf}" rx="2" fill="#f85149"/>
+        <rect x="${cx + 1}" y="${yPos(vVals[i])}" width="${bw}" height="${hv}" rx="2" fill="#58a6ff"/>
+        <text x="${cx}" y="${H-padB+14}" text-anchor="middle" fill="${l===18?'var(--red)':'var(--muted)'}" font-size="9" font-weight="${l===18?800:500}">L${l}</text>
+      `;
+    }).join('')}
+    <rect x="${padL+6}" y="5" width="10" height="10" rx="2" fill="#f85149"/><text x="${padL+20}" y="14" fill="var(--text)" font-size="9.5">Fixed T=3 (Inkling-2-Mini)</text>
+    <rect x="${padL+170}" y="5" width="10" height="10" rx="2" fill="#58a6ff"/><text x="${padL+184}" y="14" fill="var(--text)" font-size="9.5">Varloop (T=1..5)</text>
+  </svg>`;
+
+  const cr = f.causal_interventions;
+  const cRows = [
+    ["Freeze ALL Core Routing → L1", cr.freeze_all_to_L1_routing, "#f85149"],
+    ["Freeze Block 3 (L13–18) → L1", cr.freeze_B3_only_to_L1, "#da3633"],
+    ["Freeze Loop 3 Routing → L2", cr.freeze_L3_to_L2_routing, "#d29922"],
+    ["Swap Loop 2 ↔ Loop 3 Routing", cr.swap_L2_L3_routing, "#e3b341"],
+    ["Freeze Block 2 (L7–12) → L1", cr.freeze_B2_only_to_L1, "#58a6ff"],
+    ["Ablate L3 Specialists in L3", cr.ablate_L3_specialists_in_L3, "#bc8cff"],
+    ["Ablate Matched Shared in L3", cr.ablate_shared_matched_in_L3, "#3fb950"],
+  ];
+  document.getElementById('moeCausalBars').innerHTML = cRows.map(([lbl, obj, col]) => `
+    <div class="bar-row" style="grid-template-columns:195px 1fr 140px;">
+      <div>${lbl}</div>
+      <div class="bar-track"><div class="bar-fill" style="width:${Math.min(100, obj.delta_nll_all/0.14*100)}%;background:${col}"></div></div>
+      <div class="bar-num">+${obj.delta_nll_all.toFixed(4)} (${obj.pct_of_total_loop_gain_lost}%)</div>
+    </div>
+  `).join('');
+
+  const render6x6 = (elId, mat) => {
+    const cCol = val => {
+      const t = Math.max(0, Math.min(1, (val - 0.68) / 0.32));
+      const r = Math.round(40 + t * 200);
+      const g = Math.round(130 - Math.abs(t - 0.5) * 140);
+      const b = Math.round(210 - t * 165);
+      return `rgba(${r},${g},${b},0.42)`;
+    };
+    let h = `<thead><tr><th>Loop</th>${[1,2,3,4,5,6].map(i=>`<th>L${i}</th>`).join('')}</tr></thead><tbody>`;
+    for (let i = 0; i < 6; i++) {
+      h += `<tr><th>L${i+1}</th>`;
+      for (let j = 0; j < 6; j++) {
+        h += `<td style="background:${cCol(mat[i][j])}">${mat[i][j].toFixed(2)}</td>`;
+      }
+      h += `</tr>`;
+    }
+    h += `</tbody>`;
+    document.getElementById(elId).innerHTML = h;
+  };
+  render6x6('moeMatFixed', f.modulo3_router_cos_6x6);
+  render6x6('moeMatVarloop', v.modulo3_router_cos_6x6);
+}
+
 // Initial render
 selectCircuitPreset('B_gate_only_postrms_flip');
 renderSweep();
@@ -1773,6 +1919,7 @@ renderQuantSurgery();
 renderCycleChart();
 renderSvd();
 renderSconvChart();
+renderMoeTab();
 </script>
 </body>
 </html>

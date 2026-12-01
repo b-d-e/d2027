@@ -1,0 +1,497 @@
+{
+  "model": "fixed",
+  "baseline": {
+    "nll_t1": 1.5516,
+    "nll_t3": 0.8741,
+    "loop_gain": 0.6775
+  },
+  "summary_1536_core_experts": {
+    "mean_purity_active": 0.4678,
+    "mean_nmi_12layers": 0.0734,
+    "mean_tok_overlap_L1_L2": 0.6296,
+    "mean_tok_overlap_L2_L3": 0.6115,
+    "mean_tok_overlap_L1_L3": 0.5038,
+    "specialists_ge70": {
+      "L1": 12,
+      "L2": 8,
+      "L3": 109,
+      "shared": 1386,
+      "dead": 21
+    },
+    "specialists_ge85": {
+      "L1": 7,
+      "L2": 4,
+      "L3": 71,
+      "shared": 1433,
+      "dead": 21
+    }
+  },
+  "per_layer_stats": {
+    "GF7": {
+      "nmi": 0.0583,
+      "mean_purity": 0.484,
+      "tok_top8_overlap_L1_L2": 0.5412,
+      "tok_top8_overlap_L2_L3": 0.6032,
+      "tok_top8_overlap_L1_L3": 0.4421,
+      "tok_top1_match_L1_L2": 0.3615,
+      "tok_top1_match_L2_L3": 0.3567,
+      "tok_top1_match_L1_L3": 0.2031,
+      "usage_cos_L1_L2": 0.902,
+      "usage_cos_L2_L3": 0.8842,
+      "usage_cos_L1_L3": 0.7926,
+      "spec_ge70": {
+        "L1": 1,
+        "L2": 2,
+        "L3": 5,
+        "shared": 120,
+        "dead": 0
+      },
+      "spec_ge85": {
+        "L1": 0,
+        "L2": 0,
+        "L3": 2,
+        "shared": 126,
+        "dead": 0
+      }
+    },
+    "GF8": {
+      "nmi": 0.0156,
+      "mean_purity": 0.4086,
+      "tok_top8_overlap_L1_L2": 0.6039,
+      "tok_top8_overlap_L2_L3": 0.6505,
+      "tok_top8_overlap_L1_L3": 0.5305,
+      "tok_top1_match_L1_L2": 0.4856,
+      "tok_top1_match_L2_L3": 0.5359,
+      "tok_top1_match_L1_L3": 0.4184,
+      "usage_cos_L1_L2": 0.9751,
+      "usage_cos_L2_L3": 0.9851,
+      "usage_cos_L1_L3": 0.9679,
+      "spec_ge70": {
+        "L1": 0,
+        "L2": 0,
+        "L3": 1,
+        "shared": 125,
+        "dead": 2
+      },
+      "spec_ge85": {
+        "L1": 0,
+        "L2": 0,
+        "L3": 0,
+        "shared": 126,
+        "dead": 2
+      }
+    },
+    "GF9": {
+      "nmi": 0.0076,
+      "mean_purity": 0.4015,
+      "tok_top8_overlap_L1_L2": 0.6451,
+      "tok_top8_overlap_L2_L3": 0.6952,
+      "tok_top8_overlap_L1_L3": 0.5883,
+      "tok_top1_match_L1_L2": 0.5459,
+      "tok_top1_match_L2_L3": 0.5969,
+      "tok_top1_match_L1_L3": 0.4763,
+      "usage_cos_L1_L2": 0.9879,
+      "usage_cos_L2_L3": 0.9959,
+      "usage_cos_L1_L3": 0.9924,
+      "spec_ge70": {
+        "L1": 2,
+        "L2": 0,
+        "L3": 0,
+        "shared": 125,
+        "dead": 1
+      },
+      "spec_ge85": {
+        "L1": 0,
+        "L2": 0,
+        "L3": 0,
+        "shared": 127,
+        "dead": 1
+      }
+    },
+    "GF10": {
+      "nmi": 0.0084,
+      "mean_purity": 0.3972,
+      "tok_top8_overlap_L1_L2": 0.665,
+      "tok_top8_overlap_L2_L3": 0.7117,
+      "tok_top8_overlap_L1_L3": 0.5979,
+      "tok_top1_match_L1_L2": 0.5144,
+      "tok_top1_match_L2_L3": 0.5598,
+      "tok_top1_match_L1_L3": 0.4336,
+      "usage_cos_L1_L2": 0.9774,
+      "usage_cos_L2_L3": 0.9967,
+      "usage_cos_L1_L3": 0.9821,
+      "spec_ge70": {
+        "L1": 1,
+        "L2": 0,
+        "L3": 0,
+        "shared": 126,
+        "dead": 1
+      },
+      "spec_ge85": {
+        "L1": 0,
+        "L2": 0,
+        "L3": 0,
+        "shared": 127,
+        "dead": 1
+      }
+    },
+    "GF11": {
+      "nmi": 0.012,
+      "mean_purity": 0.4063,
+      "tok_top8_overlap_L1_L2": 0.6554,
+      "tok_top8_overlap_L2_L3": 0.6807,
+      "tok_top8_overlap_L1_L3": 0.5664,
+      "tok_top1_match_L1_L2": 0.6111,
+      "tok_top1_match_L2_L3": 0.6392,
+      "tok_top1_match_L1_L3": 0.5473,
+      "usage_cos_L1_L2": 0.9799,
+      "usage_cos_L2_L3": 0.9915,
+      "usage_cos_L1_L3": 0.9717,
+      "spec_ge70": {
+        "L1": 1,
+        "L2": 0,
+        "L3": 1,
+        "shared": 123,
+        "dead": 3
+      },
+      "spec_ge85": {
+        "L1": 0,
+        "L2": 0,
+        "L3": 1,
+        "shared": 124,
+        "dead": 3
+      }
+    },
+    "GF12": {
+      "nmi": 0.0151,
+      "mean_purity": 0.4357,
+      "tok_top8_overlap_L1_L2": 0.6796,
+      "tok_top8_overlap_L2_L3": 0.681,
+      "tok_top8_overlap_L1_L3": 0.5929,
+      "tok_top1_match_L1_L2": 0.6776,
+      "tok_top1_match_L2_L3": 0.6634,
+      "tok_top1_match_L1_L3": 0.592,
+      "usage_cos_L1_L2": 0.9793,
+      "usage_cos_L2_L3": 0.9742,
+      "usage_cos_L1_L3": 0.981,
+      "spec_ge70": {
+        "L1": 1,
+        "L2": 0,
+        "L3": 8,
+        "shared": 118,
+        "dead": 1
+      },
+      "spec_ge85": {
+        "L1": 1,
+        "L2": 0,
+        "L3": 6,
+        "shared": 120,
+        "dead": 1
+      }
+    },
+    "GF13": {
+      "nmi": 0.0306,
+      "mean_purity": 0.4425,
+      "tok_top8_overlap_L1_L2": 0.6357,
+      "tok_top8_overlap_L2_L3": 0.6379,
+      "tok_top8_overlap_L1_L3": 0.5046,
+      "tok_top1_match_L1_L2": 0.5515,
+      "tok_top1_match_L2_L3": 0.5442,
+      "tok_top1_match_L1_L3": 0.4575,
+      "usage_cos_L1_L2": 0.9632,
+      "usage_cos_L2_L3": 0.951,
+      "usage_cos_L1_L3": 0.901,
+      "spec_ge70": {
+        "L1": 0,
+        "L2": 0,
+        "L3": 4,
+        "shared": 121,
+        "dead": 3
+      },
+      "spec_ge85": {
+        "L1": 0,
+        "L2": 0,
+        "L3": 2,
+        "shared": 123,
+        "dead": 3
+      }
+    },
+    "GF14": {
+      "nmi": 0.0227,
+      "mean_purity": 0.4155,
+      "tok_top8_overlap_L1_L2": 0.6453,
+      "tok_top8_overlap_L2_L3": 0.6504,
+      "tok_top8_overlap_L1_L3": 0.5352,
+      "tok_top1_match_L1_L2": 0.4534,
+      "tok_top1_match_L2_L3": 0.4641,
+      "tok_top1_match_L1_L3": 0.3334,
+      "usage_cos_L1_L2": 0.9653,
+      "usage_cos_L2_L3": 0.9566,
+      "usage_cos_L1_L3": 0.9249,
+      "spec_ge70": {
+        "L1": 0,
+        "L2": 0,
+        "L3": 1,
+        "shared": 125,
+        "dead": 2
+      },
+      "spec_ge85": {
+        "L1": 0,
+        "L2": 0,
+        "L3": 1,
+        "shared": 125,
+        "dead": 2
+      }
+    },
+    "GF15": {
+      "nmi": 0.0487,
+      "mean_purity": 0.4543,
+      "tok_top8_overlap_L1_L2": 0.6583,
+      "tok_top8_overlap_L2_L3": 0.6119,
+      "tok_top8_overlap_L1_L3": 0.5199,
+      "tok_top1_match_L1_L2": 0.5026,
+      "tok_top1_match_L2_L3": 0.4797,
+      "tok_top1_match_L1_L3": 0.3536,
+      "usage_cos_L1_L2": 0.9379,
+      "usage_cos_L2_L3": 0.8063,
+      "usage_cos_L1_L3": 0.7979,
+      "spec_ge70": {
+        "L1": 0,
+        "L2": 0,
+        "L3": 4,
+        "shared": 122,
+        "dead": 2
+      },
+      "spec_ge85": {
+        "L1": 0,
+        "L2": 0,
+        "L3": 1,
+        "shared": 125,
+        "dead": 2
+      }
+    },
+    "GF16": {
+      "nmi": 0.079,
+      "mean_purity": 0.4837,
+      "tok_top8_overlap_L1_L2": 0.678,
+      "tok_top8_overlap_L2_L3": 0.5706,
+      "tok_top8_overlap_L1_L3": 0.4939,
+      "tok_top1_match_L1_L2": 0.5251,
+      "tok_top1_match_L2_L3": 0.4818,
+      "tok_top1_match_L1_L3": 0.4128,
+      "usage_cos_L1_L2": 0.8794,
+      "usage_cos_L2_L3": 0.7309,
+      "usage_cos_L1_L3": 0.5377,
+      "spec_ge70": {
+        "L1": 0,
+        "L2": 1,
+        "L3": 8,
+        "shared": 116,
+        "dead": 3
+      },
+      "spec_ge85": {
+        "L1": 0,
+        "L2": 0,
+        "L3": 2,
+        "shared": 123,
+        "dead": 3
+      }
+    },
+    "GF17": {
+      "nmi": 0.1164,
+      "mean_purity": 0.5301,
+      "tok_top8_overlap_L1_L2": 0.711,
+      "tok_top8_overlap_L2_L3": 0.5661,
+      "tok_top8_overlap_L1_L3": 0.4713,
+      "tok_top1_match_L1_L2": 0.5667,
+      "tok_top1_match_L2_L3": 0.4534,
+      "tok_top1_match_L1_L3": 0.3847,
+      "usage_cos_L1_L2": 0.8459,
+      "usage_cos_L2_L3": 0.608,
+      "usage_cos_L1_L3": 0.3896,
+      "spec_ge70": {
+        "L1": 1,
+        "L2": 1,
+        "L3": 15,
+        "shared": 109,
+        "dead": 2
+      },
+      "spec_ge85": {
+        "L1": 1,
+        "L2": 1,
+        "L3": 11,
+        "shared": 113,
+        "dead": 2
+      }
+    },
+    "GF18": {
+      "nmi": 0.4669,
+      "mean_purity": 0.7524,
+      "tok_top8_overlap_L1_L2": 0.4368,
+      "tok_top8_overlap_L2_L3": 0.2786,
+      "tok_top8_overlap_L1_L3": 0.2028,
+      "tok_top1_match_L1_L2": 0.0028,
+      "tok_top1_match_L2_L3": 0.0211,
+      "tok_top1_match_L1_L3": 0.0998,
+      "usage_cos_L1_L2": 0.4484,
+      "usage_cos_L2_L3": 0.1531,
+      "usage_cos_L1_L3": 0.1314,
+      "spec_ge70": {
+        "L1": 5,
+        "L2": 4,
+        "L3": 62,
+        "shared": 56,
+        "dead": 1
+      },
+      "spec_ge85": {
+        "L1": 5,
+        "L2": 3,
+        "L3": 45,
+        "shared": 74,
+        "dead": 1
+      }
+    }
+  },
+  "modulo3_router_cos_6x6": [
+    [
+      1.0,
+      0.8037,
+      0.6816,
+      0.8948,
+      0.8077,
+      0.7357
+    ],
+    [
+      0.8037,
+      1.0,
+      0.7372,
+      0.843,
+      0.9553,
+      0.7799
+    ],
+    [
+      0.6816,
+      0.7372,
+      1.0,
+      0.7545,
+      0.7494,
+      0.9833
+    ],
+    [
+      0.8948,
+      0.843,
+      0.7545,
+      1.0,
+      0.8705,
+      0.8155
+    ],
+    [
+      0.8077,
+      0.9553,
+      0.7494,
+      0.8705,
+      1.0,
+      0.8023
+    ],
+    [
+      0.7357,
+      0.7799,
+      0.9833,
+      0.8155,
+      0.8023,
+      1.0
+    ]
+  ],
+  "causal_interventions": {
+    "clean_check": {
+      "delta_nll_all": 0.0,
+      "delta_nll_top10_hard": 0.0,
+      "pct_of_total_loop_gain_lost": 0.0,
+      "kl": 0.0,
+      "top1_agree": 100.0,
+      "l18_write_L3_d2027": -71.62
+    },
+    "freeze_all_to_L1_routing": {
+      "delta_nll_all": 0.1184,
+      "delta_nll_top10_hard": 0.7326,
+      "pct_of_total_loop_gain_lost": 17.5,
+      "kl": 0.1062,
+      "top1_agree": 89.91,
+      "l18_write_L3_d2027": -51.63
+    },
+    "freeze_L3_to_L2_routing": {
+      "delta_nll_all": 0.0452,
+      "delta_nll_top10_hard": 0.292,
+      "pct_of_total_loop_gain_lost": 6.7,
+      "kl": 0.0439,
+      "top1_agree": 93.68,
+      "l18_write_L3_d2027": -49.54
+    },
+    "freeze_L2_to_L1_routing": {
+      "delta_nll_all": 0.0242,
+      "delta_nll_top10_hard": 0.1563,
+      "pct_of_total_loop_gain_lost": 3.6,
+      "kl": 0.023,
+      "top1_agree": 95.39,
+      "l18_write_L3_d2027": -69.32
+    },
+    "swap_L2_L3_routing": {
+      "delta_nll_all": 0.043,
+      "delta_nll_top10_hard": 0.3383,
+      "pct_of_total_loop_gain_lost": 6.4,
+      "kl": 0.0542,
+      "top1_agree": 92.36,
+      "l18_write_L3_d2027": -36.35
+    },
+    "freeze_B2_only_to_L1": {
+      "delta_nll_all": 0.0348,
+      "delta_nll_top10_hard": 0.2386,
+      "pct_of_total_loop_gain_lost": 5.1,
+      "kl": 0.0316,
+      "top1_agree": 94.87,
+      "l18_write_L3_d2027": -71.3
+    },
+    "freeze_B3_only_to_L1": {
+      "delta_nll_all": 0.0821,
+      "delta_nll_top10_hard": 0.5252,
+      "pct_of_total_loop_gain_lost": 12.1,
+      "kl": 0.0782,
+      "top1_agree": 91.13,
+      "l18_write_L3_d2027": -52.7
+    },
+    "ablate_L3_specialists_in_L3": {
+      "delta_nll_all": 0.0223,
+      "delta_nll_top10_hard": 0.1089,
+      "pct_of_total_loop_gain_lost": 3.3,
+      "kl": 0.0189,
+      "top1_agree": 95.81,
+      "l18_write_L3_d2027": -49.62
+    },
+    "ablate_shared_matched_in_L3": {
+      "delta_nll_all": 0.0086,
+      "delta_nll_top10_hard": 0.0744,
+      "pct_of_total_loop_gain_lost": 1.3,
+      "kl": 0.0213,
+      "top1_agree": 95.95,
+      "l18_write_L3_d2027": -66.53
+    }
+  },
+  "behavioral_generations": {
+    "gen_math_multistep": {
+      "freeze_all_to_L1": "Maya buys 7 notebooks at $4 each:\n7 \u00d7 $4 = $28\n\nShe buys 6 pens at $1.50 each:\n6 \u00d7 $1.50 = $9\n\nTotal before discount:\n$28 + $9 = $37\n\nDiscount:\n10% of $37 = $0.10 \u00d7 $",
+      "freeze_L3_to_L2": "Maya buys 7 notebooks at $4 each: 7 \u00d7 $4 = $28.\nShe buys 6 pens at $1.50 each: 6 \u00d7 $1.50 = $9.\nTotal before discount: $28 + $9 = $37.\n10% discount: $37 \u00d7 0.10 = $3"
+    },
+    "gen_logic_order": {
+      "freeze_all_to_L1": "E B D C A? No, that doesn't work. Let me think through this carefully.\n\nE is at position 1. A is immediately left of B. C is at position 5. D is between B and C.\n\nPositions 2, 3, 4 are filled by A, B, D, and C... wait,",
+      "freeze_L3_to_L2": "E, A, B, D, C\n\nPosition 1 is E, position 5 is C. A is immediately left of B, and D is between B and C. With E at 1 and C at 5, the only arrangement that fits is: position 2 is A, position 3 is B, position 4 is D. So the"
+    },
+    "gen_code_trace": {
+      "freeze_all_to_L1": "The snippet builds `y` by zipping `x` with its reversed copy, so `a` and `b` are `(1, 4), (2, 3), (3, 2), (4, 1)`. Each product is `4, 6, 6, 4`, and `sum",
+      "freeze_L3_to_L2": "Trace:\n- x = [1, 2, 3, 4]\n- x[::-1] = [4, 3, 2, 1]\n- zip(x, x[::-1]) yields (1,4), (2,3), (3,2), (4,1"
+    },
+    "gen_state_track": {
+      "freeze_all_to_L1": "A=10, B=5, C=8.\n\nMove 3 from A to B: A=7, B=8, C=8.\n\nMove 4 from C to A: A=11, B=8, C=4.\n\nMove half of B to C: B=4, C=4+4=8.",
+      "freeze_L3_to_L2": "A=13, B=8, C=5.\n\nStep-by-step:\n- Start: A=10, B=5, C=8\n- Move 3 from A to B: A=7, B=8, C=8\n- Move 4 from C to A: A=11, B=8, C="
+    }
+  }
+}
