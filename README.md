@@ -1,6 +1,6 @@
 # Counterfactual Analysis of $d_{2027}$ in Inkling 2 Mini
 
-> **Live Interactive Explorer:** Browse all 8 interactive tabs (Phases 1–5) at **[https://b-d-e.github.io/d2027/](https://b-d-e.github.io/d2027/)** (or open [`index.html`](index.html) locally).
+> **Live Interactive Explorer:** Browse all 8 interactive tabs at **[https://b-d-e.github.io/d2027/](https://b-d-e.github.io/d2027/)** (or open [`index.html`](index.html) locally).
 
 
 > [!IMPORTANT]
@@ -328,7 +328,31 @@ To understand *how* the looped MoE core itself operates across Loops 1–3—and
 
 ---
 
-## 14. Summary Verdict on Goodfire's Claims
+## 14. Direct Audit of Goodfire's *"Reading from $d_{2027}$ in Later Loops"* (Figures 4, 6, 8 & Sequence Attention)
+
+Returning directly to Goodfire's exact cross-loop attention analyses (**Figure 4** information shares $s_w$, **Figure 6** writer-reader cosine pairs, and **Figure 8** cross-loop block attention $\beta_3$), we ran [exp13_goodfire_reading_d2027_audit.py](exp13_goodfire_reading_d2027_audit.py) ([exp13_goodfire_reading_audit.json](results/exp13_goodfire_reading_audit.json)):
+
+![Direct Counterfactual Audit of Goodfire Figures 4, 6, and Later-Loop Sequence Attention](results/figures/fig12_goodfire_reading_audit.png)
+
+1. **Counterfactual replay of Goodfire's Figure 4 ($s_w$) & Figure 8 ($\beta_3$) (Panel A):**
+   - Clean Loop 2 mean shares across all 48 readers: `s_curr = +0.633`, `s_prev_B2 = +0.057`, `s_prev_B3 = +0.310` (total previous-loop share `= 0.367`).
+   - Zeroing Layer 18's write (`zero_L18_write`, Goodfire's Figure 7 writer) leaves Figure 4 (`+0.649 / +0.059 / +0.292`) and Figure 8 (`L13 Q β₃ = 1.000`, `L7 Q β₃ = 0.780` vs `0.804`) almost untouched (`ΔNLL = -0.0013`).
+   - In `keys_only_flip` (Goodfire's Figure 8 routing path), $\beta_3$ drops `0.850 → 0.597` (`L13 Q: 1.000 → 0.226`), **substituting Block 2 (`+0.057 → +0.149`) for Block 3 (`+0.310 → +0.216`)** while keeping total previous-loop flow identical (`0.365` vs `0.367`, `ΔNLL = +0.0259`).
+   - **Important blind spot in Goodfire's Figure 4 metric:** Under `gate_only_flip` (`ΔNLL = +0.2758`) and `b2b3_gate_flip` (`+0.5143`), Goodfire's share $s_{\text{prev,B3}} = (\mathbf{c}_{\text{B3}}\cdot \mathbf{x}') / \|\mathbf{x}'\|^2$ stays deceptively positive (`+0.275`) even while $\boldsymbol{\gamma}$ flips sign (`|Δγ| = 1.39`), because $(\boldsymbol{\gamma}\odot \mathbf{m})\cdot(\boldsymbol{\gamma}\odot \mathbf{m}) = \|\boldsymbol{\gamma}\odot\mathbf{m}\|^2 > 0$ regardless of the sign of $\boldsymbol{\gamma}$! Restoring 1 static bias (`b2b3_gate_flip_rescue`) snaps Figure 4 right back to `+0.635 / +0.057 / +0.308` (`ΔNLL = +0.0024`).
+2. **Exact audit & causal ablation of Goodfire's Figure 6 ("3,490 High-Cosine Writer-Reader Pairs") (Panel B):**
+   - Scanning all **3.5M** MoE down-proj columns × 48 cross-loop readers at $|\cos| > 0.30$ yields `259` pairs, with **`253 / 259` (`97.7%`) in Layer 18** (`64` unique neurons).
+   - For **Layer 18 → Layer 13**, **80% of the pairs (`15 → 3`) vanish when coordinate $d_{2027}$ is removed** (`15 → 2` without Top-5).
+   - **Causally ablating ALL 64 of Goodfire's Figure 6 Layer-18 "tagging neurons"** in Loops 1 & 2 (or all 3 loops) does almost nothing: **`ΔNLL = +0.0017`, `KL = 0.0011`, `Top-1 = 99.16%`, `L13 Q β₃ = 1.0000` (unchanged!)**, `mean β₃ = 0.8412`.
+3. **Later-loop *sequence self-attention* & *within-loop depth-wise attention* ($\alpha$) shifts (Panel C):**
+   - Measuring exact Total Variation (`TV`) and entropy shifts (`ΔH`) of token-to-token self-attention across Loops 2 & 3 (`GF7, GF12, GF13, GF18`):
+     - `zero_d2027`: `TV = 0.115`, `ΔH = +0.027`, `Depth-α TV = 0.022`
+     - `keys_only_flip`: `TV = 0.128`, `ΔH = +0.053`, `Depth-α TV = 0.042`
+     - **`gate_only_flip` (with $\beta_3$ frozen 100% clean!):** **`TV = 0.307` (`2.4×` larger — `0.400` at Layer 12, `0.315` at Layer 13!), `ΔH = +0.269 nats` (`5.1×` larger entropy blowup!), `Depth-α TV = 0.066`!**
+   - Even inside later-loop **token-to-token self-attention**, $d_{2027}$'s dominant causal lever is the `q/k/v_message_gate` controller, not cross-loop block routing $\beta_3$.
+
+---
+
+## 15. Summary Verdict on Goodfire's Claims
 
 | Goodfire Claim | Counterfactual Verdict | Complete Evidence (Phases 1–4) |
 | :--- | :--- | :--- |
@@ -342,5 +366,5 @@ To understand *how* the looped MoE core itself operates across Loops 1–3—and
 - **Phase 1:** [exp1_replicate_and_verify.py](exp1_replicate_and_verify.py) → [exp1_replication.json](results/exp1_replication.json) | [exp2_causal_suite.py](exp2_causal_suite.py) → [exp2_causal_suite.json](results/exp2_causal_suite.json) | [exp3_fast_generations.py](exp3_fast_generations.py) → [exp3_weights.json](results/exp3_weights.json), [exp3_generations.json](results/exp3_generations.json) | [exp4_deep_mechanisms.py](exp4_deep_mechanisms.py) → [exp4_deep_mechanisms.json](results/exp4_deep_mechanisms.json)
 - **Phase 2:** [exp5_implicit_bias_and_loop_gain.py](exp5_implicit_bias_and_loop_gain.py) → [exp5_implicit_bias_and_loop_gain.json](results/exp5_implicit_bias_and_loop_gain.json) | [exp6_loop_clock_and_routing_curve.py](exp6_loop_clock_and_routing_curve.py) → [exp6_loop_clock_and_routing_curve.json](results/exp6_loop_clock_and_routing_curve.json) | [exp7_varloop_comparison.py](exp7_varloop_comparison.py) → [exp7_varloop_comparison.json](results/exp7_varloop_comparison.json)
 - **Phase 3 & 4:** [exp8_adversarial_dissection.py](exp8_adversarial_dissection.py) → [exp8_adversarial_dissection.json](results/exp8_adversarial_dissection.json) | [exp9_varloop_stress_test.py](exp9_varloop_stress_test.py) → [exp9_varloop_stress_test.json](results/exp9_varloop_stress_test.json) | [exp10_outlier_surgery_and_T456_unlock.py](exp10_outlier_surgery_and_T456_unlock.py) → [exp10_outlier_surgery_and_T456.json](results/exp10_outlier_surgery_and_T456.json) | [exp11_dynamic_gate_svd_and_oscillator.py](exp11_dynamic_gate_svd_and_oscillator.py) → [exp11_dynamic_svd_and_oscillator.json](results/exp11_dynamic_svd_and_oscillator.json)
-- **Phase 5 (MoE Loop Specialization):** [exp12_moe_loop_specialization.py](exp12_moe_loop_specialization.py) → [exp12_moe_loop_fixed.json](results/exp12_moe_loop_fixed.json), [exp12_moe_loop_varloop.json](results/exp12_moe_loop_varloop.json)
-- Figures & Interactive Explorer: [make_figures.py](make_figures.py) | [make_phase2_figures.py](make_phase2_figures.py) | [make_phase34_figures.py](make_phase34_figures.py) | [make_fig11_moe.py](make_fig11_moe.py) | [build_interactive_explorer.py](build_interactive_explorer.py)
+- **Phase 5 (MoE Loop Specialization & Goodfire Figs 4/6/8 Audit):** [exp12_moe_loop_specialization.py](exp12_moe_loop_specialization.py) → [exp12_moe_loop_fixed.json](results/exp12_moe_loop_fixed.json), [exp12_moe_loop_varloop.json](results/exp12_moe_loop_varloop.json) | [exp13_goodfire_reading_d2027_audit.py](exp13_goodfire_reading_d2027_audit.py) → [exp13_goodfire_reading_audit.json](results/exp13_goodfire_reading_audit.json)
+- Figures & Interactive Explorer: [make_figures.py](make_figures.py) | [make_phase2_figures.py](make_phase2_figures.py) | [make_phase34_figures.py](make_phase34_figures.py) | [make_fig11_moe.py](make_fig11_moe.py) | [make_fig12_goodfire_audit.py](make_fig12_goodfire_audit.py) | [build_interactive_explorer.py](build_interactive_explorer.py)
