@@ -48,9 +48,10 @@ def main():
     ax = axes[0]
     ladder = [
         ("BF16\n(16b)", "orig__bf16", "fold_top10_zero__bf16", "center_top10__bf16"),
-        ("FP4\n(4b)", "orig__fp4_tok", "fold_top10_zero__fp4_tok", "center_top10__fp4_tok"),
-        ("INT4\n(4b)", "orig__int4_tok", "fold_top10_zero__int4_tok", "center_top10__int4_tok"),
-        ("INT3\n(3b)", "orig__int3_tok", "fold_top10_zero__int3_tok", "center_top10__int3_tok"),
+        ("NVFP4\n(g=16)", "orig__fp4_g16", None, "center_top10__fp4_g16"),
+        ("FP4\n(tok)", "orig__fp4_tok", "fold_top10_zero__fp4_tok", "center_top10__fp4_tok"),
+        ("INT4\n(tok)", "orig__int4_tok", "fold_top10_zero__int4_tok", "center_top10__int4_tok"),
+        ("INT3\n(tok)", "orig__int3_tok", "fold_top10_zero__int3_tok", "center_top10__int3_tok"),
         ("2-bit\nLloyd", "orig__int2_lloyd_tok", "fold_top10_zero__int2_lloyd_tok", "center_top10__int2_lloyd_tok"),
         ("1.58b\nTern.", "orig__ternary_158b_tok", "fold_top10_zero__ternary_158b_tok", "center_top10__ternary_158b_tok"),
         ("1-bit\nSign", "orig__binary_1b_tok", "fold_top10_zero__binary_1b_tok", "center_top10__binary_1b_tok"),
@@ -79,17 +80,19 @@ def main():
     ax.plot(xs, y_fold, "s--", color="#ff7f0e", lw=1.9, ms=5.0, label="Fold + Zero Top-10")
     ax.plot(xs, y_cent, "D-", color="#1f77b4", lw=2.4, ms=5.5, label="Mean-Centered Top-10")
 
-    ax.annotate("69.8%\n(2-bit)", (4, y_cent[4]), xytext=(3.8, 77), fontsize=8, color="#1f77b4", fontweight="bold",
+    ax.annotate("NVFP4 g=16\n(68.7%)", (1, y_orig[1]), xytext=(1.5, 78.5), fontsize=7.6, color="#d62728", fontweight="bold",
+                ha="center", arrowprops=dict(arrowstyle="->", color="#d62728", lw=0.85))
+    ax.annotate("69.8%\n(2-bit)", (5, y_cent[5]), xytext=(4.8, 78), fontsize=8, color="#1f77b4", fontweight="bold",
                 ha="center", arrowprops=dict(arrowstyle="->", color="#1f77b4", lw=0.9))
-    ax.annotate("62.4%\n(1-bit)", (6, y_cent[6]), xytext=(6.0, 75), fontsize=8, color="#1f77b4", fontweight="bold",
+    ax.annotate("62.4%\n(1-bit)", (7, y_cent[7]), xytext=(7.0, 75), fontsize=8, color="#1f77b4", fontweight="bold",
                 ha="center", arrowprops=dict(arrowstyle="->", color="#1f77b4", lw=0.9))
-    ax.annotate("60.3%\n(0.57b)", (7, y_cent[7]), xytext=(8.1, 70), fontsize=8, color="#1f77b4", fontweight="bold",
+    ax.annotate("60.3%\n(0.57b)", (8, y_cent[8]), xytext=(9.1, 70), fontsize=8, color="#1f77b4", fontweight="bold",
                 ha="center", arrowprops=dict(arrowstyle="->", color="#1f77b4", lw=0.9))
-    ax.annotate("17.1%\n(0-bit)", (10, y_cent[10]), xytext=(9.6, 31), fontsize=8, color="#444444",
+    ax.annotate("17.1%\n(0-bit)", (11, y_cent[11]), xytext=(10.5, 31), fontsize=8, color="#444444",
                 ha="center", arrowprops=dict(arrowstyle="->", color="#444444", lw=0.9))
 
     ax.set_xticks(xs)
-    ax.set_xticklabels([r[0] for r in ladder], fontsize=7.8)
+    ax.set_xticklabels([r[0] for r in ladder], fontsize=7.3)
     ax.set_ylim(5, 86)
     ax.set_ylabel("Macro Accuracy (%) — 200 Held-Out Questions")
     ax.set_title("A. Held-Out MC Reasoning (MMLU-Pro + STEM + ARC)")
@@ -103,7 +106,7 @@ def main():
     gen_groups = [
         ("T=1", ["T1_clean_bf16"]),
         ("BF16", ["orig__bf16", "fold_top10_zero__bf16", "center_top10__bf16"]),
-        ("FP4\n(g16)", ["orig__fp4_g16"]),
+        ("NVFP4\n(g=16)", ["orig__fp4_g16"]),
         ("FP4\n(tok)", ["orig__fp4_tok", "fold_top10_zero__fp4_tok", "center_top10__fp4_tok"]),
         ("2-bit\nLloyd", ["orig__int2_lloyd_tok", "fold_top10_zero__int2_lloyd_tok", "center_top10__int2_lloyd_tok"]),
         ("1-bit\nSign", ["orig__binary_1b_tok", "fold_top10_zero__binary_1b_tok", "center_top10__binary_1b_tok"]),
@@ -151,7 +154,7 @@ def main():
     # ------------------------------------------------------------------
     ax = axes[2]
     comp_items = [
-        ("FP4\ng16 (m)", d14a["orig__fp4_g16"]["acc"]["macro_avg"], d14a["center_top10__fp4_g16"]["acc"]["macro_avg"]),
+        ("NVFP4\ng=16 (m)", d14a["orig__fp4_g16"]["acc"]["macro_avg"], d14a["center_top10__fp4_g16"]["acc"]["macro_avg"]),
         ("2-bit\ng16 (m)", d14a["orig__int2_lloyd_g16"]["acc"]["macro_avg"], d14a["center_top10__int2_lloyd_g16"]["acc"]["macro_avg"]),
         ("1-bit\ng16 (m)", d14a["orig__binary_1b_g16"]["acc"]["macro_avg"], d14a["center_top10__binary_1b_g16"]["acc"]["macro_avg"]),
         ("FP4\nJoint x+m", joint["orig__fp4_tok"]["acc"]["macro_avg"], joint["center_top10_xm__fp4_tok"]["acc"]["macro_avg"]),
