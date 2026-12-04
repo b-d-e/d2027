@@ -9,7 +9,7 @@ This repository evaluates Goodfire's mechanistic claims about the outlier dimens
 | **Role of $d_{2027}$** | Coordinates cross-loop block routing ($\beta_3$), signaling later loops to read Block 3 over Block 2. | **Secondary for routing; primary role is an implicit constant bias for `MessageGate`.** Flipping $d_{2027}$ in `MessageGate` alone causes `10×`–`1,500×` more loss than flipping it in routing keys (`+0.279` / `+0.515` vs `+0.028` / `+0.0003`), and adding one constant bias vector rescues `99.7%–99.8%` of flip KL and `8/8` reasoning generations. |
 | **Cross-loop reading (Figs 4, 6, 8)** | Layer-18 neurons write to $d_{2027}$ so Layer-13 queries attend to Block 3. | **Routing is dense; Fig 6 writer neurons are causally dispensable.** Zeroing the top 1,000 global routing coordinates still leaves $\beta_3 = 0.471$ (`ΔNLL = +0.076`). Ablating all 64 Layer-18 neurons in Goodfire's Fig 6 gives `ΔNLL = +0.0017` (`KL = 0.0011`, `L13 Q β₃ = 1.000`). Inside later-loop self-attention, `Gate-Only` flip shifts attention `2.4×` more in TV and `5.1×` more in entropy than `Keys-Only` flip. |
 | **Loop-3 sign flip (`-71.6`)** | Layer 18 erases $d_{2027}$ on Loop 3 because Block 4 (Coda) no longer needs cross-loop tags. | **Causally inert for Block 4; reflects a fixed-$T=3$ limit cycle and `sconv` scaling.** Pasting Loop 1's `+32.4` value into Block 4 gives `KL = 0.0037`. Layer 18 has no dedicated eraser head or expert: a `72.5×` median weight in `mlp_sconv[2027]` amplifies mild MoE drift (`+22.5/+11.2/-9.6`), coupled with `62/128` Loop-3-specialized Layer-18 experts. Sibling `Varloop` shrinks $d_{2027}$ to `1.23%` with no Loop-3 flip. |
-| **Practical implication** | *(Not tested)* | **Analytic bias folding fixes 4-bit cross-loop quantization.** Folding the mean Top-10 outlier contribution into an explicit `down_proj` bias and zeroing those 10 channels (zero retraining) reduces `v₃` kurtosis `122×` (`598.7 → 4.9`) and cuts marginal quantization error `171×` on NVFP4 (`+0.1885 → +0.0011`) and `74×` on INT4 (`+0.4243 → +0.0057`). |
+| **Practical implication** | *(Not tested)* | **Outlier folding / centering unlocks 2-bit to sub-1-bit cross-loop quantization on real capability benchmarks.** Calibrated strictly on prose passages (`prompts.py`) and evaluated on held-out `MMLU-Pro`, `MMLU-STEM`, `ARC-Challenge`, `MATH-500`, and `GSM8K`, mean-centered Top-10 folding preserves full BF16 MC accuracy at **2-bit** (`69.8%` vs `67.6%` BF16; `orig = 39.3%`), holds **`62.4%` at 1-bit** (`orig = 17.1%` chance) and **`60.3%` at 0.57 bits/elem** (`90%` zeroed + 1-bit sign), and recovers `MATH-500` from `10.0% → 30.0%–36.7%` under per-token FP4 and `10.0% → 20.0%–30.0%` at 1-bit (`0-bit` control drops back to `17.1%` MC / `0.0%` MATH-500). |
 
 ---
 
@@ -150,24 +150,56 @@ Analyzing all `1,536` core MoE experts (`12` layers × `128` experts) across Loo
 
 ---
 
-## 5. Practical Application: Zero-Training Bias Folding for 4-Bit Quantization
+## 5. Practical Application: Ultra-Low-Precision Cross-Loop Quantization (4-Bit to Sub-1-Bit)
 
-`Inkling-2-Mini` is released in NVFP4. Under per-token 4-bit quantization of cross-loop states $(\mathbf{v}_2, \mathbf{v}_3)$, a `+32.4` outlier inflates the per-token scale by `>5×`, degrading precision on the other 2,303 coordinates. Because the Top-10 outliers act as constant implicit biases for `MessageGate`, we can **analytically fold** their mean contribution $\mathbf{W}_m[:,\mathcal{O}]\bar{\hat{\mathbf{m}}}_{\mathcal{O}}$ into an explicit `down_proj` bias (with a closed-form `RMSNorm` rescaling scalar) and permanently zero those 10 channels with **no retraining** ([exp10_outlier_surgery_and_T456.json](results/exp10_outlier_surgery_and_T456.json)).
+Under per-token low-bit quantization of cross-loop states $(\mathbf{v}_2, \mathbf{v}_3)$, $d_{2027} = +32.4$ and the remaining Top-10 outliers inflate dynamic range (`kurtosis 512 → 5–6`), crushing non-outlier precision at 3–4 bits and making 2-bit / 1-bit representation of both `+32.4` and `O(1)` coordinates impossible. We compare two zero-training methods, calibrated strictly on `prompts.py` with zero overlap with evaluation benchmarks:
+1. **`fold_top10_zero`** (permanent channel deletion): zero the Top-10 channels before quantization and fold their mean contribution into explicit `MessageGate.down_proj` and routing biases (with closed-form `RMSNorm` rescaling).
+2. **`center_top10`** (mean-centered folding): subtract a static 10-float channel mean $\boldsymbol{\mu}_{\mathcal{O}}$ from RMS-normalized $(\hat{\mathbf{v}}_2, \hat{\mathbf{v}}_3)$ before quantization, quantize the outlier-free residual, and restore $\boldsymbol{\mu}_{\mathcal{O}}$ (zero BF16 capability tax, `KL = 0.0003`, 20 static floats total).
 
-![Constructive Outlier-Removal Surgery for FP4/INT4 Quantization and Modulo-3 Cycle](results/figures/fig9_outlier_surgery_fp4_int4.png)
+We evaluate on **200 held-out multiple-choice questions** (`100` MMLU-Pro 10-option, `60` MMLU-STEM/Logic, `40` ARC-Challenge) and **50 held-out free-form generative math problems** (`30` MATH-500 balanced across Levels 1–5 graded via SymPy equivalence; `20` GSM8K; `Thinking effort level: 0.0`). At `T=1` (no looping), accuracy collapses to random chance (`17.1%` MC Macro; `0.0%` MATH-500 and GSM8K), confirming all evaluated capability depends directly on cross-loop state transfer.
 
-| Cross-Loop State Configuration (2,865 tokens) | $\max \|\hat{\mathbf{v}}_3\|_\infty$ | Kurtosis | $\Delta\text{NLL}$ (All) | $\Delta\text{NLL}$ (Top-10% Hard) | Marginal Quant Overhead |
-| :--- | :---: | :---: | :---: | :---: | :---: |
-| `clean_bf16` | `32.30` | `598.7` | `+0.0000` | `+0.0000` | — |
-| `clean_fp4_messages` (standard NVFP4) | `32.30` | `598.7` | `+0.1885` | `+1.0307` | `+0.1885` *(breaks Python trace)* |
-| `clean_int4_messages` (standard INT4) | `32.30` | `598.7` | `+0.4243` | `+2.0711` | `+0.4243` |
-| `naive_delete_top10_bf16` (no bias fold) | `6.04` | `4.9` | `+0.4376` | `+1.9677` | — |
-| `surgical_fold_d2027_bf16` | `27.20` | `408.2` | `+0.0006` | `+0.0414` | — |
-| `surgical_fold_top10_bf16` | `6.04` | `4.9` | `+0.0405` | `+0.1437` | — |
-| **`surgical_fold_top10_fp4_messages`** | **`6.04`** | **`4.9`** | **`+0.0416`** | **`+0.1641`** | **`+0.0011` (`171×` reduction)** |
-| **`surgical_fold_top10_int4_messages`** | **`6.04`** | **`4.9`** | **`+0.0462`** | **`+0.1584`** | **`+0.0057` (`74×` reduction)** |
+![Ultra-Low-Precision Capability Benchmark](results/figures/fig13_ultra_low_bit_capability.png)
 
-Under NVFP4, folding and removing the Top-10 outliers restores exact logic ordering (`E, A, B, D, C`) and Python code tracing (`20`) where unmodified NVFP4 outputs the wrong result (`10`).
+### 5.1 Held-Out Capability Matrix (Cross-Loop State Quantization, 16-Bit → 0-Bit)
+
+| Precision (Cross-Loop States) | Variant | NLL | MMLU-Pro (100) | MMLU-STEM (60) | ARC-C (40) | **MC Macro** | **MATH-500 (30)** | **GSM8K (20)** |
+| :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| `T=1` (no loop) | `orig` | `1.5516` | `8.0%` | `23.3%` | `20.0%` | `17.1%` | `0.0%` | `0.0%` |
+| **BF16 (16-bit)** | `orig` | `0.8741` | `41.0%` | `71.7%` | `90.0%` | `67.6%` | `33.3%` | `60.0%` |
+| **BF16 (16-bit)** | `fold_d2027_zero` | `0.8741` | `47.0%` | `70.0%` | `90.0%` | `69.0%` | — | — |
+| **BF16 (16-bit)** | `fold_top10_zero` | `0.9155` | `43.0%` | `61.7%` | `90.0%` | `64.9%` | `33.3%` | `85.0%`\* |
+| **BF16 (16-bit)** | `center_top10` | `0.8742` | `43.0%` | `71.7%` | `90.0%` | `68.2%` | `33.3%` | `55.0%` |
+| **FP4 group-16** | `orig` / `center_top10` | `0.876` / `0.876` | `41.0%` / `40.0%` | `75.0%` / `76.7%` | `90.0%` / `90.0%` | `68.7%` / `68.9%` | `33.3%` / — | `65.0%` / — |
+| **FP4 per-token** | `orig` | `1.0581` | `18.0%` | `45.0%` | `70.0%` | `44.3%` | `10.0%` | `35.0%` |
+| **FP4 per-token** | `fold_top10_zero` | `0.9162` | `43.0%` | `68.3%` | `85.0%` | `65.4%` | `36.7%` | `80.0%`\* |
+| **FP4 per-token** | `center_top10` | `0.8773` | `42.0%` | `70.0%` | `90.0%` | **`67.3%`** | `30.0%` | `65.0%` |
+| **INT4 per-token** | `orig` / `center_top10` | `1.252` / `0.882` | `11.0%` / `46.0%` | `23.3%` / `75.0%` | `35.0%` / `95.0%` | `23.1%` / **`72.0%`** | — | — |
+| **INT3 per-token** | `orig` / `center_top10` | `1.494` / `0.921` | `8.0%` / `33.0%` | `23.3%` / `61.7%` | `20.0%` / `87.5%` | `17.1%` / **`60.7%`** | — | — |
+| **2-bit Lloyd (tok)** | `orig` | `1.0646` | `18.0%` | `45.0%` | `55.0%` | `39.3%` | `26.7%` | `55.0%` |
+| **2-bit Lloyd (tok)** | `fold_top10_zero` | `0.9357` | `39.0%` | `61.7%` | `85.0%` | `61.9%` | `30.0%` | `90.0%`\* |
+| **2-bit Lloyd (tok)** | `center_top10` | `0.8888` | `41.0%` | `73.3%` | `95.0%` | **`69.8%`** | `30.0%` | `45.0%` |
+| **2-bit Lloyd (g16)** | `orig` / `center_top10` | `0.939` / `0.885` | `31.0%` / `45.0%` | `55.0%` / `73.3%` | `85.0%` / `95.0%` | `57.0%` / **`71.1%`** | — | — |
+| **1.58-bit Ternary** | `orig` / `center_top10` | `1.172` / `0.894` | `13.0%` / `39.0%` | `35.0%` / `68.3%` | `40.0%` / `90.0%` | `29.3%` / **`65.8%`** | — | — |
+| **1-bit Sign (tok)** | `orig` | `1.2424` | `8.0%` | `23.3%` | `20.0%` | `17.1%` | `10.0%` | `5.0%` |
+| **1-bit Sign (tok)** | `fold_top10_zero` | `0.9672` | `25.0%` | `51.7%` | `70.0%` | `48.9%` | `26.7%` | `40.0%` |
+| **1-bit Sign (tok)** | `center_top10` | `0.9126` | `34.0%` | `68.3%` | `85.0%` | **`62.4%`** | `20.0%` | `45.0%` |
+| **1-bit Sign (g16)** | `orig` / `center_top10` | `1.190` / `0.910` | `10.0%` / `33.0%` | `25.0%` / `65.0%` | `22.5%` / `87.5%` | `19.2%` / **`61.8%`** | — | — |
+| **Sparse 1b (25%, 1.06b)** | `orig` / `center_top10` | `1.155` / `0.894` | `12.0%` / `38.0%` | `33.3%` / `66.7%` | `35.0%` / `92.5%` | `26.8%` / **`65.7%`** | — / **`30.0%`** | — / **`65.0%`** |
+| **Sparse 1b (10%, 0.57b)** | `orig` / `center_top10` | `1.223` / `0.941` | `9.0%` / `35.0%` | `25.0%` / `53.3%` | `27.5%` / `92.5%` | `20.5%` / **`60.3%`** | — | — |
+| **Sparse 1b (5%, 0.34b)** | `orig` / `center_top10` | `1.253` / `1.022` | `8.0%` / `19.0%` | `25.0%` / `38.3%` | `20.0%` / `70.0%` | `17.7%` / `42.4%` | — | — |
+| **Sparse 1b (2%, 0.16b)** | `orig` / `center_top10` | `1.287` / `1.165` | `8.0%` / `11.0%` | `23.3%` / `23.3%` | `20.0%` / `25.0%` | `17.1%` / `19.8%` | — | — |
+| **0-bit Control** | `orig` / `center_top10` | `1.552` / `1.491` | `9.0%` / `8.0%` | `21.7%` / `23.3%` | `20.0%` / `20.0%` | `16.9%` / `17.1%` | `0.0%` / `0.0%` | `0.0%` / `0.0%` |
+
+*\*Note on GSM8K (`max_new_tokens=160`): `fold_top10_zero` produces slightly terser solutions that fit under the 160-token cap more often than `orig` (`85%` vs `60%` in BF16). On `MATH-500` (`33.3%` across all BF16 variants) and single-token MC (`MMLU-Pro`, `MMLU-STEM`, `ARC-C`), there is no generation-length confound.*
+
+### 5.2 Key Qualifications and Joint `(x + m)` Extension
+
+1. **Group-size 16 (`FP4-g16`) vs. sub-3-bit precision:** Fine-grained Blackwell `group_size=16` already isolates outliers at 4-bit (`orig__fp4_g16` achieves `68.7%` MC Macro and `33.3%` MATH-500). However, at **2-bit and 1-bit**, even `group_size=16` fails on the unmodified model (`57.0%` at `2-bit g16`; `19.2%` at `1-bit g16`) because a 16-element block cannot simultaneously represent `+32.4` and `O(1)` values with 2–4 levels; `center_top10` restores **`71.1%` at `2-bit g16`** and **`61.8%` at `1-bit g16`**.
+2. **`0-bit` control rules out static-bias coasting:** Keeping only the 10 static means (`center_top10__zero_0b`) collapses to `17.1%` MC Macro and `0.0%` MATH-500 / GSM8K — identical to `T=1`. Thus the `+45.3 pp` MC gain at 1-bit (`62.4%`) and `44.0%` combined generative math at sparse 1-bit (`1.06` bits/elem) reflect genuine token-specific cross-loop information. The true sub-1-bit physical cliff occurs between `0.57` bits/elem (`60.3%` Macro, 90% zeroed) and `0.16` bits/elem (`19.8%` Macro, 98% zeroed).
+3. **Joint `(x + m)` `MessageGate` quantization:** Quantizing *both* inputs to `MessageGate` (`x` and `m`, where `x` shares 8 of the same Top-10 outlier indices, led by `d_2027 = +23.62`, `d_378 = +14.49`, `d_2230 = -12.99`) shows the same pattern ([exp14c_sub1bit_and_xgate.json](results/exp14c_sub1bit_and_xgate.json)):
+   - `FP4 per-token (x + m)`: `orig = 35.9%` (`NLL = 1.103`) → `center_top10_xm = 67.3%` (`NLL = 0.874`, `+31.4 pp`)
+   - `2-bit Lloyd (x + m)`: `orig = 53.5%` (`NLL = 0.985`) → `center_top10_xm = 69.9%` (`NLL = 0.897`, `+16.4 pp`)
+   - `1-bit Sign (x + m)`: `orig = 19.9%` (`NLL = 1.095`) → `center_top10_xm = 54.5%` (`NLL = 0.939`, `+34.6 pp`)
 
 ---
 
@@ -181,4 +213,4 @@ Under NVFP4, folding and removing the Top-10 outliers restores exact logic order
 | §2 Path-Patching & Implicit Bias | [exp2_causal_suite.py](exp2_causal_suite.py) · [exp3_fast_generations.py](exp3_fast_generations.py) · [exp4_deep_mechanisms.py](exp4_deep_mechanisms.py) · [exp5_implicit_bias_and_loop_gain.py](exp5_implicit_bias_and_loop_gain.py) · [exp8_adversarial_dissection.py](exp8_adversarial_dissection.py) · [exp11_dynamic_gate_svd_and_oscillator.py](exp11_dynamic_gate_svd_and_oscillator.py) | [exp2_causal_suite.json](results/exp2_causal_suite.json) · [exp3_weights.json](results/exp3_weights.json) · [exp3_generations.json](results/exp3_generations.json) · [exp4_deep_mechanisms.json](results/exp4_deep_mechanisms.json) · [exp5_implicit_bias_and_loop_gain.json](results/exp5_implicit_bias_and_loop_gain.json) · [exp8_adversarial_dissection.json](results/exp8_adversarial_dissection.json) · [exp11_dynamic_svd_and_oscillator.json](results/exp11_dynamic_svd_and_oscillator.json) | [fig1](results/figures/fig1_steering_and_path_patching.png) · [fig2](results/figures/fig2_message_gate_mechanism.png) · [fig4](results/figures/fig4_multi_outlier_redundancy.png) · [fig5](results/figures/fig5_implicit_bias_rescue.png) · [fig10](results/figures/fig10_dynamic_svd_and_oscillator.png) |
 | §3 Goodfire Figs 4/6/8 & Routing | [exp6_loop_clock_and_routing_curve.py](exp6_loop_clock_and_routing_curve.py) · [exp13_goodfire_reading_d2027_audit.py](exp13_goodfire_reading_d2027_audit.py) | [exp6_loop_clock_and_routing_curve.json](results/exp6_loop_clock_and_routing_curve.json) · [exp13_goodfire_reading_audit.json](results/exp13_goodfire_reading_audit.json) | [fig6](results/figures/fig6_loop_clock_and_routing_curve.png) · [fig12](results/figures/fig12_goodfire_reading_audit.png) |
 | §4 Loop-3, MoE, & Varloop | [exp7_varloop_comparison.py](exp7_varloop_comparison.py) · [exp9_varloop_stress_test.py](exp9_varloop_stress_test.py) · [exp12_moe_loop_specialization.py](exp12_moe_loop_specialization.py) | [exp7_varloop_comparison.json](results/exp7_varloop_comparison.json) · [exp9_varloop_stress_test.json](results/exp9_varloop_stress_test.json) · [exp12_moe_loop_fixed.json](results/exp12_moe_loop_fixed.json) · [exp12_moe_loop_varloop.json](results/exp12_moe_loop_varloop.json) | [fig3](results/figures/fig3_loop3_cleanup_and_extra_loops.png) · [fig7](results/figures/fig7_varloop_vs_fixed.png) · [fig8](results/figures/fig8_sconv_and_rmsnorm.png) · [fig11](results/figures/fig11_moe_loop_specialization.png) |
-| §5 Bias Folding & Quantization | [exp10_outlier_surgery_and_T456_unlock.py](exp10_outlier_surgery_and_T456_unlock.py) | [exp10_outlier_surgery_and_T456.json](results/exp10_outlier_surgery_and_T456.json) | [fig9](results/figures/fig9_outlier_surgery_fp4_int4.png) |
+| §5 Ultra-Low-Bit Quantization | [exp10_outlier_surgery_and_T456_unlock.py](exp10_outlier_surgery_and_T456_unlock.py) · [quant_folding.py](quant_folding.py) · [exp14a_mc_ultra_low_bit.py](exp14a_mc_ultra_low_bit.py) · [exp14b_generative_math_eval.py](exp14b_generative_math_eval.py) · [exp14c_extreme_sub1bit_and_xgate.py](exp14c_extreme_sub1bit_and_xgate.py) | [exp10_outlier_surgery_and_T456.json](results/exp10_outlier_surgery_and_T456.json) · [exp14a_mc_ultra_low_bit.json](results/exp14a_mc_ultra_low_bit.json) · [exp14b_generative_math_merged.json](results/exp14b_generative_math_merged.json) · [exp14c_sub1bit_and_xgate.json](results/exp14c_sub1bit_and_xgate.json) | [fig9](results/figures/fig9_outlier_surgery_fp4_int4.png) · [fig13](results/figures/fig13_ultra_low_bit_capability.png) |

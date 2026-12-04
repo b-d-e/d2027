@@ -4,3 +4,5 @@ __pycache__/
 *.pyo
 .DS_Store
 results/exp3_gen_shard*.json
+eval_data/
+*.pt

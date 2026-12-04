@@ -1,0 +1,2466 @@
+{
+  "n_math500": 30,
+  "n_gsm8k": 20,
+  "conditions": {
+    "T1_clean_bf16": {
+      "method": "orig",
+      "quant_mode": "bf16",
+      "loop_passes": 1,
+      "math500_acc": 0.0,
+      "math500_by_level": {
+        "1": 0.0,
+        "2": 0.0,
+        "3": 0.0,
+        "4": 0.0,
+        "5": 0.0
+      },
+      "gsm8k_acc": 0.0,
+      "combined_acc": 0.0,
+      "elapsed_s": 333.3,
+      "math500_samples": [
+        {
+          "id": "test/precalculus/1303.json",
+          "level": 1,
+          "gold": "\\sqrt{51}",
+          "pred": "",
+          "ok": false
+        },
+        {
+          "id": "test/intermediate_algebra/134.json",
+          "level": 1,
+          "gold": "-50",
+          "pred": "",
+          "ok": false
+        },
+        {
+          "id": "test/geometry/434.json",
+          "level": 1,
+          "gold": "28",
+          "pred": "",
+          "ok": false
+        },
+        {
+          "id": "test/algebra/24.json",
+          "level": 1,
+          "gold": "2000",
+          "pred": "",
+          "ok": false
+        },
+        {
+          "id": "test/algebra/722.json",
+          "level": 1,
+          "gold": "9901",
+          "pred": "",
+          "ok": false
+        },
+        {
+          "id": "test/prealgebra/1747.json",
+          "level": 1,
+          "gold": "1",
+          "pred": "",
+          "ok": false
+        },
+        {
+          "id": "test/precalculus/807.json",
+          "level": 2,
+          "gold": "\\left( 3, \\frac{\\pi}{2} \\right)",
+          "pred": "(3,\\theta)",
+          "ok": false
+        },
+        {
+          "id": "test/algebra/1349.json",
+          "level": 2,
+          "gold": "\\text{Evelyn}",
+          "pred": "",
+          "ok": false
+        },
+        {
+          "id": "test/prealgebra/1622.json",
+          "level": 2,
+          "gold": "42",
+          "pred": "",
+          "ok": false
+        },
+        {
+          "id": "test/geometry/248.json",
+          "level": 2,
+          "gold": "5",
+          "pred": "",
+          "ok": false
+        }
+      ],
+      "gsm8k_samples": [
+        {
+          "id": "gsm8k_0",
+          "pred": "2",
+          "ok": false
+        },
+        {
+          "id": "gsm8k_1",
+          "pred": "2",
+          "ok": false
+        },
+        {
+          "id": "gsm8k_2",
+          "pred": "150",
+          "ok": false
+        },
+        {
+          "id": "gsm8k_3",
+          "pred": "1800",
+          "ok": false
+        },
+        {
+          "id": "gsm8k_4",
+          "pred": "15",
+          "ok": false
+        },
+        {
+          "id": "gsm8k_5",
+          "pred": "2.5",
+          "ok": false
+        },
+        {
+          "id": "gsm8k_6",
+          "pred": "",
+          "ok": false
+        },
+        {
+          "id": "gsm8k_7",
+          "pred": "200",
+          "ok": false
+        },
+        {
+          "id": "gsm8k_8",
+          "pred": "2",
+          "ok": false
+        },
+        {
+          "id": "gsm8k_9",
+          "pred": "1.5",
+          "ok": false
+        }
+      ]
+    },
+    "orig__bf16": {
+      "method": "orig",
+      "quant_mode": "bf16",
+      "loop_passes": 3,
+      "math500_acc": 33.33,
+      "math500_by_level": {
+        "1": 50.0,
+        "2": 83.3,
+        "3": 16.7,
+        "4": 16.7,
+        "5": 0.0
+      },
+      "gsm8k_acc": 60.0,
+      "combined_acc": 44.0,
+      "elapsed_s": 293.2,
+      "math500_samples": [
+        {
+          "id": "test/precalculus/1303.json",
+          "level": 1,
+          "gold": "\\sqrt{51}",
+          "pred": "",
+          "ok": false
+        },
+        {
+          "id": "test/intermediate_algebra/134.json",
+          "level": 1,
+          "gold": "-50",
+          "pred": "-50",
+          "ok": true
+        },
+        {
+          "id": "test/geometry/434.json",
+          "level": 1,
+          "gold": "28",
+          "pred": "",
+          "ok": false
+        },
+        {
+          "id": "test/algebra/24.json",
+          "level": 1,
+          "gold": "2000",
+          "pred": "2000\\text{ calories}",
+          "ok": false
+        },
+        {
+          "id": "test/algebra/722.json",
+          "level": 1,
+          "gold": "9901",
+          "pred": "9901",
+          "ok": true
+        },
+        {
+          "id": "test/prealgebra/1747.json",
+          "level": 1,
+          "gold": "1",
+          "pred": "1",
+          "ok": true
+        },
+        {
+          "id": "test/precalculus/807.json",
+          "level": 2,
+          "gold": "\\left( 3, \\frac{\\pi}{2} \\right)",
+          "pred": "(3,\\pi/2)",
+          "ok": false
+        },
+        {
+          "id": "test/algebra/1349.json",
+          "level": 2,
+          "gold": "\\text{Evelyn}",
+          "pred": "Evelyn",
+          "ok": true
+        },
+        {
+          "id": "test/prealgebra/1622.json",
+          "level": 2,
+          "gold": "42",
+          "pred": "42",
+          "ok": true
+        },
+        {
+          "id": "test/geometry/248.json",
+          "level": 2,
+          "gold": "5",
+          "pred": "5",
+          "ok": true
+        }
+      ],
+      "gsm8k_samples": [
+        {
+          "id": "gsm8k_0",
+          "pred": "18",
+          "ok": true
+        },
+        {
+          "id": "gsm8k_1",
+          "pred": "3",
+          "ok": true
+        },
+        {
+          "id": "gsm8k_2",
+          "pred": "50000",
+          "ok": false
+        },
+        {
+          "id": "gsm8k_3",
+          "pred": "540",
+          "ok": true
+        },
+        {
+          "id": "gsm8k_4",
+          "pred": "20",
+          "ok": true
+        },
+        {
+          "id": "gsm8k_5",
+          "pred": "56",
+          "ok": false
+        },
+        {
+          "id": "gsm8k_6",
+          "pred": "260",
+          "ok": true
+        },
+        {
+          "id": "gsm8k_7",
+          "pred": "120",
+          "ok": false
+        },
+        {
+          "id": "gsm8k_8",
+          "pred": "0",
+          "ok": false
+        },
+        {
+          "id": "gsm8k_9",
+          "pred": "460",
+          "ok": true
+        }
+      ]
+    },
+    "fold_top10_zero__bf16": {
+      "method": "fold_top10_zero",
+      "quant_mode": "bf16",
+      "loop_passes": 3,
+      "math500_acc": 33.33,
+      "math500_by_level": {
+        "1": 66.7,
+        "2": 66.7,
+        "3": 16.7,
+        "4": 16.7,
+        "5": 0.0
+      },
+      "gsm8k_acc": 85.0,
+      "combined_acc": 54.0,
+      "elapsed_s": 546.7,
+      "math500_samples": [
+        {
+          "id": "test/precalculus/1303.json",
+          "level": 1,
+          "gold": "\\sqrt{51}",
+          "pred": "",
+          "ok": false
+        },
+        {
+          "id": "test/intermediate_algebra/134.json",
+          "level": 1,
+          "gold": "-50",
+          "pred": "-50",
+          "ok": true
+        },
+        {
+          "id": "test/geometry/434.json",
+          "level": 1,
+          "gold": "28",
+          "pred": "",
+          "ok": false
+        },
+        {
+          "id": "test/algebra/24.json",
+          "level": 1,
+          "gold": "2000",
+          "pred": "2000",
+          "ok": true
+        },
+        {
+          "id": "test/algebra/722.json",
+          "level": 1,
+          "gold": "9901",
+          "pred": "9901",
+          "ok": true
+        },
+        {
+          "id": "test/prealgebra/1747.json",
+          "level": 1,
+          "gold": "1",
+          "pred": "1",
+          "ok": true
+        },
+        {
+          "id": "test/precalculus/807.json",
+          "level": 2,
+          "gold": "\\left( 3, \\frac{\\pi}{2} \\right)",
+          "pred": "(3,\\frac{\\pi}{2})",
+          "ok": true
+        },
+        {
+          "id": "test/algebra/1349.json",
+          "level": 2,
+          "gold": "\\text{Evelyn}",
+          "pred": "",
+          "ok": false
+        },
+        {
+          "id": "test/prealgebra/1622.json",
+          "level": 2,
+          "gold": "42",
+          "pred": "63",
+          "ok": false
+        },
+        {
+          "id": "test/geometry/248.json",
+          "level": 2,
+          "gold": "5",
+          "pred": "5",
+          "ok": true
+        }
+      ],
+      "gsm8k_samples": [
+        {
+          "id": "gsm8k_0",
+          "pred": "18",
+          "ok": true
+        },
+        {
+          "id": "gsm8k_1",
+          "pred": "3",
+          "ok": true
+        },
+        {
+          "id": "gsm8k_2",
+          "pred": "70000",
+          "ok": true
+        },
+        {
+          "id": "gsm8k_3",
+          "pred": "540",
+          "ok": true
+        },
+        {
+          "id": "gsm8k_4",
+          "pred": "20",
+          "ok": true
+        },
+        {
+          "id": "gsm8k_5",
+          "pred": "24",
+          "ok": false
+        },
+        {
+          "id": "gsm8k_6",
+          "pred": "260",
+          "ok": true
+        },
+        {
+          "id": "gsm8k_7",
+          "pred": "120",
+          "ok": false
+        },
+        {
+          "id": "gsm8k_8",
+          "pred": "45",
+          "ok": true
+        },
+        {
+          "id": "gsm8k_9",
+          "pred": "460",
+          "ok": true
+        }
+      ]
+    },
+    "center_top10__bf16": {
+      "method": "center_top10",
+      "quant_mode": "bf16",
+      "loop_passes": 3,
+      "math500_acc": 33.33,
+      "math500_by_level": {
+        "1": 50.0,
+        "2": 83.3,
+        "3": 16.7,
+        "4": 16.7,
+        "5": 0.0
+      },
+      "gsm8k_acc": 55.0,
+      "combined_acc": 42.0,
+      "elapsed_s": 596.5,
+      "math500_samples": [
+        {
+          "id": "test/precalculus/1303.json",
+          "level": 1,
+          "gold": "\\sqrt{51}",
+          "pred": "",
+          "ok": false
+        },
+        {
+          "id": "test/intermediate_algebra/134.json",
+          "level": 1,
+          "gold": "-50",
+          "pred": "-50",
+          "ok": true
+        },
+        {
+          "id": "test/geometry/434.json",
+          "level": 1,
+          "gold": "28",
+          "pred": "",
+          "ok": false
+        },
+        {
+          "id": "test/algebra/24.json",
+          "level": 1,
+          "gold": "2000",
+          "pred": "2000\\text{ calories}",
+          "ok": false
+        },
+        {
+          "id": "test/algebra/722.json",
+          "level": 1,
+          "gold": "9901",
+          "pred": "9901",
+          "ok": true
+        },
+        {
+          "id": "test/prealgebra/1747.json",
+          "level": 1,
+          "gold": "1",
+          "pred": "1",
+          "ok": true
+        },
+        {
+          "id": "test/precalculus/807.json",
+          "level": 2,
+          "gold": "\\left( 3, \\frac{\\pi}{2} \\right)",
+          "pred": "(3,\\pi/2)",
+          "ok": false
+        },
+        {
+          "id": "test/algebra/1349.json",
+          "level": 2,
+          "gold": "\\text{Evelyn}",
+          "pred": "Evelyn",
+          "ok": true
+        },
+        {
+          "id": "test/prealgebra/1622.json",
+          "level": 2,
+          "gold": "42",
+          "pred": "42",
+          "ok": true
+        },
+        {
+          "id": "test/geometry/248.json",
+          "level": 2,
+          "gold": "5",
+          "pred": "5",
+          "ok": true
+        }
+      ],
+      "gsm8k_samples": [
+        {
+          "id": "gsm8k_0",
+          "pred": "18",
+          "ok": true
+        },
+        {
+          "id": "gsm8k_1",
+          "pred": "3",
+          "ok": true
+        },
+        {
+          "id": "gsm8k_2",
+          "pred": "100000",
+          "ok": false
+        },
+        {
+          "id": "gsm8k_3",
+          "pred": "540",
+          "ok": true
+        },
+        {
+          "id": "gsm8k_4",
+          "pred": "20",
+          "ok": true
+        },
+        {
+          "id": "gsm8k_5",
+          "pred": "56",
+          "ok": false
+        },
+        {
+          "id": "gsm8k_6",
+          "pred": "260",
+          "ok": true
+        },
+        {
+          "id": "gsm8k_7",
+          "pred": "120",
+          "ok": false
+        },
+        {
+          "id": "gsm8k_8",
+          "pred": "0",
+          "ok": false
+        },
+        {
+          "id": "gsm8k_9",
+          "pred": "460",
+          "ok": true
+        }
+      ]
+    },
+    "orig__fp4_g16": {
+      "method": "orig",
+      "quant_mode": "fp4_g16",
+      "loop_passes": 3,
+      "math500_acc": 33.33,
+      "math500_by_level": {
+        "1": 50.0,
+        "2": 83.3,
+        "3": 16.7,
+        "4": 16.7,
+        "5": 0.0
+      },
+      "gsm8k_acc": 65.0,
+      "combined_acc": 46.0,
+      "elapsed_s": 548.0,
+      "math500_samples": [
+        {
+          "id": "test/precalculus/1303.json",
+          "level": 1,
+          "gold": "\\sqrt{51}",
+          "pred": "",
+          "ok": false
+        },
+        {
+          "id": "test/intermediate_algebra/134.json",
+          "level": 1,
+          "gold": "-50",
+          "pred": "-50",
+          "ok": true
+        },
+        {
+          "id": "test/geometry/434.json",
+          "level": 1,
+          "gold": "28",
+          "pred": "",
+          "ok": false
+        },
+        {
+          "id": "test/algebra/24.json",
+          "level": 1,
+          "gold": "2000",
+          "pred": "2000\\text{ calories}",
+          "ok": false
+        },
+        {
+          "id": "test/algebra/722.json",
+          "level": 1,
+          "gold": "9901",
+          "pred": "9901",
+          "ok": true
+        },
+        {
+          "id": "test/prealgebra/1747.json",
+          "level": 1,
+          "gold": "1",
+          "pred": "1",
+          "ok": true
+        },
+        {
+          "id": "test/precalculus/807.json",
+          "level": 2,
+          "gold": "\\left( 3, \\frac{\\pi}{2} \\right)",
+          "pred": "(3,\\pi/2)",
+          "ok": false
+        },
+        {
+          "id": "test/algebra/1349.json",
+          "level": 2,
+          "gold": "\\text{Evelyn}",
+          "pred": "Evelyn",
+          "ok": true
+        },
+        {
+          "id": "test/prealgebra/1622.json",
+          "level": 2,
+          "gold": "42",
+          "pred": "42",
+          "ok": true
+        },
+        {
+          "id": "test/geometry/248.json",
+          "level": 2,
+          "gold": "5",
+          "pred": "5",
+          "ok": true
+        }
+      ],
+      "gsm8k_samples": [
+        {
+          "id": "gsm8k_0",
+          "pred": "18",
+          "ok": true
+        },
+        {
+          "id": "gsm8k_1",
+          "pred": "3",
+          "ok": true
+        },
+        {
+          "id": "gsm8k_2",
+          "pred": "50000",
+          "ok": false
+        },
+        {
+          "id": "gsm8k_3",
+          "pred": "540",
+          "ok": true
+        },
+        {
+          "id": "gsm8k_4",
+          "pred": "20",
+          "ok": true
+        },
+        {
+          "id": "gsm8k_5",
+          "pred": "64",
+          "ok": true
+        },
+        {
+          "id": "gsm8k_6",
+          "pred": "260",
+          "ok": true
+        },
+        {
+          "id": "gsm8k_7",
+          "pred": "120",
+          "ok": false
+        },
+        {
+          "id": "gsm8k_8",
+          "pred": "30",
+          "ok": false
+        },
+        {
+          "id": "gsm8k_9",
+          "pred": "460",
+          "ok": true
+        }
+      ]
+    },
+    "orig__fp4_tok": {
+      "method": "orig",
+      "quant_mode": "fp4_tok",
+      "loop_passes": 3,
+      "math500_acc": 10.0,
+      "math500_by_level": {
+        "1": 0.0,
+        "2": 33.3,
+        "3": 16.7,
+        "4": 0.0,
+        "5": 0.0
+      },
+      "gsm8k_acc": 35.0,
+      "combined_acc": 20.0,
+      "elapsed_s": 558.5,
+      "math500_samples": [
+        {
+          "id": "test/precalculus/1303.json",
+          "level": 1,
+          "gold": "\\sqrt{51}",
+          "pred": "",
+          "ok": false
+        },
+        {
+          "id": "test/intermediate_algebra/134.json",
+          "level": 1,
+          "gold": "-50",
+          "pred": "only",
+          "ok": false
+        },
+        {
+          "id": "test/geometry/434.json",
+          "level": 1,
+          "gold": "28",
+          "pred": "",
+          "ok": false
+        },
+        {
+          "id": "test/algebra/24.json",
+          "level": 1,
+          "gold": "2000",
+          "pred": "2000\\text{ calories}",
+          "ok": false
+        },
+        {
+          "id": "test/algebra/722.json",
+          "level": 1,
+          "gold": "9901",
+          "pred": "inside boxed",
+          "ok": false
+        },
+        {
+          "id": "test/prealgebra/1747.json",
+          "level": 1,
+          "gold": "1",
+          "pred": "",
+          "ok": false
+        },
+        {
+          "id": "test/precalculus/807.json",
+          "level": 2,
+          "gold": "\\left( 3, \\frac{\\pi}{2} \\right)",
+          "pred": "(3,\\pi/2)",
+          "ok": false
+        },
+        {
+          "id": "test/algebra/1349.json",
+          "level": 2,
+          "gold": "\\text{Evelyn}",
+          "pred": "",
+          "ok": false
+        },
+        {
+          "id": "test/prealgebra/1622.json",
+          "level": 2,
+          "gold": "42",
+          "pred": "42",
+          "ok": true
+        },
+        {
+          "id": "test/geometry/248.json",
+          "level": 2,
+          "gold": "5",
+          "pred": "5",
+          "ok": true
+        }
+      ],
+      "gsm8k_samples": [
+        {
+          "id": "gsm8k_0",
+          "pred": "22",
+          "ok": false
+        },
+        {
+          "id": "gsm8k_1",
+          "pred": "2",
+          "ok": false
+        },
+        {
+          "id": "gsm8k_2",
+          "pred": "80",
+          "ok": false
+        },
+        {
+          "id": "gsm8k_3",
+          "pred": "60",
+          "ok": false
+        },
+        {
+          "id": "gsm8k_4",
+          "pred": "20",
+          "ok": true
+        },
+        {
+          "id": "gsm8k_5",
+          "pred": "60",
+          "ok": false
+        },
+        {
+          "id": "gsm8k_6",
+          "pred": "260",
+          "ok": true
+        },
+        {
+          "id": "gsm8k_7",
+          "pred": "40",
+          "ok": false
+        },
+        {
+          "id": "gsm8k_8",
+          "pred": "180",
+          "ok": false
+        },
+        {
+          "id": "gsm8k_9",
+          "pred": "460",
+          "ok": true
+        }
+      ]
+    },
+    "fold_top10_zero__fp4_tok": {
+      "method": "fold_top10_zero",
+      "quant_mode": "fp4_tok",
+      "loop_passes": 3,
+      "math500_acc": 36.67,
+      "math500_by_level": {
+        "1": 66.7,
+        "2": 50.0,
+        "3": 33.3,
+        "4": 16.7,
+        "5": 16.7
+      },
+      "gsm8k_acc": 80.0,
+      "combined_acc": 54.0,
+      "elapsed_s": 407.0,
+      "math500_samples": [
+        {
+          "id": "test/precalculus/1303.json",
+          "level": 1,
+          "gold": "\\sqrt{51}",
+          "pred": "",
+          "ok": false
+        },
+        {
+          "id": "test/intermediate_algebra/134.json",
+          "level": 1,
+          "gold": "-50",
+          "pred": "-50",
+          "ok": true
+        },
+        {
+          "id": "test/geometry/434.json",
+          "level": 1,
+          "gold": "28",
+          "pred": "",
+          "ok": false
+        },
+        {
+          "id": "test/algebra/24.json",
+          "level": 1,
+          "gold": "2000",
+          "pred": "2000",
+          "ok": true
+        },
+        {
+          "id": "test/algebra/722.json",
+          "level": 1,
+          "gold": "9901",
+          "pred": "9901",
+          "ok": true
+        },
+        {
+          "id": "test/prealgebra/1747.json",
+          "level": 1,
+          "gold": "1",
+          "pred": "1",
+          "ok": true
+        },
+        {
+          "id": "test/precalculus/807.json",
+          "level": 2,
+          "gold": "\\left( 3, \\frac{\\pi}{2} \\right)",
+          "pred": "(3,\\frac{\\pi}{2})",
+          "ok": true
+        },
+        {
+          "id": "test/algebra/1349.json",
+          "level": 2,
+          "gold": "\\text{Evelyn}",
+          "pred": "",
+          "ok": false
+        },
+        {
+          "id": "test/prealgebra/1622.json",
+          "level": 2,
+          "gold": "42",
+          "pred": "63",
+          "ok": false
+        },
+        {
+          "id": "test/geometry/248.json",
+          "level": 2,
+          "gold": "5",
+          "pred": "",
+          "ok": false
+        }
+      ],
+      "gsm8k_samples": [
+        {
+          "id": "gsm8k_0",
+          "pred": "18",
+          "ok": true
+        },
+        {
+          "id": "gsm8k_1",
+          "pred": "3",
+          "ok": true
+        },
+        {
+          "id": "gsm8k_2",
+          "pred": "70000",
+          "ok": true
+        },
+        {
+          "id": "gsm8k_3",
+          "pred": "540",
+          "ok": true
+        },
+        {
+          "id": "gsm8k_4",
+          "pred": "20",
+          "ok": true
+        },
+        {
+          "id": "gsm8k_5",
+          "pred": "64",
+          "ok": true
+        },
+        {
+          "id": "gsm8k_6",
+          "pred": "260",
+          "ok": true
+        },
+        {
+          "id": "gsm8k_7",
+          "pred": "20",
+          "ok": false
+        },
+        {
+          "id": "gsm8k_8",
+          "pred": "45",
+          "ok": true
+        },
+        {
+          "id": "gsm8k_9",
+          "pred": "460",
+          "ok": true
+        }
+      ]
+    },
+    "center_top10__fp4_tok": {
+      "method": "center_top10",
+      "quant_mode": "fp4_tok",
+      "loop_passes": 3,
+      "math500_acc": 30.0,
+      "math500_by_level": {
+        "1": 50.0,
+        "2": 33.3,
+        "3": 50.0,
+        "4": 16.7,
+        "5": 0.0
+      },
+      "gsm8k_acc": 65.0,
+      "combined_acc": 44.0,
+      "elapsed_s": 678.2,
+      "math500_samples": [
+        {
+          "id": "test/precalculus/1303.json",
+          "level": 1,
+          "gold": "\\sqrt{51}",
+          "pred": "",
+          "ok": false
+        },
+        {
+          "id": "test/intermediate_algebra/134.json",
+          "level": 1,
+          "gold": "-50",
+          "pred": "-50",
+          "ok": true
+        },
+        {
+          "id": "test/geometry/434.json",
+          "level": 1,
+          "gold": "28",
+          "pred": "",
+          "ok": false
+        },
+        {
+          "id": "test/algebra/24.json",
+          "level": 1,
+          "gold": "2000",
+          "pred": "2000\\text{ calories}",
+          "ok": false
+        },
+        {
+          "id": "test/algebra/722.json",
+          "level": 1,
+          "gold": "9901",
+          "pred": "9901",
+          "ok": true
+        },
+        {
+          "id": "test/prealgebra/1747.json",
+          "level": 1,
+          "gold": "1",
+          "pred": "1",
+          "ok": true
+        },
+        {
+          "id": "test/precalculus/807.json",
+          "level": 2,
+          "gold": "\\left( 3, \\frac{\\pi}{2} \\right)",
+          "pred": "inside boxed",
+          "ok": false
+        },
+        {
+          "id": "test/algebra/1349.json",
+          "level": 2,
+          "gold": "\\text{Evelyn}",
+          "pred": "inside boxed",
+          "ok": false
+        },
+        {
+          "id": "test/prealgebra/1622.json",
+          "level": 2,
+          "gold": "42",
+          "pred": "",
+          "ok": false
+        },
+        {
+          "id": "test/geometry/248.json",
+          "level": 2,
+          "gold": "5",
+          "pred": "5\\text{ cm}",
+          "ok": false
+        }
+      ],
+      "gsm8k_samples": [
+        {
+          "id": "gsm8k_0",
+          "pred": "18",
+          "ok": true
+        },
+        {
+          "id": "gsm8k_1",
+          "pred": "3",
+          "ok": true
+        },
+        {
+          "id": "gsm8k_2",
+          "pred": "50000",
+          "ok": false
+        },
+        {
+          "id": "gsm8k_3",
+          "pred": "540",
+          "ok": true
+        },
+        {
+          "id": "gsm8k_4",
+          "pred": "20",
+          "ok": true
+        },
+        {
+          "id": "gsm8k_5",
+          "pred": "64",
+          "ok": true
+        },
+        {
+          "id": "gsm8k_6",
+          "pred": "260",
+          "ok": true
+        },
+        {
+          "id": "gsm8k_7",
+          "pred": "120",
+          "ok": false
+        },
+        {
+          "id": "gsm8k_8",
+          "pred": "40",
+          "ok": false
+        },
+        {
+          "id": "gsm8k_9",
+          "pred": "460",
+          "ok": true
+        }
+      ]
+    },
+    "orig__int2_lloyd_tok": {
+      "method": "orig",
+      "quant_mode": "int2_lloyd_tok",
+      "loop_passes": 3,
+      "math500_acc": 26.67,
+      "math500_by_level": {
+        "1": 50.0,
+        "2": 33.3,
+        "3": 50.0,
+        "4": 0.0,
+        "5": 0.0
+      },
+      "gsm8k_acc": 55.0,
+      "combined_acc": 38.0,
+      "elapsed_s": 493.3,
+      "math500_samples": [
+        {
+          "id": "test/precalculus/1303.json",
+          "level": 1,
+          "gold": "\\sqrt{51}",
+          "pred": "",
+          "ok": false
+        },
+        {
+          "id": "test/intermediate_algebra/134.json",
+          "level": 1,
+          "gold": "-50",
+          "pred": "-50",
+          "ok": true
+        },
+        {
+          "id": "test/geometry/434.json",
+          "level": 1,
+          "gold": "28",
+          "pred": "",
+          "ok": false
+        },
+        {
+          "id": "test/algebra/24.json",
+          "level": 1,
+          "gold": "2000",
+          "pred": "2000",
+          "ok": true
+        },
+        {
+          "id": "test/algebra/722.json",
+          "level": 1,
+          "gold": "9901",
+          "pred": "9901",
+          "ok": true
+        },
+        {
+          "id": "test/prealgebra/1747.json",
+          "level": 1,
+          "gold": "1",
+          "pred": "only",
+          "ok": false
+        },
+        {
+          "id": "test/precalculus/807.json",
+          "level": 2,
+          "gold": "\\left( 3, \\frac{\\pi}{2} \\right)",
+          "pred": "only",
+          "ok": false
+        },
+        {
+          "id": "test/algebra/1349.json",
+          "level": 2,
+          "gold": "\\text{Evelyn}",
+          "pred": "",
+          "ok": false
+        },
+        {
+          "id": "test/prealgebra/1622.json",
+          "level": 2,
+          "gold": "42",
+          "pred": "42",
+          "ok": true
+        },
+        {
+          "id": "test/geometry/248.json",
+          "level": 2,
+          "gold": "5",
+          "pred": "",
+          "ok": false
+        }
+      ],
+      "gsm8k_samples": [
+        {
+          "id": "gsm8k_0",
+          "pred": "26",
+          "ok": false
+        },
+        {
+          "id": "gsm8k_1",
+          "pred": "3",
+          "ok": true
+        },
+        {
+          "id": "gsm8k_2",
+          "pred": "70000",
+          "ok": true
+        },
+        {
+          "id": "gsm8k_3",
+          "pred": "540",
+          "ok": true
+        },
+        {
+          "id": "gsm8k_4",
+          "pred": "20",
+          "ok": true
+        },
+        {
+          "id": "gsm8k_5",
+          "pred": "60",
+          "ok": false
+        },
+        {
+          "id": "gsm8k_6",
+          "pred": "260",
+          "ok": true
+        },
+        {
+          "id": "gsm8k_7",
+          "pred": "200",
+          "ok": false
+        },
+        {
+          "id": "gsm8k_8",
+          "pred": "180",
+          "ok": false
+        },
+        {
+          "id": "gsm8k_9",
+          "pred": "460",
+          "ok": true
+        }
+      ]
+    },
+    "fold_top10_zero__int2_lloyd_tok": {
+      "method": "fold_top10_zero",
+      "quant_mode": "int2_lloyd_tok",
+      "loop_passes": 3,
+      "math500_acc": 30.0,
+      "math500_by_level": {
+        "1": 50.0,
+        "2": 50.0,
+        "3": 33.3,
+        "4": 16.7,
+        "5": 0.0
+      },
+      "gsm8k_acc": 90.0,
+      "combined_acc": 54.0,
+      "elapsed_s": 663.9,
+      "math500_samples": [
+        {
+          "id": "test/precalculus/1303.json",
+          "level": 1,
+          "gold": "\\sqrt{51}",
+          "pred": "",
+          "ok": false
+        },
+        {
+          "id": "test/intermediate_algebra/134.json",
+          "level": 1,
+          "gold": "-50",
+          "pred": "-50",
+          "ok": true
+        },
+        {
+          "id": "test/geometry/434.json",
+          "level": 1,
+          "gold": "28",
+          "pred": "",
+          "ok": false
+        },
+        {
+          "id": "test/algebra/24.json",
+          "level": 1,
+          "gold": "2000",
+          "pred": "2000\\text{ calories}",
+          "ok": false
+        },
+        {
+          "id": "test/algebra/722.json",
+          "level": 1,
+          "gold": "9901",
+          "pred": "9901",
+          "ok": true
+        },
+        {
+          "id": "test/prealgebra/1747.json",
+          "level": 1,
+          "gold": "1",
+          "pred": "1",
+          "ok": true
+        },
+        {
+          "id": "test/precalculus/807.json",
+          "level": 2,
+          "gold": "\\left( 3, \\frac{\\pi}{2} \\right)",
+          "pred": "(3,\\frac{\\pi}{2})",
+          "ok": true
+        },
+        {
+          "id": "test/algebra/1349.json",
+          "level": 2,
+          "gold": "\\text{Evelyn}",
+          "pred": "",
+          "ok": false
+        },
+        {
+          "id": "test/prealgebra/1622.json",
+          "level": 2,
+          "gold": "42",
+          "pred": "",
+          "ok": false
+        },
+        {
+          "id": "test/geometry/248.json",
+          "level": 2,
+          "gold": "5",
+          "pred": "",
+          "ok": false
+        }
+      ],
+      "gsm8k_samples": [
+        {
+          "id": "gsm8k_0",
+          "pred": "18",
+          "ok": true
+        },
+        {
+          "id": "gsm8k_1",
+          "pred": "3",
+          "ok": true
+        },
+        {
+          "id": "gsm8k_2",
+          "pred": "70000",
+          "ok": true
+        },
+        {
+          "id": "gsm8k_3",
+          "pred": "540",
+          "ok": true
+        },
+        {
+          "id": "gsm8k_4",
+          "pred": "20",
+          "ok": true
+        },
+        {
+          "id": "gsm8k_5",
+          "pred": "64",
+          "ok": true
+        },
+        {
+          "id": "gsm8k_6",
+          "pred": "260",
+          "ok": true
+        },
+        {
+          "id": "gsm8k_7",
+          "pred": "160",
+          "ok": true
+        },
+        {
+          "id": "gsm8k_8",
+          "pred": "45",
+          "ok": true
+        },
+        {
+          "id": "gsm8k_9",
+          "pred": "510",
+          "ok": false
+        }
+      ]
+    },
+    "center_top10__int2_lloyd_tok": {
+      "method": "center_top10",
+      "quant_mode": "int2_lloyd_tok",
+      "loop_passes": 3,
+      "math500_acc": 30.0,
+      "math500_by_level": {
+        "1": 50.0,
+        "2": 50.0,
+        "3": 33.3,
+        "4": 16.7,
+        "5": 0.0
+      },
+      "gsm8k_acc": 45.0,
+      "combined_acc": 36.0,
+      "elapsed_s": 497.7,
+      "math500_samples": [
+        {
+          "id": "test/precalculus/1303.json",
+          "level": 1,
+          "gold": "\\sqrt{51}",
+          "pred": "",
+          "ok": false
+        },
+        {
+          "id": "test/intermediate_algebra/134.json",
+          "level": 1,
+          "gold": "-50",
+          "pred": "-50",
+          "ok": true
+        },
+        {
+          "id": "test/geometry/434.json",
+          "level": 1,
+          "gold": "28",
+          "pred": "",
+          "ok": false
+        },
+        {
+          "id": "test/algebra/24.json",
+          "level": 1,
+          "gold": "2000",
+          "pred": "2000\\text{ calories}",
+          "ok": false
+        },
+        {
+          "id": "test/algebra/722.json",
+          "level": 1,
+          "gold": "9901",
+          "pred": "9901",
+          "ok": true
+        },
+        {
+          "id": "test/prealgebra/1747.json",
+          "level": 1,
+          "gold": "1",
+          "pred": "1",
+          "ok": true
+        },
+        {
+          "id": "test/precalculus/807.json",
+          "level": 2,
+          "gold": "\\left( 3, \\frac{\\pi}{2} \\right)",
+          "pred": "(3,\\pi/2)",
+          "ok": false
+        },
+        {
+          "id": "test/algebra/1349.json",
+          "level": 2,
+          "gold": "\\text{Evelyn}",
+          "pred": "",
+          "ok": false
+        },
+        {
+          "id": "test/prealgebra/1622.json",
+          "level": 2,
+          "gold": "42",
+          "pred": "",
+          "ok": false
+        },
+        {
+          "id": "test/geometry/248.json",
+          "level": 2,
+          "gold": "5",
+          "pred": "5",
+          "ok": true
+        }
+      ],
+      "gsm8k_samples": [
+        {
+          "id": "gsm8k_0",
+          "pred": "18",
+          "ok": true
+        },
+        {
+          "id": "gsm8k_1",
+          "pred": "3",
+          "ok": true
+        },
+        {
+          "id": "gsm8k_2",
+          "pred": "50000",
+          "ok": false
+        },
+        {
+          "id": "gsm8k_3",
+          "pred": "540",
+          "ok": true
+        },
+        {
+          "id": "gsm8k_4",
+          "pred": "20",
+          "ok": true
+        },
+        {
+          "id": "gsm8k_5",
+          "pred": "56",
+          "ok": false
+        },
+        {
+          "id": "gsm8k_6",
+          "pred": "260",
+          "ok": true
+        },
+        {
+          "id": "gsm8k_7",
+          "pred": "120",
+          "ok": false
+        },
+        {
+          "id": "gsm8k_8",
+          "pred": "30",
+          "ok": false
+        },
+        {
+          "id": "gsm8k_9",
+          "pred": "460",
+          "ok": true
+        }
+      ]
+    },
+    "orig__binary_1b_tok": {
+      "method": "orig",
+      "quant_mode": "binary_1b_tok",
+      "loop_passes": 3,
+      "math500_acc": 10.0,
+      "math500_by_level": {
+        "1": 16.7,
+        "2": 0.0,
+        "3": 33.3,
+        "4": 0.0,
+        "5": 0.0
+      },
+      "gsm8k_acc": 5.0,
+      "combined_acc": 8.0,
+      "elapsed_s": 313.4,
+      "math500_samples": [
+        {
+          "id": "test/precalculus/1303.json",
+          "level": 1,
+          "gold": "\\sqrt{51}",
+          "pred": "",
+          "ok": false
+        },
+        {
+          "id": "test/intermediate_algebra/134.json",
+          "level": 1,
+          "gold": "-50",
+          "pred": "",
+          "ok": false
+        },
+        {
+          "id": "test/geometry/434.json",
+          "level": 1,
+          "gold": "28",
+          "pred": "",
+          "ok": false
+        },
+        {
+          "id": "test/algebra/24.json",
+          "level": 1,
+          "gold": "2000",
+          "pred": "",
+          "ok": false
+        },
+        {
+          "id": "test/algebra/722.json",
+          "level": 1,
+          "gold": "9901",
+          "pred": "",
+          "ok": false
+        },
+        {
+          "id": "test/prealgebra/1747.json",
+          "level": 1,
+          "gold": "1",
+          "pred": "1",
+          "ok": true
+        },
+        {
+          "id": "test/precalculus/807.json",
+          "level": 2,
+          "gold": "\\left( 3, \\frac{\\pi}{2} \\right)",
+          "pred": "inside boxed",
+          "ok": false
+        },
+        {
+          "id": "test/algebra/1349.json",
+          "level": 2,
+          "gold": "\\text{Evelyn}",
+          "pred": "",
+          "ok": false
+        },
+        {
+          "id": "test/prealgebra/1622.json",
+          "level": 2,
+          "gold": "42",
+          "pred": "42\\text{ inches}",
+          "ok": false
+        },
+        {
+          "id": "test/geometry/248.json",
+          "level": 2,
+          "gold": "5",
+          "pred": "",
+          "ok": false
+        }
+      ],
+      "gsm8k_samples": [
+        {
+          "id": "gsm8k_0",
+          "pred": "2",
+          "ok": false
+        },
+        {
+          "id": "gsm8k_1",
+          "pred": "2.5",
+          "ok": false
+        },
+        {
+          "id": "gsm8k_2",
+          "pred": "150000",
+          "ok": false
+        },
+        {
+          "id": "gsm8k_3",
+          "pred": "60",
+          "ok": false
+        },
+        {
+          "id": "gsm8k_4",
+          "pred": "15",
+          "ok": false
+        },
+        {
+          "id": "gsm8k_5",
+          "pred": "16",
+          "ok": false
+        },
+        {
+          "id": "gsm8k_6",
+          "pred": "",
+          "ok": false
+        },
+        {
+          "id": "gsm8k_7",
+          "pred": "2",
+          "ok": false
+        },
+        {
+          "id": "gsm8k_8",
+          "pred": "4",
+          "ok": false
+        },
+        {
+          "id": "gsm8k_9",
+          "pred": "1.2",
+          "ok": false
+        }
+      ]
+    },
+    "fold_top10_zero__binary_1b_tok": {
+      "method": "fold_top10_zero",
+      "quant_mode": "binary_1b_tok",
+      "loop_passes": 3,
+      "math500_acc": 26.67,
+      "math500_by_level": {
+        "1": 50.0,
+        "2": 50.0,
+        "3": 33.3,
+        "4": 0.0,
+        "5": 0.0
+      },
+      "gsm8k_acc": 40.0,
+      "combined_acc": 32.0,
+      "elapsed_s": 766.9,
+      "math500_samples": [
+        {
+          "id": "test/precalculus/1303.json",
+          "level": 1,
+          "gold": "\\sqrt{51}",
+          "pred": "",
+          "ok": false
+        },
+        {
+          "id": "test/intermediate_algebra/134.json",
+          "level": 1,
+          "gold": "-50",
+          "pred": "-50",
+          "ok": true
+        },
+        {
+          "id": "test/geometry/434.json",
+          "level": 1,
+          "gold": "28",
+          "pred": "",
+          "ok": false
+        },
+        {
+          "id": "test/algebra/24.json",
+          "level": 1,
+          "gold": "2000",
+          "pred": "2000\\text{ calories}",
+          "ok": false
+        },
+        {
+          "id": "test/algebra/722.json",
+          "level": 1,
+          "gold": "9901",
+          "pred": "9901",
+          "ok": true
+        },
+        {
+          "id": "test/prealgebra/1747.json",
+          "level": 1,
+          "gold": "1",
+          "pred": "1",
+          "ok": true
+        },
+        {
+          "id": "test/precalculus/807.json",
+          "level": 2,
+          "gold": "\\left( 3, \\frac{\\pi}{2} \\right)",
+          "pred": "(3,\\frac{\\pi}{2})",
+          "ok": true
+        },
+        {
+          "id": "test/algebra/1349.json",
+          "level": 2,
+          "gold": "\\text{Evelyn}",
+          "pred": "",
+          "ok": false
+        },
+        {
+          "id": "test/prealgebra/1622.json",
+          "level": 2,
+          "gold": "42",
+          "pred": "inside boxed",
+          "ok": false
+        },
+        {
+          "id": "test/geometry/248.json",
+          "level": 2,
+          "gold": "5",
+          "pred": "",
+          "ok": false
+        }
+      ],
+      "gsm8k_samples": [
+        {
+          "id": "gsm8k_0",
+          "pred": "18",
+          "ok": true
+        },
+        {
+          "id": "gsm8k_1",
+          "pred": "3",
+          "ok": true
+        },
+        {
+          "id": "gsm8k_2",
+          "pred": "50000",
+          "ok": false
+        },
+        {
+          "id": "gsm8k_3",
+          "pred": "540",
+          "ok": true
+        },
+        {
+          "id": "gsm8k_4",
+          "pred": "20",
+          "ok": true
+        },
+        {
+          "id": "gsm8k_5",
+          "pred": "60",
+          "ok": false
+        },
+        {
+          "id": "gsm8k_6",
+          "pred": "260",
+          "ok": true
+        },
+        {
+          "id": "gsm8k_7",
+          "pred": "20",
+          "ok": false
+        },
+        {
+          "id": "gsm8k_8",
+          "pred": "180",
+          "ok": false
+        },
+        {
+          "id": "gsm8k_9",
+          "pred": "40",
+          "ok": false
+        }
+      ]
+    },
+    "center_top10__binary_1b_tok": {
+      "method": "center_top10",
+      "quant_mode": "binary_1b_tok",
+      "loop_passes": 3,
+      "math500_acc": 20.0,
+      "math500_by_level": {
+        "1": 50.0,
+        "2": 33.3,
+        "3": 16.7,
+        "4": 0.0,
+        "5": 0.0
+      },
+      "gsm8k_acc": 45.0,
+      "combined_acc": 30.0,
+      "elapsed_s": 642.8,
+      "math500_samples": [
+        {
+          "id": "test/precalculus/1303.json",
+          "level": 1,
+          "gold": "\\sqrt{51}",
+          "pred": "",
+          "ok": false,
+          "tail": " D = sqrt(51). But problem asks suppose sin D=0.7 in diagram. What is DE? Likely DE = 7 cot D? Since"
+        },
+        {
+          "id": "test/intermediate_algebra/134.json",
+          "level": 1,
+          "gold": "-50",
+          "pred": "-50",
+          "ok": true,
+          "tail": ", each = -1, total -50. Need final only inside boxed. Ensure concise. Final answer only \\boxed{-50}."
+        },
+        {
+          "id": "test/geometry/434.json",
+          "level": 1,
+          "gold": "28",
+          "pred": "",
+          "ok": false,
+          "tail": " (bottom horizontal). A is on top line. From A two rays down to B (4,0) and C (8,0). AB=BC. The 124\u00b0"
+        },
+        {
+          "id": "test/algebra/24.json",
+          "level": 1,
+          "gold": "2000",
+          "pred": "2000\\text{ calories}",
+          "ok": false,
+          "tail": "clude calories? \\boxed{2000\\text{ calories}}. They said put only final answer inside boxed. Do that."
+        },
+        {
+          "id": "test/algebra/722.json",
+          "level": 1,
+          "gold": "9901",
+          "pred": "9901",
+          "ok": true,
+          "tail": "(100-1)^2=10000-200+1=9801. +99+1=9801+100=9901. Need final only \\boxed{9901}. Ensure no extra text."
+        },
+        {
+          "id": "test/prealgebra/1747.json",
+          "level": 1,
+          "gold": "1",
+          "pred": "1",
+          "ok": true,
+          "tail": "iation). Even exponent huge positive integer. So 1. Need final only \\boxed{1}. Ensure no extra text."
+        },
+        {
+          "id": "test/precalculus/807.json",
+          "level": 2,
+          "gold": "\\left( 3, \\frac{\\pi}{2} \\right)",
+          "pred": "(3,\\pi/2)",
+          "ok": false,
+          "tail": " => sin theta=1, cos theta=0 => theta=pi/2. Need final only \\boxed{(3,\\pi/2)}. Ensure no extra text."
+        },
+        {
+          "id": "test/algebra/1349.json",
+          "level": 2,
+          "gold": "\\text{Evelyn}",
+          "pred": "",
+          "ok": false,
+          "tail": "). Compute ratios: Evelyn 4.5/1.25=3.6; Briana 2.2/2.5=0.88; Carla 5.2/4.25\u22481.2235; Debra 2.8/5.6=0."
+        },
+        {
+          "id": "test/prealgebra/1622.json",
+          "level": 2,
+          "gold": "42",
+          "pred": "",
+          "ok": false,
+          "tail": "e = 3s = 21 => s=7. Hexagon perimeter = 6s = 42. Need final only inside boxed. Ensure no extra text."
+        },
+        {
+          "id": "test/geometry/248.json",
+          "level": 2,
+          "gold": "5",
+          "pred": "5\\text{ cm}",
+          "ok": false,
+          "tail": " inside boxed. Could put \\boxed{5\\text{ cm}}. They said put only final answer inside boxed. Do that."
+        }
+      ],
+      "gsm8k_samples": [
+        {
+          "id": "gsm8k_0",
+          "pred": "18",
+          "ok": true,
+          "tail": "s 4 for muffins, so she sells 16 - 3 - 4 = 9 eggs. At $2 per egg, she makes 9 \u00d7 2 = $18.\n\n\\boxed{18}"
+        },
+        {
+          "id": "gsm8k_1",
+          "pred": "3",
+          "ok": true,
+          "tail": "\\boxed{3}"
+        },
+        {
+          "id": "gsm8k_2",
+          "pred": "50000",
+          "ok": false,
+          "tail": "\\boxed{50000}"
+        },
+        {
+          "id": "gsm8k_3",
+          "pred": "540",
+          "ok": true,
+          "tail": "\\boxed{540}"
+        },
+        {
+          "id": "gsm8k_4",
+          "pred": "25",
+          "ok": false,
+          "tail": "s per day. Flock 20 chickens => total daily feed = 20*3 = 60 cups. Morning 15, afternoon 25, final ="
+        },
+        {
+          "id": "gsm8k_5",
+          "pred": "320",
+          "ok": false,
+          "tail": "ans every second glass (the 2nd, 4th, 6th...) costs 60% of $5 = $3.\n\n16 glasses: 8 glasses at $5 and"
+        },
+        {
+          "id": "gsm8k_6",
+          "pred": "260",
+          "ok": true,
+          "tail": "ton has 4 \u00d7 20 = 80 sheep.\nToulouse has 2 \u00d7 80 = 160 sheep.\nTotal: 20 + 80 + 160 = 260.\n\n\\boxed{260}"
+        },
+        {
+          "id": "gsm8k_7",
+          "pred": "20",
+          "ok": false,
+          "tail": " beginning. So after restart, she downloads full 200 GB at 2 GB/min = 100 minutes. Total = 40 + 20 +"
+        },
+        {
+          "id": "gsm8k_8",
+          "pred": "1.5",
+          "ok": false,
+          "tail": "eline in 4h: 0-2h standstill; 2-2.5h at 30 mph; 2.5-4h at 80 mph. Remaining time = 4 - 2 - 0.5 = 1.5"
+        },
+        {
+          "id": "gsm8k_9",
+          "pred": "460",
+          "ok": true,
+          "tail": " The remaining 5 hours are overtime at 1.2 \u00d7 $10 = $12/hour: 5 \u00d7 12 = $60. Total: $400 + $60 = $460."
+        }
+      ]
+    },
+    "center_top10__sparse_1b_25_tok": {
+      "method": "center_top10",
+      "quant_mode": "sparse_1b_25_tok",
+      "loop_passes": 3,
+      "math500_acc": 30.0,
+      "math500_by_level": {
+        "1": 66.7,
+        "2": 50.0,
+        "3": 33.3,
+        "4": 0.0,
+        "5": 0.0
+      },
+      "gsm8k_acc": 65.0,
+      "combined_acc": 44.0,
+      "elapsed_s": 455.9,
+      "math500_samples": [
+        {
+          "id": "test/precalculus/1303.json",
+          "level": 1,
+          "gold": "\\sqrt{51}",
+          "pred": "",
+          "ok": false,
+          "tail": " adjacent DE. sin D = EF/DF = 0.7 = 7/10, so DF=10. Then DE = sqrt(DF^2 - EF^2)=sqrt(100-49)=sqrt51."
+        },
+        {
+          "id": "test/intermediate_algebra/134.json",
+          "level": 1,
+          "gold": "-50",
+          "pred": "-50",
+          "ok": true,
+          "tail": "\\boxed{-50}"
+        },
+        {
+          "id": "test/geometry/434.json",
+          "level": 1,
+          "gold": "28",
+          "pred": "",
+          "ok": false,
+          "tail": " and AB? Let's inspect Asymptote: draw top line (0,3)--(10,3), bottom (0,0)--(10,0), draw (2,3)--(8,"
+        },
+        {
+          "id": "test/algebra/24.json",
+          "level": 1,
+          "gold": "2000",
+          "pred": "2000",
+          "ok": true,
+          "tail": "40 / 0.02 = 2000\n\\boxed{2000}"
+        },
+        {
+          "id": "test/algebra/722.json",
+          "level": 1,
+          "gold": "9901",
+          "pred": "9901",
+          "ok": true,
+          "tail": "\\boxed{9901}"
+        },
+        {
+          "id": "test/prealgebra/1747.json",
+          "level": 1,
+          "gold": "1",
+          "pred": "1",
+          "ok": true,
+          "tail": "\\boxed{1}"
+        },
+        {
+          "id": "test/precalculus/807.json",
+          "level": 2,
+          "gold": "\\left( 3, \\frac{\\pi}{2} \\right)",
+          "pred": "(3,\\frac{\\pi}{2})",
+          "ok": true,
+          "tail": "\\boxed{(3,\\frac{\\pi}{2})}"
+        },
+        {
+          "id": "test/algebra/1349.json",
+          "level": 2,
+          "gold": "\\text{Evelyn}",
+          "pred": "",
+          "ok": false,
+          "tail": "ebra (5.6,2.8): 0.5\nAngela (6.8,1.4): 0.2059\nGreatest Evelyn. Need final only boxed. Ensure concise."
+        },
+        {
+          "id": "test/prealgebra/1622.json",
+          "level": 2,
+          "gold": "42",
+          "pred": "63",
+          "ok": false,
+          "tail": "\\boxed{63}"
+        },
+        {
+          "id": "test/geometry/248.json",
+          "level": 2,
+          "gold": "5",
+          "pred": "",
+          "ok": false,
+          "tail": "i. Then pi*9*h =45 pi => 9h=45 => h=5. Need final answer only inside \\boxed{}. Ensure no extra text."
+        }
+      ],
+      "gsm8k_samples": [
+        {
+          "id": "gsm8k_0",
+          "pred": "18",
+          "ok": true,
+          "tail": "g 7 eggs used.\nRemaining eggs: 16 - 3 - 4 = 9.\nShe sells 9 eggs at $2 each: 9 \u00d7 2 = $18.\n\n\\boxed{18}"
+        },
+        {
+          "id": "gsm8k_1",
+          "pred": "3",
+          "ok": true,
+          "tail": "\\boxed{3}"
+        },
+        {
+          "id": "gsm8k_2",
+          "pred": "50000",
+          "ok": false,
+          "tail": "\\boxed{$50,000}"
+        },
+        {
+          "id": "gsm8k_3",
+          "pred": "540",
+          "ok": true,
+          "tail": " a week = 9 sprints per week  \n9 sprints \u00d7 60 meters per sprint = 540 meters per week  \n\n\\boxed{540}"
+        },
+        {
+          "id": "gsm8k_4",
+          "pred": "20",
+          "ok": true,
+          "tail": "5 cups\nAfternoon: 25 cups\nTotal so far: 15 + 25 = 40 cups\n\nFinal meal: 60 \u2212 40 = 20 cups\n\n\\boxed{20}"
+        },
+        {
+          "id": "gsm8k_5",
+          "pred": "64",
+          "ok": true,
+          "tail": "\\boxed{64}"
+        },
+        {
+          "id": "gsm8k_6",
+          "pred": "260",
+          "ok": true,
+          "tail": "s twice as many as Charleston: 2 \u00d7 80 = 160 sheep.\nTogether: 20 + 80 + 160 = 260 sheep.\n\n\\boxed{260}"
+        },
+        {
+          "id": "gsm8k_7",
+          "pred": "120",
+          "ok": false,
+          "tail": "\\boxed{120 \\text{ minutes}}"
+        },
+        {
+          "id": "gsm8k_8",
+          "pred": "0",
+          "ok": false,
+          "tail": "round (toward home). He has 4 hours to get home. In those 4 hours: first 2 hours standstill (0 miles"
+        },
+        {
+          "id": "gsm8k_9",
+          "pred": "460",
+          "ok": true,
+          "tail": "\\boxed{460}"
+        }
+      ]
+    },
+    "orig__zero_0b": {
+      "method": "orig",
+      "quant_mode": "zero_0b",
+      "loop_passes": 3,
+      "math500_acc": 0.0,
+      "math500_by_level": {
+        "1": 0.0,
+        "2": 0.0,
+        "3": 0.0,
+        "4": 0.0,
+        "5": 0.0
+      },
+      "gsm8k_acc": 0.0,
+      "combined_acc": 0.0,
+      "elapsed_s": 707.3,
+      "math500_samples": [
+        {
+          "id": "test/precalculus/1303.json",
+          "level": 1,
+          "gold": "\\sqrt{51}",
+          "pred": "inside boxed",
+          "ok": false,
+          "tail": "n DE and EF. Right angle mark at E between DE and EF. Right angle mark at E between DE and EF. Right"
+        },
+        {
+          "id": "test/intermediate_algebra/134.json",
+          "level": 1,
+          "gold": "-50",
+          "pred": "",
+          "ok": false,
+          "tail": "2 = 99^2 = 10000. Wait check: 1+3+...+99 = 99^2 = 10000.\n\nBut wait 1+3+...+99 = 99^2 = 10000.\n\nLet's"
+        },
+        {
+          "id": "test/geometry/434.json",
+          "level": 1,
+          "gold": "28",
+          "pred": "inside boxed",
+          "ok": false,
+          "tail": "ys \"$\\overline{BC}$ is parallel to $AB$\"? The image: draw((0,0)--(10,0)); draw((2,3)--(8,0)); draw(("
+        },
+        {
+          "id": "test/algebra/24.json",
+          "level": 1,
+          "gold": "2000",
+          "pred": "",
+          "ok": false,
+          "tail": "Snack tin of peaches has 40 calories. Snack tin of peaches has 40 calories. Snack tin of peaches has"
+        },
+        {
+          "id": "test/algebra/722.json",
+          "level": 1,
+          "gold": "9901",
+          "pred": "",
+          "ok": false,
+          "tail": "^2 + 99 + 1 = 99^2 + 99 + 1 = 99^2 + 99 + 1 = 99^2 + 99 + 1 = 99^2 + 99 + 1 = 99^2 + 99 + 1 = 99^2 +"
+        },
+        {
+          "id": "test/prealgebra/1747.json",
+          "level": 1,
+          "gold": "1",
+          "pred": "",
+          "ok": false,
+          "tail": "23523})}. 1^{(2^{235423523})}. 1^{(2^{235423523})}. 1^{(2^{235423523})}. 1^{(2^{235423523})}. 1^{(2^"
+        },
+        {
+          "id": "test/precalculus/807.json",
+          "level": 2,
+          "gold": "\\left( 3, \\frac{\\pi}{2} \\right)",
+          "pred": "",
+          "ok": false,
+          "tail": "0? r=0? r=0? r=0? r=0? r=0? r=0? r=0? r=0? r=0? r=0? r=0? r=0? r=0? r=0? r=0? r=0? r=0? r=0? r=0? r="
+        },
+        {
+          "id": "test/algebra/1349.json",
+          "level": 2,
+          "gold": "\\text{Evelyn}",
+          "pred": "",
+          "ok": false,
+          "tail": "d.\n\nWe need infer from graph. Let's parse graph.\n\nThe graph shows a cross-country runners' graph. We"
+        },
+        {
+          "id": "test/prealgebra/1622.json",
+          "level": 2,
+          "gold": "42",
+          "pred": "",
+          "ok": false,
+          "tail": "is the perimeter of the hexagon?\n\nWe need answer. Need be careful.\n\nA regular hexagon can be divided"
+        },
+        {
+          "id": "test/geometry/248.json",
+          "level": 2,
+          "gold": "5",
+          "pred": "",
+          "ok": false,
+          "tail": "3.4,0)--(3.4,-2)); draw((3.4,0)--(3.4,-2)); label(\"$h$\",midpoint((3.4,0)--(3.4,-2)),N);). Hmm.\n\nNeed"
+        }
+      ],
+      "gsm8k_samples": [
+        {
+          "id": "gsm8k_0",
+          "pred": "2",
+          "ok": false,
+          "tail": ". She sells the remainder eggs at $2 per fresh duck egg. How much in dollars does she make every day"
+        },
+        {
+          "id": "gsm8k_1",
+          "pred": "2",
+          "ok": false,
+          "tail": " \"half as many white fiber\" could mean half as many white fiber as white fiber? No.\n\nLet's parse: \"A"
+        },
+        {
+          "id": "gsm8k_2",
+          "pred": "150",
+          "ok": false,
+          "tail": "ginal value of the house is $80,000. 150% of the original value of the house is $80,000. 150% of the"
+        },
+        {
+          "id": "gsm8k_3",
+          "pred": "60",
+          "ok": false,
+          "tail": "eek?\n\nHe runs 3 sprints a week.  He runs 60 meters each sprint.  How many total meters does he run a"
+        },
+        {
+          "id": "gsm8k_4",
+          "pred": "15",
+          "ok": false,
+          "tail": "oon, she gives her chickens another 25 cups of feed.\n\nEvery day, Wendi feeds her chickens 15 cups of"
+        },
+        {
+          "id": "gsm8k_5",
+          "pred": "60",
+          "ok": false,
+          "tail": "for his new apartment. One glass costs $5, but every second glass costs only 60% of the price.\" Hmm."
+        },
+        {
+          "id": "gsm8k_6",
+          "pred": "4",
+          "ok": false,
+          "tail": "ce as many as Seattle. Toulouse has twice as many as Seattle. Toulouse has twice as many as Seattle."
+        },
+        {
+          "id": "gsm8k_7",
+          "pred": "2",
+          "ok": false,
+          "tail": "e file is 200 GB. 40% of the file is 200 GB. 40% of the file is 200 GB. Carla downloads at 2 GB/min."
+        },
+        {
+          "id": "gsm8k_8",
+          "pred": "60",
+          "ok": false,
+          "tail": " mph.\" Wait \"He spends the next half-hour driving at 30 mph.\" Could mean he drives for 3 hours at 60"
+        },
+        {
+          "id": "gsm8k_9",
+          "pred": "1.5",
+          "ok": false,
+          "tail": "urs she works each week is $10. She also receives overtime pay of 1.5 times her regular hourly rate."
+        }
+      ]
+    },
+    "center_top10__zero_0b": {
+      "method": "center_top10",
+      "quant_mode": "zero_0b",
+      "loop_passes": 3,
+      "math500_acc": 0.0,
+      "math500_by_level": {
+        "1": 0.0,
+        "2": 0.0,
+        "3": 0.0,
+        "4": 0.0,
+        "5": 0.0
+      },
+      "gsm8k_acc": 0.0,
+      "combined_acc": 0.0,
+      "elapsed_s": 544.2,
+      "math500_samples": [
+        {
+          "id": "test/precalculus/1303.json",
+          "level": 1,
+          "gold": "\\sqrt{51}",
+          "pred": "",
+          "ok": false,
+          "tail": "top-left? Let's parse coordinates.\n\nThe asy code:\npair D,E,F;\nF = (0,0);\nD = (sqrt(51),7);\nE = (0,7)"
+        },
+        {
+          "id": "test/intermediate_algebra/134.json",
+          "level": 1,
+          "gold": "-50",
+          "pred": "only",
+          "ok": false,
+          "tail": "..,99. Sum = 99*100/2 = 4950. Need final only inside boxed. Ensure no extra text. Final answer only."
+        },
+        {
+          "id": "test/geometry/434.json",
+          "level": 1,
+          "gold": "28",
+          "pred": "",
+          "ok": false,
+          "tail": "rallel to segment through A, and AB = BC. What is x?\n\nThe diagram likely shows a triangle ABC with A"
+        },
+        {
+          "id": "test/algebra/24.json",
+          "level": 1,
+          "gold": "2000",
+          "pred": "",
+          "ok": false,
+          "tail": "ly requirement?\" Hmm.\n\nMaybe original problem: \"If a snack-size tin of peaches has $40$ calories and"
+        },
+        {
+          "id": "test/algebra/722.json",
+          "level": 1,
+          "gold": "9901",
+          "pred": "",
+          "ok": false,
+          "tail": " 9900? 9801+99 = 9900? 9801+99 = 9900? 9801+99 = 9900? 9801+99 = 9900? 9801+99 = 9900? 9801+99 = 990"
+        },
+        {
+          "id": "test/prealgebra/1747.json",
+          "level": 1,
+          "gold": "1",
+          "pred": "",
+          "ok": false,
+          "tail": "(2^{235423523})}$? Could be $1^{(2^{235423523})}$? Hmm.\n\nMaybe the problem is from a set of problems"
+        },
+        {
+          "id": "test/precalculus/807.json",
+          "level": 2,
+          "gold": "\\left( 3, \\frac{\\pi}{2} \\right)",
+          "pred": "",
+          "ok": false,
+          "tail": ")=atan2(3,0)=atan2(3,0)=0. So (r,theta)=(3,0). But wait: point (0,3) in rectangular coordinates is a"
+        },
+        {
+          "id": "test/algebra/1349.json",
+          "level": 2,
+          "gold": "\\text{Evelyn}",
+          "pred": "",
+          "ok": false,
+          "tail": "as greatest average speed?\n\nThe image shows a graph of results of cross-country team's training run."
+        },
+        {
+          "id": "test/prealgebra/1622.json",
+          "level": 2,
+          "gold": "42",
+          "pred": "",
+          "ok": false,
+          "tail": "on with side length s. Perimeter P = 6s. If one triangle is equilateral with side s, perimeter P = 6"
+        },
+        {
+          "id": "test/geometry/248.json",
+          "level": 2,
+          "gold": "5",
+          "pred": "",
+          "ok": false,
+          "tail": "3)*Circle((0,0), 1.2));\n\ndraw((1,0)--(1,-2));\ndraw((3.4,0)--(3.4,-2));\n\ndraw((1,-2)..(2.2,-2.36)..(3"
+        }
+      ],
+      "gsm8k_samples": [
+        {
+          "id": "gsm8k_0",
+          "pred": "16",
+          "ok": false,
+          "tail": "egg. How much in dollars does she make every day?\n\nAmbiguity: Janet's ducks lay 16 eggs per day. She"
+        },
+        {
+          "id": "gsm8k_1",
+          "pred": "2",
+          "ok": false,
+          "tail": "es 2 bolts of blue fiber and half as much white fiber.\" Could be \"A robe takes 2 bolts of blue fiber"
+        },
+        {
+          "id": "gsm8k_2",
+          "pred": "80000",
+          "ok": false,
+          "tail": "of the house by 150%\"? Let's parse.\n\nThe phrase \"Josh decides to buy a house for $80,000 and then re"
+        },
+        {
+          "id": "gsm8k_3",
+          "pred": "60",
+          "ok": false,
+          "tail": "ful: The phrase \"3 sprints\" could be interpreted as 3 sprints per week, each sprint 60 meters. Total"
+        },
+        {
+          "id": "gsm8k_4",
+          "pred": "15",
+          "ok": false,
+          "tail": "getables.  She gives the chickens her chickens 15 cups of mixed mealworms and vegetables.  She gives"
+        },
+        {
+          "id": "gsm8k_5",
+          "pred": "5",
+          "ok": false,
+          "tail": "very second glass costs 60% of the price. Hmm.\n\nInterpretation: One glass costs $5, but every second"
+        },
+        {
+          "id": "gsm8k_6",
+          "pred": "4",
+          "ok": false,
+          "tail": "have?\n\nNeed determine Toulouse has twice as many sheep as Charleston. Charleston has 4 times as many"
+        },
+        {
+          "id": "gsm8k_7",
+          "pred": "20",
+          "ok": false,
+          "tail": "akes 20 minutes. Then Carla has to restart the download from the beginning. How load does it take to"
+        },
+        {
+          "id": "gsm8k_8",
+          "pred": "4",
+          "ok": false,
+          "tail": "next half-hour driving at 30 mph. How far is he from home at the end of those 4 hours?\n\nAmbiguity: \""
+        },
+        {
+          "id": "gsm8k_9",
+          "pred": "10",
+          "ok": false,
+          "tail": "his week?\n\nNeed parse: \"Eliza's rate per hour for the first 40 hours she works each week is $10. She"
+        }
+      ]
+    }
+  }
+}
